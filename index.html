@@ -533,25 +533,49 @@
 
     .cloud-dust-puff {
       position: absolute;
-      width: 48px;
-      height: 28px;
+      width: 56px;
+      height: 32px;
       pointer-events: none;
-      transform: translate(-50%, -50%) scale(0.45);
-      animation: dust-puff-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: dust-puff-rise 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hoof-dust-mote {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 35% 35%, #FFF6DC 0%, #EED0A2 58%, rgba(212, 165, 114, 0) 100%);
+      box-shadow: 0 0 6px rgba(255, 224, 140, 0.45);
+      animation: dust-mote-kick 0.68s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
     }
 
     @keyframes dust-puff-rise {
       0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.45) rotate(-4deg);
+        opacity: 0.94;
+        transform: translate(-50%, -50%) scale(0.42) rotate(-5deg);
       }
-      55% {
+      45% {
         opacity: 0.82;
-        transform: translate(calc(-50% - 26px), calc(-50% - 14px)) scale(1.08) rotate(5deg);
+        transform: translate(calc(-50% - 28px), calc(-50% - 14px)) scale(1.12) rotate(4deg);
       }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% - 54px), calc(-50% - 28px)) scale(1.42) rotate(10deg);
+        transform: translate(calc(-50% - 62px), calc(-50% - 30px)) scale(1.52) rotate(11deg);
+      }
+    }
+
+    @keyframes dust-mote-kick {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.7);
+      }
+      55% {
+        opacity: 0.78;
+        transform: translate(calc(-50% + var(--dx, -32px) * 0.65), calc(-50% + var(--dy, -18px))) scale(1.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, -52px)), calc(-50% + var(--dy, -6px))) scale(0.35);
       }
     }
 
@@ -560,10 +584,10 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 176px;
-      height: 162px;
-      margin-left: -88px;
-      margin-top: -62px;
+      width: 214px;
+      height: 176px;
+      margin-left: -107px;
+      margin-top: -66px;
       z-index: 39;
       will-change: transform;
       pointer-events: auto;
@@ -605,49 +629,106 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    /* 开场小羊 SVG 各部位动作（四腿交替奔跑、耳朵尾巴摆动、红围巾金铃铛、驮着红贺卡、前蹄递卡、蹦跳庆祝） */
+    /* 精细逼真小羊 SVG 关节骨骼与动作（分节四腿奔跑步态、身体起伏、头点动、耳摆、尾摇、眨眼、喘气起伏、前蹄递卡） */
     .intro-sheep-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 12px 18px rgba(66, 2, 6, 0.42));
+      filter: drop-shadow(0 10px 16px rgba(64, 2, 6, 0.38));
     }
 
-    .is-body { transform-origin: 84px 86px; }
-    .is-tail { transform-origin: 33px 72px; }
-    .is-bell { transform-origin: 103px 82px; }
-    .is-scarf-tail { transform-origin: 88px 82px; }
-    .is-ear-l { transform-origin: 86px 46px; }
-    .is-ear-r { transform-origin: 126px 46px; }
-    .is-leg-bl { transform-origin: 48px 98px; }
-    .is-leg-br { transform-origin: 62px 98px; }
-    .is-leg-fl { transform-origin: 90px 98px; }
-    .is-leg-fr { transform-origin: 104px 98px; }
-    .is-back-card { transform-origin: 66px 56px; transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    .is-offered-card { transform-origin: 128px 84px; opacity: 0; transform: scale(0.4) translate(-18px, -16px); transition: opacity 0.32s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .is-eyes-happy { opacity: 0; }
+    .intro-sheep-svg g,
+    .intro-sheep-svg ellipse,
+    .cs-svg g,
+    .cs-svg ellipse {
+      transform-box: view-box;
+    }
 
-    /* 奔跑状态 */
+    .is-shadow { transform-origin: 104px 160px; transition: transform 0.36s ease, opacity 0.36s ease; }
+    .is-body { transform-origin: 102px 96px; transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-torso-breath { transform-origin: 98px 94px; }
+    .is-head { transform-origin: 146px 68px; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-tail { transform-origin: 42px 84px; }
+    .is-bell { transform-origin: 146px 95px; }
+    .is-scarf-tail { transform-origin: 132px 93px; }
+    .is-ear-far { transform-origin: 162px 46px; }
+    .is-ear-near { transform-origin: 152px 49px; }
+
+    /* 四条腿的大腿/上臂与小腿/蹄子关节枢轴 */
+    .is-leg-bl { transform-origin: 64px 102px; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-shin-bl { transform-origin: 64px 125px; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-leg-br { transform-origin: 76px 102px; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-shin-br { transform-origin: 76px 125px; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-leg-fl { transform-origin: 120px 102px; transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-shin-fl { transform-origin: 119px 125px; transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-leg-fr { transform-origin: 134px 102px; transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-shin-fr { transform-origin: 133px 125px; transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .is-back-card { transform-origin: 86px 56px; transition: opacity 0.32s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-offered-card {
+      transform-origin: 176px 96px;
+      opacity: 0;
+      transform: translate(-34px, -22px) scale(0.36) rotate(14deg);
+      transition: opacity 0.34s ease 0.08s, transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+    }
+
+    /* 眼睛眨眼带高光、鼻孔喘气与叫声嘴型 */
+    .is-eye-blink {
+      transform-origin: 175px 57.5px;
+      animation: sheep-blink 3.5s ease-in-out infinite;
+    }
+    .is-eyes-happy { opacity: 0; transition: opacity 0.22s ease; }
+    .is-nostril { transform-origin: 196.5px 68px; }
+    .is-mouth-bleat { opacity: 0; transform-origin: 196px 75px; transition: opacity 0.14s ease, transform 0.14s ease; }
+
+    .intro-sheep-wrap.is-bleating .is-mouth-bleat {
+      opacity: 1;
+      animation: sheep-bleat-jaw 0.55s ease-in-out;
+    }
+    .intro-sheep-wrap.is-bleating .is-ear-near {
+      animation: intro-ear-perk 0.48s ease-in-out;
+    }
+
+    /* ===== 状态 1：奔跑进场（真实四腿分节交替奔跑步态 + 身体起伏 + 头部点动 + 耳朵摆动 + 尾巴摇 + 阴影起伏） ===== */
+    .intro-sheep-wrap.state-running .is-shadow {
+      animation: gallop-shadow 0.42s ease-in-out infinite;
+    }
     .intro-sheep-wrap.state-running .is-body {
-      animation: intro-gallop-body 0.32s ease-in-out infinite;
+      animation: intro-gallop-body 0.42s ease-in-out infinite;
     }
-    .intro-sheep-wrap.state-running .is-leg-fl {
-      animation: intro-leg-a 0.32s ease-in-out infinite;
+    .intro-sheep-wrap.state-running .is-head {
+      animation: intro-gallop-head 0.42s ease-in-out -0.05s infinite;
+    }
+    /* 四腿分节交替奔跑（后腿相位 0 / -0.07s，前腿相位 -0.21s / -0.28s） */
+    .intro-sheep-wrap.state-running .is-leg-bl {
+      animation: gallop-hind-upper 0.42s ease-in-out infinite;
+    }
+    .intro-sheep-wrap.state-running .is-shin-bl {
+      animation: gallop-hind-lower 0.42s ease-in-out infinite;
     }
     .intro-sheep-wrap.state-running .is-leg-br {
-      animation: intro-leg-a 0.32s ease-in-out infinite;
+      animation: gallop-hind-upper 0.42s ease-in-out -0.075s infinite;
+    }
+    .intro-sheep-wrap.state-running .is-shin-br {
+      animation: gallop-hind-lower 0.42s ease-in-out -0.075s infinite;
+    }
+    .intro-sheep-wrap.state-running .is-leg-fl {
+      animation: gallop-front-upper 0.42s ease-in-out -0.21s infinite;
+    }
+    .intro-sheep-wrap.state-running .is-shin-fl {
+      animation: gallop-front-lower 0.42s ease-in-out -0.21s infinite;
     }
     .intro-sheep-wrap.state-running .is-leg-fr {
-      animation: intro-leg-b 0.32s ease-in-out infinite;
+      animation: gallop-front-upper 0.42s ease-in-out -0.285s infinite;
     }
-    .intro-sheep-wrap.state-running .is-leg-bl {
-      animation: intro-leg-b 0.32s ease-in-out infinite;
+    .intro-sheep-wrap.state-running .is-shin-fr {
+      animation: gallop-front-lower 0.42s ease-in-out -0.285s infinite;
     }
-    .intro-sheep-wrap.state-running .is-ear-l {
-      animation: intro-ear-flap 0.32s ease-in-out infinite;
+    .intro-sheep-wrap.state-running .is-ear-near {
+      animation: intro-ear-run 0.42s ease-in-out -0.09s infinite;
     }
-    .intro-sheep-wrap.state-running .is-ear-r {
-      animation: intro-ear-flap 0.32s ease-in-out -0.14s infinite;
+    .intro-sheep-wrap.state-running .is-ear-far {
+      animation: intro-ear-run-far 0.42s ease-in-out -0.14s infinite;
     }
     .intro-sheep-wrap.state-running .is-tail {
       animation: intro-tail-wag 0.24s ease-in-out infinite alternate;
@@ -656,104 +737,234 @@
       animation: bell-jingle 0.28s ease-in-out infinite;
     }
     .intro-sheep-wrap.state-running .is-scarf-tail {
-      animation: scarf-flutter 0.32s ease-in-out infinite alternate;
+      animation: scarf-flutter 0.34s ease-in-out infinite alternate;
     }
 
-    /* 停下并用前蹄把贺卡递向观众 */
-    .intro-sheep-wrap.state-offering .is-body {
-      transform: translateY(-4px) rotate(-8deg);
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    /* ===== 状态 2：停下喘气起伏 + 前蹄抬起递贺卡 ===== */
+    .intro-sheep-wrap.state-offering .is-shadow {
+      animation: pant-shadow 0.88s ease-in-out infinite;
     }
+    .intro-sheep-wrap.state-offering .is-body {
+      transform: translateY(1px) rotate(-6deg);
+    }
+    .intro-sheep-wrap.state-offering .is-torso-breath {
+      animation: sheep-pant-breath 0.88s ease-in-out infinite;
+    }
+    .intro-sheep-wrap.state-offering .is-head {
+      animation: sheep-pant-head 0.88s ease-in-out infinite;
+    }
+    .intro-sheep-wrap.state-offering .is-nostril {
+      animation: sheep-nostril-pant 0.88s ease-in-out infinite;
+    }
+    /* 后腿稳稳着地支撑 */
+    .intro-sheep-wrap.state-offering .is-leg-bl {
+      transform: rotate(6deg);
+    }
+    .intro-sheep-wrap.state-offering .is-shin-bl {
+      transform: rotate(0deg);
+    }
+    .intro-sheep-wrap.state-offering .is-leg-br {
+      transform: rotate(4deg);
+    }
+    .intro-sheep-wrap.state-offering .is-shin-br {
+      transform: rotate(2deg);
+    }
+    /* 前腿分节抬起托举递出红色贺卡 */
     .intro-sheep-wrap.state-offering .is-leg-fl {
-      transform: rotate(-58deg) translate(6px, -6px);
-      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-56deg);
+    }
+    .intro-sheep-wrap.state-offering .is-shin-fl {
+      transform: rotate(-38deg);
     }
     .intro-sheep-wrap.state-offering .is-leg-fr {
-      transform: rotate(-66deg) translate(10px, -10px);
-      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-50deg);
+    }
+    .intro-sheep-wrap.state-offering .is-shin-fr {
+      transform: rotate(-42deg);
     }
     .intro-sheep-wrap.state-offering .is-back-card {
       opacity: 0;
-      transform: translate(34px, 14px) rotate(18deg) scale(0.7);
+      transform: translate(44px, 16px) rotate(18deg) scale(0.65);
     }
     .intro-sheep-wrap.state-offering .is-offered-card {
       opacity: 1;
-      transform: scale(1.16) translate(12px, -4px) rotate(-6deg);
+      transform: translate(0px, 0px) scale(1.06) rotate(-4deg);
     }
-    .intro-sheep-wrap.state-offering .is-eyes-open { opacity: 0; }
-    .intro-sheep-wrap.state-offering .is-eyes-happy { opacity: 1; }
+    .intro-sheep-wrap.state-offering .is-ear-near {
+      animation: intro-ear-idle 1.15s ease-in-out infinite;
+    }
+    .intro-sheep-wrap.state-offering .is-ear-far {
+      animation: intro-ear-idle 1.15s ease-in-out -0.4s infinite;
+    }
     .intro-sheep-wrap.state-offering .is-tail {
-      animation: intro-tail-wag 0.2s ease-in-out infinite alternate;
+      animation: intro-tail-wag 0.22s ease-in-out infinite alternate;
     }
     .intro-sheep-wrap.state-offering .is-bell {
-      animation: bell-jingle 0.22s ease-in-out infinite;
+      animation: bell-jingle 0.3s ease-in-out infinite;
     }
 
-    /* 展开贺卡后：小羊在旁边蹦跳庆祝 */
+    /* ===== 状态 3：展开贺卡后在旁边蹦跳庆祝 ===== */
     .intro-sheep-wrap.state-celebrating .is-back-card,
     .intro-sheep-wrap.state-celebrating .is-offered-card {
       opacity: 0;
     }
+    .intro-sheep-wrap.state-celebrating .is-shadow {
+      animation: celebrate-shadow 0.58s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
     .intro-sheep-wrap.state-celebrating .is-body {
-      animation: sheep-celebrate-hop 0.56s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: sheep-celebrate-hop 0.58s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .intro-sheep-wrap.state-celebrating .is-head {
+      animation: sheep-celebrate-head 0.58s ease-in-out infinite;
     }
     .intro-sheep-wrap.state-celebrating .is-leg-fl,
     .intro-sheep-wrap.state-celebrating .is-leg-fr {
-      animation: sheep-celebrate-front 0.56s ease-in-out infinite;
+      animation: sheep-celebrate-front-u 0.58s ease-in-out infinite;
+    }
+    .intro-sheep-wrap.state-celebrating .is-shin-fl,
+    .intro-sheep-wrap.state-celebrating .is-shin-fr {
+      animation: sheep-celebrate-front-l 0.58s ease-in-out infinite;
     }
     .intro-sheep-wrap.state-celebrating .is-leg-bl,
     .intro-sheep-wrap.state-celebrating .is-leg-br {
-      animation: sheep-celebrate-back 0.56s ease-in-out infinite;
+      animation: sheep-celebrate-back-u 0.58s ease-in-out infinite;
     }
-    .intro-sheep-wrap.state-celebrating .is-eyes-open { opacity: 0; }
+    .intro-sheep-wrap.state-celebrating .is-shin-bl,
+    .intro-sheep-wrap.state-celebrating .is-shin-br {
+      animation: sheep-celebrate-back-l 0.58s ease-in-out infinite;
+    }
+    .intro-sheep-wrap.state-celebrating .is-eye-blink { opacity: 0; animation: none; }
     .intro-sheep-wrap.state-celebrating .is-eyes-happy { opacity: 1; }
     .intro-sheep-wrap.state-celebrating .is-tail {
-      animation: intro-tail-wag 0.16s ease-in-out infinite alternate;
+      animation: intro-tail-wag 0.17s ease-in-out infinite alternate;
     }
-    .intro-sheep-wrap.state-celebrating .is-ear-l,
-    .intro-sheep-wrap.state-celebrating .is-ear-r {
-      animation: intro-ear-flap 0.36s ease-in-out infinite;
+    .intro-sheep-wrap.state-celebrating .is-ear-near {
+      animation: intro-ear-run 0.42s ease-in-out infinite;
+    }
+    .intro-sheep-wrap.state-celebrating .is-ear-far {
+      animation: intro-ear-run-far 0.42s ease-in-out -0.1s infinite;
     }
     .intro-sheep-wrap.state-celebrating .is-bell {
-      animation: bell-jingle 0.24s ease-in-out infinite;
+      animation: bell-jingle 0.25s ease-in-out infinite;
     }
 
+    @keyframes gallop-shadow {
+      0%, 100% { transform: scaleX(0.86) scaleY(0.76); opacity: 0.58; }
+      45% { transform: scaleX(1.06) scaleY(1.04); opacity: 0.94; }
+      72% { transform: scaleX(0.82) scaleY(0.72); opacity: 0.52; }
+    }
+    @keyframes pant-shadow {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.85; }
+      50% { transform: scaleX(1.04) scaleY(1.05); opacity: 0.94; }
+    }
+    @keyframes celebrate-shadow {
+      0%, 100% { transform: scaleX(1.02) scaleY(1); opacity: 0.88; }
+      42% { transform: scaleX(0.68) scaleY(0.58); opacity: 0.42; }
+    }
     @keyframes intro-gallop-body {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      45% { transform: translateY(-10px) rotate(-4deg); }
+      0%, 100% { transform: translateY(-9px) rotate(-4.5deg); }
+      25% { transform: translateY(-2px) rotate(1.5deg); }
+      50% { transform: translateY(3px) rotate(3.6deg); }
+      75% { transform: translateY(-6px) rotate(-2.8deg); }
     }
-    @keyframes intro-leg-a {
+    @keyframes intro-gallop-head {
+      0%, 100% { transform: rotate(-5.5deg) translateY(-1px); }
+      38% { transform: rotate(7.5deg) translateY(2px); }
+      72% { transform: rotate(-3.5deg) translateY(-1.5px); }
+    }
+    /* 后腿分节：大腿前收后蹬 + 小腿屈折展伸 */
+    @keyframes gallop-hind-upper {
       0%, 100% { transform: rotate(-32deg); }
-      50% { transform: rotate(34deg); }
+      28% { transform: rotate(10deg); }
+      54% { transform: rotate(38deg); }
+      78% { transform: rotate(-16deg); }
     }
-    @keyframes intro-leg-b {
-      0%, 100% { transform: rotate(32deg); }
-      50% { transform: rotate(-34deg); }
+    @keyframes gallop-hind-lower {
+      0%, 100% { transform: rotate(22deg); }
+      28% { transform: rotate(-8deg); }
+      54% { transform: rotate(-14deg); }
+      78% { transform: rotate(48deg); }
     }
-    @keyframes intro-ear-flap {
+    /* 前腿分节：上臂前伸后推 + 小腿膝关节屈收伸直 */
+    @keyframes gallop-front-upper {
+      0%, 100% { transform: rotate(-36deg); }
+      28% { transform: rotate(-14deg); }
+      54% { transform: rotate(34deg); }
+      78% { transform: rotate(4deg); }
+    }
+    @keyframes gallop-front-lower {
+      0%, 100% { transform: rotate(12deg); }
+      28% { transform: rotate(-6deg); }
+      54% { transform: rotate(28deg); }
+      78% { transform: rotate(52deg); }
+    }
+    @keyframes intro-ear-run {
+      0%, 100% { transform: rotate(-14deg); }
+      48% { transform: rotate(20deg); }
+    }
+    @keyframes intro-ear-run-far {
       0%, 100% { transform: rotate(-10deg); }
-      50% { transform: rotate(14deg); }
+      48% { transform: rotate(15deg); }
+    }
+    @keyframes intro-ear-idle {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes intro-ear-perk {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-22deg); }
+      70% { transform: rotate(8deg); }
     }
     @keyframes intro-tail-wag {
       0% { transform: rotate(-22deg); }
-      100% { transform: rotate(24deg); }
+      100% { transform: rotate(26deg); }
     }
     @keyframes scarf-flutter {
-      0% { transform: rotate(8deg) scaleX(0.96); }
-      100% { transform: rotate(26deg) scaleX(1.08); }
+      0% { transform: rotate(6deg) scaleX(0.95); }
+      100% { transform: rotate(28deg) scaleX(1.1); }
+    }
+    /* 停下喘气起伏：胸腹扩张收缩 + 头部轻微点动 + 鼻孔微张 */
+    @keyframes sheep-pant-breath {
+      0%, 100% { transform: scale(1, 1) translateY(0px); }
+      46% { transform: scale(1.032, 1.044) translateY(-2.4px); }
+    }
+    @keyframes sheep-pant-head {
+      0%, 100% { transform: rotate(2deg) translateY(0px); }
+      46% { transform: rotate(-3.5deg) translateY(-1.8px); }
+    }
+    @keyframes sheep-nostril-pant {
+      0%, 100% { transform: scale(1); }
+      46% { transform: scale(1.22, 1.18); }
+    }
+    @keyframes sheep-bleat-jaw {
+      0%, 100% { transform: scaleY(0.4); }
+      28%, 68% { transform: scaleY(1.15); }
     }
     @keyframes sheep-celebrate-hop {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      42% { transform: translateY(-20px) rotate(-5deg); }
-      70% { transform: translateY(-2px) rotate(2deg); }
+      40% { transform: translateY(-22px) rotate(-5.5deg); }
+      72% { transform: translateY(-2px) rotate(2.5deg); }
     }
-    @keyframes sheep-celebrate-front {
+    @keyframes sheep-celebrate-head {
       0%, 100% { transform: rotate(0deg); }
-      42% { transform: rotate(-36deg); }
+      40% { transform: rotate(-8deg); }
+      72% { transform: rotate(5deg); }
     }
-    @keyframes sheep-celebrate-back {
+    @keyframes sheep-celebrate-front-u {
       0%, 100% { transform: rotate(0deg); }
-      42% { transform: rotate(24deg); }
+      40% { transform: rotate(-42deg); }
+    }
+    @keyframes sheep-celebrate-front-l {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(42deg); }
+    }
+    @keyframes sheep-celebrate-back-u {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(30deg); }
+    }
+    @keyframes sheep-celebrate-back-l {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-10deg); }
     }
 
     /* 开场展开的红色贺卡容器（放大展开成名字、祝福、倒计时） */
@@ -1414,7 +1625,7 @@
 
     .companion-sheep-btn {
       position: relative;
-      width: 112px;
+      width: 126px;
       height: 106px;
       background: none;
       border: none;
@@ -1474,79 +1685,116 @@
       user-select: none;
     }
 
-    /* 陪伴庆祝小羊动画 */
+    /* 陪伴庆祝小羊动画（精细骨骼：呼吸起伏、轻跃、头点动、耳摆、尾摇、分节四腿、眨眼高光） */
     .cs-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 6px 10px rgba(64, 2, 6, 0.4));
+      filter: drop-shadow(0 6px 10px rgba(64, 2, 6, 0.38));
+    }
+
+    .cs-shadow {
+      transform-origin: 104px 160px;
+      animation: cs-shadow-pulse 0.92s ease-in-out infinite;
     }
 
     .cs-body {
-      transform-origin: 50px 54px;
-      animation: cs-hop 0.85s ease-in-out infinite;
+      transform-origin: 102px 96px;
+      animation: cs-hop 0.92s ease-in-out infinite;
+    }
+
+    .cs-torso-breath {
+      transform-origin: 98px 94px;
+      animation: sheep-pant-breath 1.84s ease-in-out infinite;
+    }
+
+    .cs-head {
+      transform-origin: 146px 68px;
+      animation: cs-head-bob 0.92s ease-in-out -0.08s infinite;
     }
 
     .companion-sheep-btn.is-excited .cs-svg {
-      animation: cs-big-leap 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cs-big-leap 0.66s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .cs-tail {
-      transform-origin: 20px 46px;
-      animation: intro-tail-wag 0.42s ease-in-out infinite alternate;
+      transform-origin: 42px 84px;
+      animation: intro-tail-wag 0.38s ease-in-out infinite alternate;
     }
 
     .cs-bell {
-      transform-origin: 64px 51px;
-      animation: bell-jingle 0.9s ease-in-out infinite;
+      transform-origin: 146px 95px;
+      animation: bell-jingle 0.92s ease-in-out infinite;
     }
 
-    .cs-ear-l {
-      transform-origin: 53px 29px;
-      animation: intro-ear-flap 1.4s ease-in-out infinite;
+    .cs-ear-near {
+      transform-origin: 152px 49px;
+      animation: intro-ear-idle 1.35s ease-in-out infinite;
     }
 
-    .cs-ear-r {
-      transform-origin: 76px 29px;
-      animation: intro-ear-flap 1.4s ease-in-out -0.7s infinite;
+    .cs-ear-far {
+      transform-origin: 162px 46px;
+      animation: intro-ear-idle 1.35s ease-in-out -0.45s infinite;
     }
 
-    .cs-leg-fl, .cs-leg-fr {
-      transform-origin: 58px 62px;
-      animation: cs-leg-bounce 0.85s ease-in-out infinite;
-    }
+    .cs-leg-fl { transform-origin: 120px 102px; animation: cs-leg-bounce 0.92s ease-in-out infinite; }
+    .cs-shin-fl { transform-origin: 119px 125px; animation: cs-shin-bounce 0.92s ease-in-out infinite; }
+    .cs-leg-fr { transform-origin: 134px 102px; animation: cs-leg-bounce 0.92s ease-in-out -0.08s infinite; }
+    .cs-shin-fr { transform-origin: 133px 125px; animation: cs-shin-bounce 0.92s ease-in-out -0.08s infinite; }
 
-    .cs-leg-bl, .cs-leg-br {
-      transform-origin: 35px 62px;
-      animation: cs-leg-bounce-b 0.85s ease-in-out infinite;
-    }
+    .cs-leg-bl { transform-origin: 64px 102px; animation: cs-leg-bounce-b 0.92s ease-in-out infinite; }
+    .cs-shin-bl { transform-origin: 64px 125px; animation: cs-shin-bounce-b 0.92s ease-in-out infinite; }
+    .cs-leg-br { transform-origin: 76px 102px; animation: cs-leg-bounce-b 0.92s ease-in-out -0.08s infinite; }
+    .cs-shin-br { transform-origin: 76px 125px; animation: cs-shin-bounce-b 0.92s ease-in-out -0.08s infinite; }
 
     .cs-eyes-open {
-      transform-origin: 66px 35px;
+      transform-origin: 175px 57.5px;
       animation: sheep-blink 3.8s infinite;
     }
-    .cs-eyes-happy { opacity: 0; }
+    .cs-eyes-happy { opacity: 0; transition: opacity 0.18s ease; }
+    .cs-mouth-bleat { opacity: 0; transform-origin: 196px 75px; transition: opacity 0.14s ease; }
+
     .companion-sheep-btn.is-excited .cs-eyes-open { opacity: 0; animation: none; }
     .companion-sheep-btn.is-excited .cs-eyes-happy { opacity: 1; }
+    .companion-sheep-btn.is-bleating .cs-mouth-bleat {
+      opacity: 1;
+      animation: sheep-bleat-jaw 0.55s ease-in-out;
+    }
 
+    @keyframes cs-shadow-pulse {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.86; }
+      45% { transform: scaleX(0.8) scaleY(0.72); opacity: 0.54; }
+    }
     @keyframes cs-hop {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      45% { transform: translateY(-9px) rotate(-3.2deg); }
+      45% { transform: translateY(-10px) rotate(-3.4deg); }
+    }
+    @keyframes cs-head-bob {
+      0%, 100% { transform: rotate(1.5deg); }
+      45% { transform: rotate(-5deg); }
     }
     @keyframes cs-big-leap {
       0% { transform: translateY(0) scale(1, 1); }
-      20% { transform: translateY(3px) scale(1.08, 0.9); }
-      48% { transform: translateY(-24px) scale(0.95, 1.08) rotate(-7deg); }
+      20% { transform: translateY(3px) scale(1.07, 0.91); }
+      48% { transform: translateY(-24px) scale(0.95, 1.07) rotate(-7deg); }
       74% { transform: translateY(-3px) scale(1.04, 0.95) rotate(3deg); }
       100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
     }
     @keyframes cs-leg-bounce {
       0%, 100% { transform: rotate(0deg); }
-      45% { transform: rotate(-18deg); }
+      45% { transform: rotate(-22deg); }
+    }
+    @keyframes cs-shin-bounce {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(28deg); }
     }
     @keyframes cs-leg-bounce-b {
       0%, 100% { transform: rotate(0deg); }
-      45% { transform: rotate(15deg); }
+      45% { transform: rotate(18deg); }
+    }
+    @keyframes cs-shin-bounce-b {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(-8deg); }
     }
     @keyframes bell-jingle {
       0%, 100% { transform: rotate(0deg); }
@@ -2443,8 +2691,8 @@
       }
 
       .companion-sheep-btn {
-        width: 84px;
-        height: 80px;
+        width: 98px;
+        height: 82px;
       }
 
       .countdown-grid {
@@ -2473,10 +2721,10 @@
       }
 
       .intro-sheep-wrap {
-        width: 138px;
-        height: 128px;
-        margin-left: -69px;
-        margin-top: -50px;
+        width: 164px;
+        height: 136px;
+        margin-left: -82px;
+        margin-top: -52px;
       }
 
       .intro-card-body {
@@ -2896,14 +3144,30 @@
       .fu-badge-bg,
       .gold-cloud-svg,
       .cs-body,
+      .cs-torso-breath,
+      .cs-head,
+      .cs-shadow,
       .cs-tail,
       .cs-bell,
-      .cs-ear-l,
-      .cs-ear-r,
+      .cs-ear-near,
+      .cs-ear-far,
       .cs-leg-fl,
+      .cs-shin-fl,
       .cs-leg-fr,
+      .cs-shin-fr,
       .cs-leg-bl,
+      .cs-shin-bl,
       .cs-leg-br,
+      .cs-shin-br,
+      .is-torso-breath,
+      .is-head,
+      .is-shadow,
+      .is-ear-near,
+      .is-ear-far,
+      .is-shin-fl,
+      .is-shin-fr,
+      .is-shin-bl,
+      .is-shin-br,
       .btn-golden-cta,
       .btn-golden-cta::after {
         animation: none !important;
@@ -3016,125 +3280,299 @@
       <!-- 奔跑进来、前蹄递贺卡、并在旁边蹦跳庆祝的生肖小羊 -->
       <div class="intro-sheep-wrap state-running" id="intro-sheep" role="button" tabindex="0" aria-label="点击开场小福羊咩咩叫">
         <div class="intro-sheep-bubble" id="intro-sheep-bubble">咩咩~ 送贺卡来啦！</div>
-        <svg class="intro-sheep-svg" viewBox="0 0 170 154" aria-hidden="true">
-          <!-- 地面阴影 -->
-          <ellipse cx="78" cy="134" rx="42" ry="8" fill="rgba(68, 2, 6, 0.36)" />
+        <svg class="intro-sheep-svg" viewBox="0 0 220 180" aria-hidden="true">
+          <defs>
+            <radialGradient id="isShadowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3E0206" stop-opacity="0.54" />
+              <stop offset="68%" stop-color="#4A0307" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#4A0307" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="isWoolMain" cx="44%" cy="32%" r="66%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="48%" stop-color="#FFFBF1" />
+              <stop offset="82%" stop-color="#F2E2C9" />
+              <stop offset="100%" stop-color="#DEC6A3" />
+            </radialGradient>
+            <linearGradient id="isWoolUnder" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#EFE0C8" />
+              <stop offset="100%" stop-color="#CDAE84" />
+            </linearGradient>
+            <linearGradient id="isWoolCurl" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="62%" stop-color="#FAF0DF" />
+              <stop offset="100%" stop-color="#DEC5A2" />
+            </linearGradient>
+            <linearGradient id="isFaceGrad" x1="15%" y1="10%" x2="88%" y2="92%">
+              <stop offset="0%" stop-color="#FFF2E0" />
+              <stop offset="52%" stop-color="#F3D2AE" />
+              <stop offset="100%" stop-color="#D7A376" />
+            </linearGradient>
+            <linearGradient id="isMuzzleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F0C59D" />
+              <stop offset="100%" stop-color="#CF946D" />
+            </linearGradient>
+            <linearGradient id="isLegNear" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FCE8CE" />
+              <stop offset="58%" stop-color="#E5BC90" />
+              <stop offset="100%" stop-color="#C9986B" />
+            </linearGradient>
+            <linearGradient id="isLegFar" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#DFBC94" />
+              <stop offset="60%" stop-color="#C2946A" />
+              <stop offset="100%" stop-color="#A67650" />
+            </linearGradient>
+            <linearGradient id="isHoofGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#5E3A2D" />
+              <stop offset="52%" stop-color="#331C15" />
+              <stop offset="100%" stop-color="#1C0E0A" />
+            </linearGradient>
+            <linearGradient id="isHornGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#FFF4BE" />
+              <stop offset="48%" stop-color="#F2B432" />
+              <stop offset="100%" stop-color="#A96009" />
+            </linearGradient>
+            <linearGradient id="isScarfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EC2026" />
+              <stop offset="100%" stop-color="#A80C13" />
+            </linearGradient>
+            <radialGradient id="isBellGrad" cx="34%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFF8D4" />
+              <stop offset="46%" stop-color="#F8C23C" />
+              <stop offset="100%" stop-color="#B0680B" />
+            </radialGradient>
+          </defs>
 
-          <!-- 四条可交替奔跑的小蹄子 -->
-          <g class="is-leg-bl">
-            <rect x="44" y="96" width="11" height="30" rx="5.5" fill="#F0D0AD" stroke="#C89E74" stroke-width="1.2" />
-            <rect x="44" y="118" width="11" height="9" rx="3" fill="#4D2D24" />
-          </g>
-          <g class="is-leg-br">
-            <rect x="59" y="96" width="11" height="30" rx="5.5" fill="#F8DEC1" stroke="#C89E74" stroke-width="1.2" />
-            <rect x="59" y="118" width="11" height="9" rx="3" fill="#4D2D24" />
-          </g>
-          <g class="is-leg-fl">
-            <rect x="86" y="96" width="11" height="30" rx="5.5" fill="#F0D0AD" stroke="#C89E74" stroke-width="1.2" />
-            <rect x="86" y="118" width="11" height="9" rx="3" fill="#4D2D24" />
-          </g>
-          <g class="is-leg-fr">
-            <rect x="100" y="96" width="11" height="30" rx="5.5" fill="#F8DEC1" stroke="#C89E74" stroke-width="1.2" />
-            <rect x="100" y="118" width="11" height="9" rx="3" fill="#4D2D24" />
-          </g>
+          <!-- 动态地面阴影（随跑动腾空、停下喘气、蹦跳缩放） -->
+          <ellipse class="is-shadow" cx="104" cy="160" rx="64" ry="10.5" fill="url(#isShadowGrad)" />
 
-          <!-- 小羊身体整体组 -->
+          <!-- 小羊整体骨骼（含身体起伏与四腿关节，确保腿与身体永不脱节） -->
           <g class="is-body">
-            <!-- 摇摆小尾巴 -->
-            <g class="is-tail">
-              <circle cx="26" cy="72" r="11" fill="#FFFDF8" stroke="#E8D6BC" stroke-width="1.8" />
-              <circle cx="21" cy="67" r="6" fill="#FFFDF8" />
+            <!-- 远侧后腿（大腿 -> 小腿 -> 偶蹄分节） -->
+            <g class="is-leg-bl">
+              <path d="M55 96 C49 110, 52 122, 60 127 L69 126 C73 115, 73 103, 69 96 Z" fill="url(#isLegFar)" stroke="#9B6E4A" stroke-width="1.1" />
+              <g class="is-shin-bl">
+                <path d="M60 123 C58 132, 57 142, 58 150 L66 150 C67 141, 68 132, 68 123 Z" fill="url(#isLegFar)" stroke="#9B6E4A" stroke-width="1" />
+                <path d="M57.5 148 L66.8 148 L68.5 156 C68.8 157.8, 66.2 158.8, 63.2 158.6 L62.2 155.5 L61 158.6 C58 158.6, 56 157.5, 56.4 155.6 Z" fill="url(#isHoofGrad)" />
+                <path d="M60 150.5 L65.5 150.5" stroke="#855C4C" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+              </g>
             </g>
 
-            <!-- 背上驮着的红色烫金贺卡（奔跑时醒目驮在背上，递卡时移至前蹄） -->
+            <!-- 远侧前腿（上臂 -> 小腿 -> 偶蹄分节） -->
+            <g class="is-leg-fl">
+              <path d="M113 96 C111 109, 113 121, 116 127 L124 127 C127 115, 128 103, 126 96 Z" fill="url(#isLegFar)" stroke="#9B6E4A" stroke-width="1.1" />
+              <g class="is-shin-fl">
+                <path d="M115.5 123 C115 133, 114.5 142, 115.5 150 L123 150 C123.6 141, 124 132, 123.5 123 Z" fill="url(#isLegFar)" stroke="#9B6E4A" stroke-width="1" />
+                <path d="M114.8 148 L123.6 148 L125.6 156 C126 157.8, 123.4 158.8, 120.4 158.6 L119.3 155.5 L118 158.6 C115.2 158.6, 113.5 157.5, 113.8 155.6 Z" fill="url(#isHoofGrad)" />
+                <path d="M117 150.5 L122.4 150.5" stroke="#855C4C" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+              </g>
+            </g>
+
+            <!-- 背上驮着的红色烫金贺卡（奔跑时驮在背上，停下递卡时平滑移至前蹄） -->
             <g class="is-back-card">
-              <rect x="44" y="28" width="42" height="30" rx="4" transform="rotate(-12 65 43)" fill="#D8181E" stroke="#FFE285" stroke-width="2.2" />
-              <rect x="49" y="32" width="32" height="22" rx="2" transform="rotate(-12 65 43)" fill="none" stroke="#F7C548" stroke-width="1" stroke-dasharray="3 2" />
-              <circle cx="65" cy="43" r="7.5" fill="#FFE285" />
-              <text x="65" y="47" text-anchor="middle" fill="#8C090F" font-size="10.5" font-weight="700" font-family="Songti SC, Noto Serif CJK SC, serif" transform="rotate(-12 65 43)">福</text>
-              <!-- 捆扎红卡的金丝带 -->
-              <path d="M52 58 Q66 64 81 55" stroke="#FFE07D" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <g transform="rotate(-11 86 50)">
+                <rect x="64" y="34" width="44" height="31" rx="4.5" fill="#D8161C" stroke="#FFE38A" stroke-width="2.1" />
+                <rect x="69" y="38.5" width="34" height="22" rx="2.2" fill="none" stroke="#F8C84A" stroke-width="1" stroke-dasharray="3 2" />
+                <circle cx="86" cy="49.5" r="7.8" fill="#FFE38A" />
+                <text x="86" y="53.5" text-anchor="middle" fill="#8C090F" font-size="10.8" font-weight="700" font-family="Songti SC, Noto Serif CJK SC, serif">福</text>
+              </g>
+              <path d="M68 65 Q87 72 106 61" stroke="#FFE17D" stroke-width="2.4" fill="none" stroke-linecap="round" />
             </g>
 
-            <!-- 蓬松云朵羊毛身体 -->
-            <g fill="#FFFDF8" stroke="#EAD8BE" stroke-width="1.8" stroke-linejoin="round">
-              <circle cx="46" cy="76" r="22" />
-              <circle cx="69" cy="70" r="25" />
-              <circle cx="91" cy="78" r="22" />
-              <circle cx="57" cy="88" r="19" />
-              <circle cx="79" cy="90" r="20" />
+            <!-- 摇摆蓬松小尾巴 -->
+            <g class="is-tail">
+              <path d="M44 79 C32 76, 22 83, 25 91 C28 97, 39 97, 45 90 Z" fill="url(#isWoolMain)" stroke="#D4BA96" stroke-width="1.4" />
+              <path d="M30 84 C34 81, 39 82, 41 86" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+              <path d="M29 90 C33 93, 39 92, 42 89" fill="none" stroke="#D4BA96" stroke-width="1.3" stroke-linecap="round" />
             </g>
-            <ellipse cx="70" cy="80" rx="33" ry="21" fill="#FFFDF8" />
-            <path d="M43 90 C54 101, 86 101, 98 88" fill="none" stroke="#F2E4CE" stroke-width="3.6" stroke-linecap="round" />
 
-            <!-- 正红喜庆围巾 + 飘带 -->
-            <path d="M82 72 C93 80, 109 80, 119 71 C121 78, 117 85, 105 88 C94 90, 84 85, 80 78 Z" fill="#D4161D" stroke="#FFE17D" stroke-width="1.2" />
+            <!-- 躯干呼吸/喘气起伏组：真实比例羊身 + 多层弧线阴影蓬松羊毛卷 -->
+            <g class="is-torso-breath">
+              <!-- 底层腹部与后臀体积阴影 -->
+              <path d="M46 84 C41 96, 48 111, 61 114 C75 118, 95 119, 114 116 C130 113, 143 105, 146 92 C148 80, 140 68, 127 65 C106 58, 72 58, 55 68 C47 72, 44 78, 46 84 Z" fill="url(#isWoolUnder)" />
+
+              <!-- 主体蓬松波浪羊毛外轮廓（真实水平体态比例） -->
+              <path d="M45 81
+                       C40 73, 47 63, 57 64
+                       C61 56, 73 54, 82 59
+                       C89 53, 102 53, 109 59
+                       C117 54, 130 56, 135 64
+                       C144 63, 152 71, 149 81
+                       C153 89, 148 100, 139 103
+                       C136 111, 125 115, 115 112
+                       C107 117, 94 118, 86 113
+                       C77 117, 65 116, 59 109
+                       C49 110, 41 102, 44 93
+                       C39 89, 40 84, 45 81 Z"
+                    fill="url(#isWoolMain)" stroke="#D4BA96" stroke-width="1.6" stroke-linejoin="round" />
+
+              <!-- 腹部柔和弧线阴影（增强立体圆润感） -->
+              <path d="M56 105 C74 115, 114 115, 136 101" fill="none" stroke="#DCC4A2" stroke-width="5.5" stroke-linecap="round" opacity="0.65" />
+              <path d="M62 108 C82 115, 110 114, 129 105" fill="none" stroke="#C9AA81" stroke-width="2" stroke-linecap="round" opacity="0.48" />
+
+              <!-- 多层蓬松羊毛卷（弧线阴影 + 蓬松卷毛亮边） -->
+              <g fill="url(#isWoolCurl)" stroke="#D4B994" stroke-width="1.25" stroke-linecap="round">
+                <!-- 后臀与腰侧卷毛层 -->
+                <path d="M52 80 C49 71, 61 66, 67 74 C70 79, 64 87, 56 85" />
+                <path d="M55 96 C50 90, 58 82, 67 86 C73 89, 71 99, 62 100" />
+                <path d="M71 75 C69 65, 83 61, 90 69 C94 75, 87 84, 78 82" />
+                <path d="M74 96 C70 88, 81 81, 91 86 C97 90, 94 101, 83 102" />
+                <!-- 背部与胸侧卷毛层 -->
+                <path d="M93 74 C92 64, 106 61, 113 69 C116 75, 110 84, 100 82" />
+                <path d="M96 95 C93 87, 105 81, 114 86 C120 90, 116 101, 106 101" />
+                <path d="M116 75 C115 65, 129 63, 136 71 C140 77, 133 86, 124 84" />
+                <path d="M119 94 C117 86, 129 81, 138 87 C143 92, 138 102, 129 101" />
+                <!-- 中心蓬松叠层小卷 -->
+                <path d="M64 87 C63 81, 73 79, 77 85 C79 89, 74 94, 68 92" />
+                <path d="M85 84 C84 78, 95 76, 99 82 C101 87, 96 92, 89 90" />
+                <path d="M107 84 C106 78, 117 76, 121 82 C123 87, 118 92, 111 90" />
+              </g>
+
+              <!-- 羊毛卷顶部高光弧线（模拟暖光洒在蓬松毛尖上） -->
+              <g fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" opacity="0.88">
+                <path d="M61 62 C67 57, 76 57, 81 61" />
+                <path d="M89 59 C95 55, 104 55, 109 60" />
+                <path d="M116 60 C122 57, 130 59, 134 64" />
+                <path d="M74 70 C79 66, 85 67, 88 71" />
+                <path d="M96 69 C101 65, 108 66, 111 70" />
+                <path d="M119 71 C124 67, 131 68, 134 72" />
+              </g>
+
+              <!-- 卷毛底缘柔和深阴影弧线 -->
+              <g fill="none" stroke="#C9AB84" stroke-width="1.15" stroke-linecap="round" opacity="0.55">
+                <path d="M57 86 C62 88, 67 86, 69 81" />
+                <path d="M77 83 C83 85, 89 83, 91 77" />
+                <path d="M100 83 C106 85, 112 83, 114 77" />
+                <path d="M80 102 C87 104, 93 101, 95 96" />
+                <path d="M104 101 C111 103, 117 100, 119 95" />
+              </g>
+            </g>
+
+            <!-- 近侧后腿（大腿 -> 小腿 -> 偶蹄分节） -->
+            <g class="is-leg-br">
+              <path d="M67 96 C62 110, 64 122, 72 127 L81 126 C85 115, 85 103, 81 96 Z" fill="url(#isLegNear)" stroke="#BA8D63" stroke-width="1.15" />
+              <path d="M70 102 C69 110, 70 118, 73 123" fill="none" stroke="#FFF4E4" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+              <g class="is-shin-br">
+                <path d="M72 123 C70 132, 69 142, 70 150 L78 150 C79 141, 80 132, 80 123 Z" fill="url(#isLegNear)" stroke="#BA8D63" stroke-width="1.05" />
+                <path d="M69.2 148 L78.8 148 L80.8 156.2 C81.2 158, 78.6 159, 75.4 158.8 L74.3 155.4 L73 158.8 C70 158.8, 68 157.7, 68.4 155.8 Z" fill="url(#isHoofGrad)" />
+                <path d="M71.5 150.5 L77.4 150.5" stroke="#9B6E5B" stroke-width="1" stroke-linecap="round" opacity="0.72" />
+              </g>
+            </g>
+
+            <!-- 近侧前腿（上臂 -> 小腿 -> 偶蹄分节） -->
+            <g class="is-leg-fr">
+              <path d="M126 96 C124 109, 126 121, 130 127 L138 127 C141 115, 142 103, 140 96 Z" fill="url(#isLegNear)" stroke="#BA8D63" stroke-width="1.15" />
+              <path d="M129 102 C128.5 110, 129.5 118, 131.5 123" fill="none" stroke="#FFF4E4" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+              <g class="is-shin-fr">
+                <path d="M129.5 123 C129 133, 128.5 142, 129.5 150 L137 150 C137.8 141, 138 132, 137.5 123 Z" fill="url(#isLegNear)" stroke="#BA8D63" stroke-width="1.05" />
+                <path d="M128.8 148 L137.8 148 L139.8 156.2 C140.2 158, 137.6 159, 134.5 158.8 L133.4 155.4 L132.1 158.8 C129.2 158.8, 127.4 157.7, 127.8 155.8 Z" fill="url(#isHoofGrad)" />
+                <path d="M131 150.5 L136.5 150.5" stroke="#9B6E5B" stroke-width="1" stroke-linecap="round" opacity="0.72" />
+              </g>
+            </g>
+
+            <!-- 腿根衔接羊毛袖口（让近侧四肢自然从厚羊毛中伸出） -->
+            <g fill="url(#isWoolCurl)" stroke="#D4BA96" stroke-width="1.2">
+              <path d="M62 98 C64 91, 79 90, 84 98 C82 104, 67 105, 62 98 Z" />
+              <path d="M121 98 C123 91, 139 90, 144 98 C142 104, 126 105, 121 98 Z" />
+            </g>
+
+            <!-- 正红喜庆丝绸围巾 + 飘带 + 闪亮金铃铛 -->
             <g class="is-scarf-tail">
-              <path d="M86 80 L72 103 L84 105 L94 84 Z" fill="#B81017" stroke="#FFE17D" stroke-width="1" />
-              <path d="M72 103 L70 110 M77 104 L76 111 M83 105 L83 111" stroke="#FFE17D" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M134 90 L115 113 L127 116 L142 94 Z" fill="#B50E15" stroke="#FFE17D" stroke-width="1.1" />
+              <path d="M115 113 L112 120 M120.5 114.5 L118.5 121.5 M126.5 116 L126 122" stroke="#FFE285" stroke-width="1.8" stroke-linecap="round" />
             </g>
-
-            <!-- 闪亮金铃铛 -->
+            <path d="M130 78 C140 87, 155 88, 163 79 C165 86, 160 94, 148 96 C137 97, 129 91, 127 84 Z" fill="url(#isScarfGrad)" stroke="#FFE285" stroke-width="1.2" />
             <g class="is-bell">
-              <circle cx="104" cy="88" r="8.2" fill="#F8C846" stroke="#9E620C" stroke-width="1.5" />
-              <path d="M97.5 88 H110.5" stroke="#9E620C" stroke-width="1.3" />
-              <circle cx="104" cy="91" r="1.8" fill="#7D4908" />
-              <circle cx="101.2" cy="85" r="2" fill="#FFF8D6" />
+              <circle cx="147" cy="98" r="8" fill="url(#isBellGrad)" stroke="#9A5C0A" stroke-width="1.35" />
+              <path d="M140.5 98 H153.5" stroke="#9A5C0A" stroke-width="1.2" />
+              <circle cx="147" cy="100.8" r="1.7" fill="#784206" />
+              <circle cx="144.3" cy="95.2" r="2.1" fill="#FFFBE0" />
             </g>
 
-            <!-- 摆动垂耳 -->
-            <g class="is-ear-l">
-              <ellipse cx="83" cy="48" rx="11" ry="6.2" transform="rotate(-24 83 48)" fill="#F5D7B6" stroke="#DDB78E" stroke-width="1.5" />
-              <ellipse cx="83" cy="48.5" rx="6.4" ry="3.2" transform="rotate(-24 83 48.5)" fill="#E99890" fill-opacity="0.6" />
+            <!-- 可点动精细头部（含远近垂耳、螺旋金角、羊毛刘海、眨眼高光、鼻孔、微笑嘴巴） -->
+            <g class="is-head">
+              <!-- 远侧耳朵 -->
+              <g class="is-ear-far">
+                <path d="M161 45 C171 36, 186 38, 190 46 C185 52, 172 52, 161 48 Z" fill="#E3BC94" stroke="#B98D64" stroke-width="1.2" />
+                <path d="M167 45.5 C174 41.5, 182 42.5, 185 46" fill="none" stroke="#D98B82" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+              </g>
+
+              <!-- 远侧螺旋金羊角 -->
+              <path d="M167 39 C174 26, 188 26, 186 37 C185 41, 179 42, 177 38" fill="none" stroke="url(#isHornGrad)" stroke-width="5.2" stroke-linecap="round" />
+
+              <!-- 真实比例羊脸与鼻梁吻部 -->
+              <path d="M146 53
+                       C149 41, 164 37, 177 43
+                       C186 48, 195 56, 202 63.5
+                       C205.5 67.5, 204.5 74.5, 198.5 77.8
+                       C191.5 81.5, 179.5 82.5, 167 80.2
+                       C154 77.8, 145.5 71, 144.5 61.5 Z"
+                    fill="url(#isFaceGrad)" stroke="#C6966C" stroke-width="1.5" stroke-linejoin="round" />
+
+              <!-- 柔和鼻梁与吻部立体阴影 -->
+              <path d="M180 51 C189 56, 197 62, 201 67 C203 71, 201 76, 195 77.5 C189 79, 185 75, 185 69 C185 63, 182 57, 180 51 Z" fill="url(#isMuzzleGrad)" opacity="0.52" />
+              <path d="M174 47 C183 51, 192 58, 197 64" fill="none" stroke="#FFF6EA" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+
+              <!-- 喜庆暖意腮红 -->
+              <ellipse cx="169" cy="68.5" rx="6.2" ry="3.4" fill="#E86A64" fill-opacity="0.34" />
+
+              <!-- 头顶蓬松卷毛刘海 -->
+              <g fill="url(#isWoolCurl)" stroke="#D4BA96" stroke-width="1.25">
+                <path d="M145 50 C142 42, 151 34, 159 38 C164 31, 176 32, 179 40 C184 42, 183 50, 175 50 C169 53, 161 52, 156 50 C151 53, 146 53, 145 50 Z" />
+                <path d="M153 45 C154 39, 163 38, 166 43" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+                <path d="M166 42 C169 38, 176 39, 178 44" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+              </g>
+
+              <!-- 近侧螺旋金羊角（带自然生长纹理） -->
+              <path d="M155 41 C146 27, 158 18, 168 25 C174 29, 172 38, 165 39" fill="none" stroke="url(#isHornGrad)" stroke-width="5.8" stroke-linecap="round" />
+              <path d="M152 33 L156 35 M154 27 L158 29 M160 23 L162 27" stroke="#9B5707" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
+
+              <!-- 近侧垂耳（叶形柔耳，随跑动惯性摆动） -->
+              <g class="is-ear-near">
+                <path d="M153 48 C141 44, 126 51, 124 61 C131 66, 146 63, 154 55 Z" fill="url(#isFaceGrad)" stroke="#C4956A" stroke-width="1.35" stroke-linejoin="round" />
+                <path d="M149 52 C140 50, 131 54, 129 59.5 C135 62, 144 60, 149 55 Z" fill="#E69B90" fill-opacity="0.62" />
+                <path d="M149 49.5 C141 47.5, 132 51, 128 56" fill="none" stroke="#FFF4E5" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+              </g>
+
+              <!-- 逼真灵动眼睛（带眼睑折痕、琥珀深瞳、双高光与自然眨眼动画） -->
+              <g class="is-eye-blink">
+                <path d="M168.5 53.5 Q175 49.8 181.5 54" fill="none" stroke="#9F6F4D" stroke-width="1.2" stroke-linecap="round" />
+                <ellipse cx="175" cy="57.5" rx="5.4" ry="4.9" fill="#FFFDF9" stroke="#7A4C36" stroke-width="1.1" />
+                <ellipse cx="175.6" cy="57.5" rx="3.9" ry="4.1" fill="#3B2117" />
+                <ellipse cx="175.9" cy="57.5" rx="2.4" ry="2.2" fill="#170B08" />
+                <!-- 双层高光（主高光 + 辅助反光点） -->
+                <circle cx="177.2" cy="55.6" r="1.55" fill="#FFFFFF" />
+                <circle cx="173.8" cy="59.2" r="0.78" fill="#FFF5DC" opacity="0.88" />
+              </g>
+
+              <!-- 开心弯弯笑眼 -->
+              <g class="is-eyes-happy" fill="none" stroke="#361E16" stroke-width="2.4" stroke-linecap="round">
+                <path d="M169.5 58.5 Q175.2 52.2 181 58.2" />
+                <path d="M180.5 57.5 L182.8 55.8" stroke-width="1.4" />
+              </g>
+
+              <!-- 逼真鼻孔（随停下喘气微张） -->
+              <g class="is-nostril">
+                <path d="M194.2 67.2 C196 65.8, 198.6 66.8, 198.2 69.2 C197.4 70.2, 195 69.4, 194.2 67.2 Z" fill="#6F3930" />
+                <path d="M201 66.4 C202 66.6, 202.6 67.8, 202 69" fill="none" stroke="#854B40" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+              </g>
+
+              <!-- 羊嘴与人中微笑线 + 叫声张嘴动画层 -->
+              <g class="is-mouth">
+                <path d="M197.4 69.6 C197.2 72.2, 196.4 74.2, 194.6 75.4" fill="none" stroke="#7A4237" stroke-width="1.45" stroke-linecap="round" />
+                <path d="M187.5 74.2 C191.2 76.6, 195.8 76.5, 199.4 74.4" fill="none" stroke="#6B372E" stroke-width="1.65" stroke-linecap="round" />
+              </g>
+              <g class="is-mouth-bleat">
+                <ellipse cx="195.4" cy="76.2" rx="4.2" ry="2.8" fill="#8B3332" stroke="#5E2924" stroke-width="1.1" />
+                <ellipse cx="195.8" cy="77.2" rx="2.4" ry="1.2" fill="#E37C7A" />
+              </g>
             </g>
-            <g class="is-ear-r">
-              <ellipse cx="128" cy="48" rx="11" ry="6.2" transform="rotate(24 128 48)" fill="#F5D7B6" stroke="#DDB78E" stroke-width="1.5" />
-              <ellipse cx="128" cy="48.5" rx="6.4" ry="3.2" transform="rotate(24 128 48.5)" fill="#E99890" fill-opacity="0.6" />
-            </g>
 
-            <!-- 金色弯弯羊角 -->
-            <path d="M93 31 C86 20, 95 13, 102 20" fill="none" stroke="#F5C042" stroke-width="5.2" stroke-linecap="round" />
-            <path d="M118 31 C125 20, 116 13, 109 20" fill="none" stroke="#F5C042" stroke-width="5.2" stroke-linecap="round" />
-
-            <!-- 软萌脸庞 -->
-            <ellipse cx="106" cy="56" rx="21.5" ry="18.5" fill="#FBE5CC" stroke="#E0BC96" stroke-width="1.6" />
-
-            <!-- 头顶卷毛刘海 -->
-            <g fill="#FFFDF8" stroke="#EAD8BE" stroke-width="1.5">
-              <circle cx="95" cy="36" r="8" />
-              <circle cx="106" cy="33" r="9.5" />
-              <circle cx="117" cy="36" r="8" />
-            </g>
-            <ellipse cx="106" cy="37" rx="14" ry="6.5" fill="#FFFDF8" />
-
-            <!-- 喜庆腮红 -->
-            <ellipse cx="94" cy="61" rx="4.4" ry="2.6" fill="#EB6460" fill-opacity="0.56" />
-            <ellipse cx="119" cy="61" rx="4.4" ry="2.6" fill="#EB6460" fill-opacity="0.56" />
-
-            <!-- 睁开的大眼睛 -->
-            <g class="is-eyes-open">
-              <circle cx="99" cy="54.5" r="3.6" fill="#2D1A16" />
-              <circle cx="114.5" cy="54.5" r="3.6" fill="#2D1A16" />
-              <circle cx="100.2" cy="53.2" r="1.25" fill="#FFFFFF" />
-              <circle cx="115.7" cy="53.2" r="1.25" fill="#FFFFFF" />
-            </g>
-
-            <!-- 开心笑弯眼 -->
-            <g class="is-eyes-happy" stroke="#2D1A16" stroke-width="2.6" fill="none" stroke-linecap="round">
-              <path d="M94.5 55.5 Q99 50.5 103.5 55.5" />
-              <path d="M110 55.5 Q114.5 50.5 119 55.5" />
-            </g>
-
-            <!-- 小鼻嘴 -->
-            <path d="M104.5 60.5 L108 60.5 L106.2 62.6 Z" fill="#CC746A" />
-            <path d="M101.8 64.5 Q106.2 68.2 110.6 64.5" fill="none" stroke="#6B3D34" stroke-width="2" stroke-linecap="round" />
-
-            <!-- 前蹄递向观众的红色贺卡 -->
+            <!-- 前蹄抬起递向观众的红色烫金贺卡 -->
             <g class="is-offered-card">
-              <rect x="114" y="68" width="46" height="34" rx="5" fill="#DF1A20" stroke="#FFE488" stroke-width="2.4" />
-              <rect x="119" y="73" width="36" height="24" rx="2.5" fill="none" stroke="#F8C64A" stroke-width="1.1" />
-              <circle cx="137" cy="85" r="8.5" fill="#FFE488" />
-              <text x="137" y="89.5" text-anchor="middle" fill="#82090F" font-size="11.5" font-weight="700" font-family="Songti SC, Noto Serif CJK SC, serif">贺</text>
+              <rect x="158" y="76" width="50" height="36" rx="5.5" fill="#DF1920" stroke="#FFE488" stroke-width="2.4" />
+              <rect x="163" y="81" width="40" height="26" rx="2.8" fill="none" stroke="#F8C84A" stroke-width="1.15" />
+              <circle cx="183" cy="94" r="9.2" fill="#FFE488" />
+              <text x="183" y="98.6" text-anchor="middle" fill="#82090F" font-size="12.2" font-weight="700" font-family="Songti SC, Noto Serif CJK SC, serif">贺</text>
             </g>
           </g>
         </svg>
@@ -3330,89 +3768,182 @@
               <div class="sheep-companion-dock">
                 <button type="button" class="companion-sheep-btn" id="companion-sheep" aria-label="点击旁边蹦跳的小福羊咩咩叫并放烟花">
                   <span class="companion-bubble" id="companion-bubble" aria-live="polite">咩咩 · 新年大吉</span>
-                  <svg class="cs-svg" viewBox="0 0 96 92" aria-hidden="true">
-                    <ellipse cx="48" cy="83" rx="23" ry="4.5" fill="rgba(68, 2, 6, 0.36)" />
-                    <g class="cs-leg-bl">
-                      <rect x="28" y="62" width="7" height="17" rx="3.5" fill="#EED0AE" />
-                      <rect x="28" y="74" width="7" height="5" rx="2" fill="#4E2D24" />
-                    </g>
-                    <g class="cs-leg-br">
-                      <rect x="37" y="62" width="7" height="17" rx="3.5" fill="#F8DEC0" />
-                      <rect x="37" y="74" width="7" height="5" rx="2" fill="#4E2D24" />
-                    </g>
-                    <g class="cs-leg-fl">
-                      <rect x="53" y="62" width="7" height="17" rx="3.5" fill="#EED0AE" />
-                      <rect x="53" y="74" width="7" height="5" rx="2" fill="#4E2D24" />
-                    </g>
-                    <g class="cs-leg-fr">
-                      <rect x="61" y="62" width="7" height="17" rx="3.5" fill="#F8DEC0" />
-                      <rect x="61" y="74" width="7" height="5" rx="2" fill="#4E2D24" />
-                    </g>
+                  <svg class="cs-svg" viewBox="0 0 220 180" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="csShadowGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#3E0206" stop-opacity="0.52" />
+                        <stop offset="68%" stop-color="#4A0307" stop-opacity="0.24" />
+                        <stop offset="100%" stop-color="#4A0307" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="csWoolMain" cx="44%" cy="32%" r="66%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="48%" stop-color="#FFFBF1" />
+                        <stop offset="82%" stop-color="#F2E2C9" />
+                        <stop offset="100%" stop-color="#DEC6A3" />
+                      </radialGradient>
+                      <linearGradient id="csWoolUnder" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#EFE0C8" />
+                        <stop offset="100%" stop-color="#CDAE84" />
+                      </linearGradient>
+                      <linearGradient id="csWoolCurl" x1="20%" y1="0%" x2="80%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="62%" stop-color="#FAF0DF" />
+                        <stop offset="100%" stop-color="#DEC5A2" />
+                      </linearGradient>
+                      <linearGradient id="csFaceGrad" x1="15%" y1="10%" x2="88%" y2="92%">
+                        <stop offset="0%" stop-color="#FFF2E0" />
+                        <stop offset="52%" stop-color="#F3D2AE" />
+                        <stop offset="100%" stop-color="#D7A376" />
+                      </linearGradient>
+                      <linearGradient id="csMuzzleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F0C59D" />
+                        <stop offset="100%" stop-color="#CF946D" />
+                      </linearGradient>
+                      <linearGradient id="csLegNear" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FCE8CE" />
+                        <stop offset="58%" stop-color="#E5BC90" />
+                        <stop offset="100%" stop-color="#C9986B" />
+                      </linearGradient>
+                      <linearGradient id="csLegFar" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#DFBC94" />
+                        <stop offset="60%" stop-color="#C2946A" />
+                        <stop offset="100%" stop-color="#A67650" />
+                      </linearGradient>
+                      <linearGradient id="csHoofGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                        <stop offset="0%" stop-color="#5E3A2D" />
+                        <stop offset="52%" stop-color="#331C15" />
+                        <stop offset="100%" stop-color="#1C0E0A" />
+                      </linearGradient>
+                      <linearGradient id="csHornGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF4BE" />
+                        <stop offset="48%" stop-color="#F2B432" />
+                        <stop offset="100%" stop-color="#A96009" />
+                      </linearGradient>
+                      <linearGradient id="csScarfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#EC2026" />
+                        <stop offset="100%" stop-color="#A80C13" />
+                      </linearGradient>
+                      <radialGradient id="csBellGrad" cx="34%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#FFF8D4" />
+                        <stop offset="46%" stop-color="#F8C23C" />
+                        <stop offset="100%" stop-color="#B0680B" />
+                      </radialGradient>
+                    </defs>
+
+                    <ellipse class="cs-shadow" cx="104" cy="160" rx="64" ry="10.5" fill="url(#csShadowGrad)" />
+
                     <g class="cs-body">
+                      <g class="cs-leg-bl">
+                        <path d="M55 96 C49 110, 52 122, 60 127 L69 126 C73 115, 73 103, 69 96 Z" fill="url(#csLegFar)" stroke="#9B6E4A" stroke-width="1.1" />
+                        <g class="cs-shin-bl">
+                          <path d="M60 123 C58 132, 57 142, 58 150 L66 150 C67 141, 68 132, 68 123 Z" fill="url(#csLegFar)" stroke="#9B6E4A" stroke-width="1" />
+                          <path d="M57.5 148 L66.8 148 L68.5 156 C68.8 157.8, 66.2 158.8, 63.2 158.6 L62.2 155.5 L61 158.6 C58 158.6, 56 157.5, 56.4 155.6 Z" fill="url(#csHoofGrad)" />
+                        </g>
+                      </g>
+                      <g class="cs-leg-fl">
+                        <path d="M113 96 C111 109, 113 121, 116 127 L124 127 C127 115, 128 103, 126 96 Z" fill="url(#csLegFar)" stroke="#9B6E4A" stroke-width="1.1" />
+                        <g class="cs-shin-fl">
+                          <path d="M115.5 123 C115 133, 114.5 142, 115.5 150 L123 150 C123.6 141, 124 132, 123.5 123 Z" fill="url(#csLegFar)" stroke="#9B6E4A" stroke-width="1" />
+                          <path d="M114.8 148 L123.6 148 L125.6 156 C126 157.8, 123.4 158.8, 120.4 158.6 L119.3 155.5 L118 158.6 C115.2 158.6, 113.5 157.5, 113.8 155.6 Z" fill="url(#csHoofGrad)" />
+                        </g>
+                      </g>
+
                       <g class="cs-tail">
-                        <circle cx="17" cy="46" r="7" fill="#FFFDF8" stroke="#E5D5BF" stroke-width="1.4" />
-                        <circle cx="14" cy="43" r="4" fill="#FFFDF8" />
+                        <path d="M44 79 C32 76, 22 83, 25 91 C28 97, 39 97, 45 90 Z" fill="url(#csWoolMain)" stroke="#D4BA96" stroke-width="1.4" />
+                        <path d="M30 84 C34 81, 39 82, 41 86" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
                       </g>
-                      <g fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.4" stroke-linejoin="round">
-                        <circle cx="30" cy="49" r="13.5" />
-                        <circle cx="44" cy="45" r="15.5" />
-                        <circle cx="57" cy="50" r="13.5" />
-                        <circle cx="36" cy="56" r="12" />
-                        <circle cx="49" cy="57" r="12.5" />
+
+                      <g class="cs-torso-breath">
+                        <path d="M46 84 C41 96, 48 111, 61 114 C75 118, 95 119, 114 116 C130 113, 143 105, 146 92 C148 80, 140 68, 127 65 C106 58, 72 58, 55 68 C47 72, 44 78, 46 84 Z" fill="url(#csWoolUnder)" />
+                        <path d="M45 81 C40 73, 47 63, 57 64 C61 56, 73 54, 82 59 C89 53, 102 53, 109 59 C117 54, 130 56, 135 64 C144 63, 152 71, 149 81 C153 89, 148 100, 139 103 C136 111, 125 115, 115 112 C107 117, 94 118, 86 113 C77 117, 65 116, 59 109 C49 110, 41 102, 44 93 C39 89, 40 84, 45 81 Z" fill="url(#csWoolMain)" stroke="#D4BA96" stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M56 105 C74 115, 114 115, 136 101" fill="none" stroke="#DCC4A2" stroke-width="5.5" stroke-linecap="round" opacity="0.65" />
+                        <g fill="url(#csWoolCurl)" stroke="#D4B994" stroke-width="1.25" stroke-linecap="round">
+                          <path d="M52 80 C49 71, 61 66, 67 74 C70 79, 64 87, 56 85" />
+                          <path d="M55 96 C50 90, 58 82, 67 86 C73 89, 71 99, 62 100" />
+                          <path d="M71 75 C69 65, 83 61, 90 69 C94 75, 87 84, 78 82" />
+                          <path d="M74 96 C70 88, 81 81, 91 86 C97 90, 94 101, 83 102" />
+                          <path d="M93 74 C92 64, 106 61, 113 69 C116 75, 110 84, 100 82" />
+                          <path d="M96 95 C93 87, 105 81, 114 86 C120 90, 116 101, 106 101" />
+                          <path d="M116 75 C115 65, 129 63, 136 71 C140 77, 133 86, 124 84" />
+                          <path d="M119 94 C117 86, 129 81, 138 87 C143 92, 138 102, 129 101" />
+                          <path d="M85 84 C84 78, 95 76, 99 82 C101 87, 96 92, 89 90" />
+                          <path d="M107 84 C106 78, 117 76, 121 82 C123 87, 118 92, 111 90" />
+                        </g>
+                        <g fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" opacity="0.88">
+                          <path d="M61 62 C67 57, 76 57, 81 61" />
+                          <path d="M89 59 C95 55, 104 55, 109 60" />
+                          <path d="M116 60 C122 57, 130 59, 134 64" />
+                          <path d="M74 70 C79 66, 85 67, 88 71" />
+                          <path d="M96 69 C101 65, 108 66, 111 70" />
+                        </g>
                       </g>
-                      <ellipse cx="44" cy="51" rx="20" ry="13.5" fill="#FFFDF8" />
-                      <path d="M27 57 C34 64, 54 64, 62 56" fill="none" stroke="#EFE2CE" stroke-width="2.5" stroke-linecap="round" />
 
-                      <!-- 红围巾金流苏 -->
-                      <path d="M52 46 C58 51, 68 51, 74 45 C75 49, 73 53, 66 55 C59 56, 53 53, 51 49 Z" fill="#D4161D" stroke="#FFE17D" stroke-width="0.9" />
-                      <path d="M54 51 L47 64 L54 65 L59 53 Z" fill="#B21017" />
-                      <path d="M47 64 L46 68 M50 64.5 L49.5 68.5 M53.5 65 L53.5 68.5" stroke="#FFE17D" stroke-width="1.2" stroke-linecap="round" />
+                      <g class="cs-leg-br">
+                        <path d="M67 96 C62 110, 64 122, 72 127 L81 126 C85 115, 85 103, 81 96 Z" fill="url(#csLegNear)" stroke="#BA8D63" stroke-width="1.15" />
+                        <g class="cs-shin-br">
+                          <path d="M72 123 C70 132, 69 142, 70 150 L78 150 C79 141, 80 132, 80 123 Z" fill="url(#csLegNear)" stroke="#BA8D63" stroke-width="1.05" />
+                          <path d="M69.2 148 L78.8 148 L80.8 156.2 C81.2 158, 78.6 159, 75.4 158.8 L74.3 155.4 L73 158.8 C70 158.8, 68 157.7, 68.4 155.8 Z" fill="url(#csHoofGrad)" />
+                        </g>
+                      </g>
+                      <g class="cs-leg-fr">
+                        <path d="M126 96 C124 109, 126 121, 130 127 L138 127 C141 115, 142 103, 140 96 Z" fill="url(#csLegNear)" stroke="#BA8D63" stroke-width="1.15" />
+                        <g class="cs-shin-fr">
+                          <path d="M129.5 123 C129 133, 128.5 142, 129.5 150 L137 150 C137.8 141, 138 132, 137.5 123 Z" fill="url(#csLegNear)" stroke="#BA8D63" stroke-width="1.05" />
+                          <path d="M128.8 148 L137.8 148 L139.8 156.2 C140.2 158, 137.6 159, 134.5 158.8 L133.4 155.4 L132.1 158.8 C129.2 158.8, 127.4 157.7, 127.8 155.8 Z" fill="url(#csHoofGrad)" />
+                        </g>
+                      </g>
 
-                      <!-- 金铃铛 -->
+                      <g fill="url(#csWoolCurl)" stroke="#D4BA96" stroke-width="1.2">
+                        <path d="M62 98 C64 91, 79 90, 84 98 C82 104, 67 105, 62 98 Z" />
+                        <path d="M121 98 C123 91, 139 90, 144 98 C142 104, 126 105, 121 98 Z" />
+                      </g>
+
+                      <path d="M134 90 L115 113 L127 116 L142 94 Z" fill="#B50E15" stroke="#FFE17D" stroke-width="1.1" />
+                      <path d="M115 113 L112 120 M120.5 114.5 L118.5 121.5 M126.5 116 L126 122" stroke="#FFE285" stroke-width="1.8" stroke-linecap="round" />
+                      <path d="M130 78 C140 87, 155 88, 163 79 C165 86, 160 94, 148 96 C137 97, 129 91, 127 84 Z" fill="url(#csScarfGrad)" stroke="#FFE285" stroke-width="1.2" />
+
                       <g class="cs-bell">
-                        <circle cx="64" cy="55.5" r="5" fill="#F8C846" stroke="#9E620C" stroke-width="1.1" />
-                        <path d="M60.2 55.5 H67.8" stroke="#9E620C" stroke-width="0.9" />
-                        <circle cx="64" cy="57.3" r="1.1" fill="#7D4908" />
-                        <circle cx="62.4" cy="53.6" r="1.2" fill="#FFF7D4" />
+                        <circle cx="147" cy="98" r="8" fill="url(#csBellGrad)" stroke="#9A5C0A" stroke-width="1.35" />
+                        <path d="M140.5 98 H153.5" stroke="#9A5C0A" stroke-width="1.2" />
+                        <circle cx="147" cy="100.8" r="1.7" fill="#784206" />
+                        <circle cx="144.3" cy="95.2" r="2.1" fill="#FFFBE0" />
                       </g>
 
-                      <!-- 垂耳 -->
-                      <g class="cs-ear-l">
-                        <ellipse cx="52" cy="31" rx="6.5" ry="3.8" transform="rotate(-24 52 31)" fill="#F3D6B8" stroke="#DEC0A1" stroke-width="1.1" />
-                        <ellipse cx="52" cy="31.3" rx="3.8" ry="1.9" transform="rotate(-24 52 31.3)" fill="#E7A79B" fill-opacity="0.6" />
+                      <g class="cs-head">
+                        <g class="cs-ear-far">
+                          <path d="M161 45 C171 36, 186 38, 190 46 C185 52, 172 52, 161 48 Z" fill="#E3BC94" stroke="#B98D64" stroke-width="1.2" />
+                        </g>
+                        <path d="M167 39 C174 26, 188 26, 186 37 C185 41, 179 42, 177 38" fill="none" stroke="url(#csHornGrad)" stroke-width="5.2" stroke-linecap="round" />
+                        <path d="M146 53 C149 41, 164 37, 177 43 C186 48, 195 56, 202 63.5 C205.5 67.5, 204.5 74.5, 198.5 77.8 C191.5 81.5, 179.5 82.5, 167 80.2 C154 77.8, 145.5 71, 144.5 61.5 Z" fill="url(#csFaceGrad)" stroke="#C6966C" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M180 51 C189 56, 197 62, 201 67 C203 71, 201 76, 195 77.5 C189 79, 185 75, 185 69 C185 63, 182 57, 180 51 Z" fill="url(#csMuzzleGrad)" opacity="0.52" />
+                        <ellipse cx="169" cy="68.5" rx="6.2" ry="3.4" fill="#E86A64" fill-opacity="0.34" />
+                        <g fill="url(#csWoolCurl)" stroke="#D4BA96" stroke-width="1.25">
+                          <path d="M145 50 C142 42, 151 34, 159 38 C164 31, 176 32, 179 40 C184 42, 183 50, 175 50 C169 53, 161 52, 156 50 C151 53, 146 53, 145 50 Z" />
+                        </g>
+                        <path d="M155 41 C146 27, 158 18, 168 25 C174 29, 172 38, 165 39" fill="none" stroke="url(#csHornGrad)" stroke-width="5.8" stroke-linecap="round" />
+                        <g class="cs-ear-near">
+                          <path d="M153 48 C141 44, 126 51, 124 61 C131 66, 146 63, 154 55 Z" fill="url(#csFaceGrad)" stroke="#C4956A" stroke-width="1.35" stroke-linejoin="round" />
+                          <path d="M149 52 C140 50, 131 54, 129 59.5 C135 62, 144 60, 149 55 Z" fill="#E69B90" fill-opacity="0.62" />
+                        </g>
+                        <g class="cs-eyes-open">
+                          <path d="M168.5 53.5 Q175 49.8 181.5 54" fill="none" stroke="#9F6F4D" stroke-width="1.2" stroke-linecap="round" />
+                          <ellipse cx="175" cy="57.5" rx="5.4" ry="4.9" fill="#FFFDF9" stroke="#7A4C36" stroke-width="1.1" />
+                          <ellipse cx="175.6" cy="57.5" rx="3.9" ry="4.1" fill="#3B2117" />
+                          <ellipse cx="175.9" cy="57.5" rx="2.4" ry="2.2" fill="#170B08" />
+                          <circle cx="177.2" cy="55.6" r="1.55" fill="#FFFFFF" />
+                          <circle cx="173.8" cy="59.2" r="0.78" fill="#FFF5DC" opacity="0.88" />
+                        </g>
+                        <g class="cs-eyes-happy" fill="none" stroke="#361E16" stroke-width="2.4" stroke-linecap="round">
+                          <path d="M169.5 58.5 Q175.2 52.2 181 58.2" />
+                        </g>
+                        <path d="M194.2 67.2 C196 65.8, 198.6 66.8, 198.2 69.2 C197.4 70.2, 195 69.4, 194.2 67.2 Z" fill="#6F3930" />
+                        <path d="M197.4 69.6 C197.2 72.2, 196.4 74.2, 194.6 75.4" fill="none" stroke="#7A4237" stroke-width="1.45" stroke-linecap="round" />
+                        <path d="M187.5 74.2 C191.2 76.6, 195.8 76.5, 199.4 74.4" fill="none" stroke="#6B372E" stroke-width="1.65" stroke-linecap="round" />
+                        <g class="cs-mouth-bleat">
+                          <ellipse cx="195.4" cy="76.2" rx="4.2" ry="2.8" fill="#8B3332" stroke="#5E2924" stroke-width="1.1" />
+                          <ellipse cx="195.8" cy="77.2" rx="2.4" ry="1.2" fill="#E37C7A" />
+                        </g>
                       </g>
-                      <g class="cs-ear-r">
-                        <ellipse cx="79" cy="31" rx="6.5" ry="3.8" transform="rotate(24 79 31)" fill="#F3D6B8" stroke="#DEC0A1" stroke-width="1.1" />
-                        <ellipse cx="79" cy="31.3" rx="3.8" ry="1.9" transform="rotate(24 79 31.3)" fill="#E7A79B" fill-opacity="0.6" />
-                      </g>
-
-                      <!-- 金羊角 -->
-                      <path d="M58 21 C54 14, 59 10, 63 14" fill="none" stroke="#F4BE42" stroke-width="3.4" stroke-linecap="round" />
-                      <path d="M73 21 C77 14, 72 10, 68 14" fill="none" stroke="#F4BE42" stroke-width="3.4" stroke-linecap="round" />
-
-                      <!-- 脸庞与表情 -->
-                      <ellipse cx="66" cy="35.5" rx="13" ry="11.5" fill="#FAE4CC" stroke="#E0C3A4" stroke-width="1.2" />
-                      <g fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.1">
-                        <circle cx="59.5" cy="23.5" r="5" />
-                        <circle cx="66" cy="21.5" r="5.8" />
-                        <circle cx="72.5" cy="23.5" r="5" />
-                      </g>
-                      <ellipse cx="66" cy="24" rx="8.5" ry="4" fill="#FFFDF8" />
-                      <ellipse cx="58.5" cy="38.5" rx="2.7" ry="1.6" fill="#EB6460" fill-opacity="0.54" />
-                      <ellipse cx="74" cy="38.5" rx="2.7" ry="1.6" fill="#EB6460" fill-opacity="0.54" />
-
-                      <g class="cs-eyes-open">
-                        <circle cx="61.5" cy="34.5" r="2.2" fill="#32201C" />
-                        <circle cx="71" cy="34.5" r="2.2" fill="#32201C" />
-                        <circle cx="62.2" cy="33.8" r="0.75" fill="#FFFFFF" />
-                        <circle cx="71.7" cy="33.8" r="0.75" fill="#FFFFFF" />
-                      </g>
-                      <g class="cs-eyes-happy" stroke="#32201C" stroke-width="1.8" fill="none" stroke-linecap="round">
-                        <path d="M59 35.2 Q61.5 32.2 64 35.2" />
-                        <path d="M68.5 35.2 Q71 32.2 73.5 35.2" />
-                      </g>
-                      <path d="M65.2 38.2 L67.2 38.2 L66.2 39.4 Z" fill="#C97C72" />
-                      <path d="M63.6 40.6 Q66.2 42.8 68.8 40.6" fill="none" stroke="#6B443B" stroke-width="1.3" stroke-linecap="round" />
                     </g>
                   </svg>
                 </button>
@@ -3447,22 +3978,21 @@
               <span class="composer-hint">填写名字与祝福语，生成 Hash 分享链接，好友打开即享小羊奔跑送卡</span>
             </div>
             <button type="button" class="mini-sheep-trigger" id="composer-sheep" aria-label="点小福羊咩咩拜年">
-              <svg class="mini-sheep-icon" viewBox="0 0 64 56" aria-hidden="true">
-                <circle cx="24" cy="30" r="14" fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.5" />
-                <circle cx="36" cy="28" r="14" fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.5" />
-                <ellipse cx="42" cy="24" rx="12" ry="10.5" fill="#FAE4CC" stroke="#E0C3A4" stroke-width="1.4" />
-                <circle cx="37" cy="14" r="4.8" fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.2" />
-                <circle cx="43" cy="13" r="5.2" fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.2" />
-                <circle cx="49" cy="14" r="4.6" fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.2" />
-                <path d="M35 12 C32 7, 36 4, 39 7" fill="none" stroke="#F4BE42" stroke-width="2.6" stroke-linecap="round" />
-                <path d="M50 12 C53 7, 49 4, 46 7" fill="none" stroke="#F4BE42" stroke-width="2.6" stroke-linecap="round" />
-                <circle cx="38.5" cy="23.5" r="2" fill="#32201C" />
-                <circle cx="46.5" cy="23.5" r="2" fill="#32201C" />
-                <ellipse cx="36" cy="27" rx="2.4" ry="1.4" fill="#EB6460" fill-opacity="0.58" />
-                <ellipse cx="49" cy="27" rx="2.4" ry="1.4" fill="#EB6460" fill-opacity="0.58" />
-                <path d="M40.5 28.5 Q42.5 30.8 44.8 28.5" fill="none" stroke="#6B443B" stroke-width="1.4" stroke-linecap="round" />
-                <path d="M32 34 C38 38, 46 38, 50 33" fill="none" stroke="#D8171E" stroke-width="4" stroke-linecap="round" />
-                <circle cx="42" cy="39" r="3.6" fill="#F8C846" stroke="#9E620C" stroke-width="1" />
+              <svg class="mini-sheep-icon" viewBox="0 0 72 62" aria-hidden="true">
+                <path d="M12 36 C10 26, 20 20, 28 24 C34 20, 46 22, 47 32 C50 40, 42 48, 32 47 C22 49, 13 44, 12 36 Z" fill="#FFFBF2" stroke="#D5BC98" stroke-width="1.4" />
+                <path d="M19 34 C19 28, 28 27, 30 33 C31 37, 25 40, 21 38" fill="none" stroke="#DEC6A4" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M36 22 C33 15, 39 10, 44 14" fill="none" stroke="#F4BC3A" stroke-width="3" stroke-linecap="round" />
+                <path d="M47 20 C51 14, 58 15, 56 21" fill="none" stroke="#F4BC3A" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M37 28 C39 20, 49 18, 56 23 C62 27, 66 32, 65 38 C63 42, 54 43, 46 41 C39 39, 36 34, 37 28 Z" fill="#F6D8B7" stroke="#C7986D" stroke-width="1.3" />
+                <path d="M37 27 C30 25, 24 29, 24 34 C29 36, 35 34, 38 30 Z" fill="#F4D3B0" stroke="#C7986D" stroke-width="1.2" />
+                <path d="M36 25 C36 20, 44 18, 48 21 C52 19, 58 22, 55 26 C50 28, 41 28, 36 25 Z" fill="#FFFDF8" stroke="#D5BC98" stroke-width="1.1" />
+                <ellipse cx="51" cy="30" rx="2.6" ry="2.5" fill="#2E1912" />
+                <circle cx="51.9" cy="29.1" r="0.9" fill="#FFFFFF" />
+                <circle cx="61.5" cy="34.8" r="1.2" fill="#733B31" />
+                <path d="M56 38.2 Q59.5 40.2 62.5 38.2" fill="none" stroke="#6B372E" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M31 41 C38 45, 47 45, 51 40" fill="none" stroke="#D9161D" stroke-width="4.2" stroke-linecap="round" />
+                <circle cx="43" cy="46.5" r="3.8" fill="#F8C640" stroke="#9B5E0B" stroke-width="1" />
+                <circle cx="41.8" cy="45.3" r="1" fill="#FFF8D8" />
               </svg>
               <span id="composer-sheep-label">点我咩咩</span>
             </button>
@@ -3733,19 +4263,93 @@
       crackerRight.innerHTML = buildCrackerSvg();
 
       /* =========================================================
-         2. WebAudio 小羊咩咩叫合成器（振荡器频率抖动 + 共振峰滤波 + 自动播放受限补叫）
+         2. 真实小羊录音咩咩叫播放器（base64 内嵌 bleat.mp3 + Audio 播放池 + 自动播放受限首次点击补叫）
       ========================================================= */
       const audioUnlockBanner = document.getElementById('audio-unlock-banner');
       const btnSoundToggle = document.getElementById('btn-sound-toggle');
       const soundIcon = document.getElementById('sound-icon');
       const soundLabel = document.getElementById('sound-label');
 
+      const BLEAT_AUDIO_DATA_URI = 'data:audio/mpeg;base64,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GDWjSe2k2MAAADSAAAAEt/nj7UZfY5OhKDs/a9MrbXnMr12ThkMbZM108z+UzM1oNSMQUXVjCYIBcqyB4TTbCWncsv2tAusuazxC7eARRiUQvnLSnDhHI6vU7TdWNv6hV7pTzpxtAf8PjAZ4iHBFYVKM6lSZsqET71qyGaQ5zCGkoS2RKYE6EIJSlIpc4akMgRJOH8X8/lCzIsehPE4FqHcr2wtTLXTJY3EiUqqcC6Gk2TvKO4a6xHiRmvShT2YlITi8hLiHFixKro/GNnbGxhxJh3GXFmOLWtXuZ3jhAbb+bcSPFrWuZ8N2potJNP9Z3vfza7zOY1/4u7V3iBqFFpTPpSDbFYcX1+fjNd4vb6v/vU8m/TEe9ba+twYV4vlgsdLOlc+Jnva3P7Cqm1v+clgEoDgIkAoAkJxKFAgIAwDBmjPpGeo4/5pZBnGZmYhk2H+DhBl0iEa0P8DIIwM8vAFAAGB8OEBgC4GUAgYugBj0AbPwFywNwgJIAZs4Bl5gGZdAMMwbc8DADwsy//uQZPoC9lZo0ftMNkAAAA0gAAABGaGjRZWXgAgAADSCgAAEIRFEQqHJDLjmIt8PhLYX9EoFQLXjFbE0ZG343xZxXFqEJR5HyTJiak0ZGxM/xCYeiwOSSLpEyVNX//HJJYixkXxlZSFzF4o///+aF04TxNFMiJAS4TxAibGZJk0/////MpeLxiijSWZGzrLqFUxBTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tgZOyABkNuUn5qhQAAAA0gwAAAAAABpBwAACAAADSDgAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+
       const sheepAudio = {
         ctx: null,
         muted: false,
         unlocked: false,
-        unlocking: false,
         missedBleats: 0,
+        lastBleatAt: 0,
+        bleatPool: [],
+        bleatPoolIdx: 0,
+        bleatAnimTimer: null,
+
+        initBleatPool() {
+          if (this.bleatPool.length > 0) return this.bleatPool;
+          for (let i = 0; i < 5; i++) {
+            try {
+              const a = new Audio(BLEAT_AUDIO_DATA_URI);
+              a.preload = 'auto';
+              a.playsInline = true;
+              a.setAttribute('playsinline', '');
+              a.load();
+              this.bleatPool.push(a);
+            } catch (_) {
+              break;
+            }
+          }
+          return this.bleatPool;
+        },
+
+        acquireBleatAudio() {
+          const pool = this.initBleatPool();
+          for (let i = 0; i < pool.length; i++) {
+            const idx = (this.bleatPoolIdx + i) % pool.length;
+            const candidate = pool[idx];
+            if (candidate.paused || candidate.ended) {
+              this.bleatPoolIdx = (idx + 1) % pool.length;
+              return candidate;
+            }
+          }
+          if (pool.length > 0) {
+            const fallback = pool[this.bleatPoolIdx];
+            this.bleatPoolIdx = (this.bleatPoolIdx + 1) % pool.length;
+            return fallback;
+          }
+          try {
+            const a = new Audio(BLEAT_AUDIO_DATA_URI);
+            a.playsInline = true;
+            return a;
+          } catch (_) {
+            return null;
+          }
+        },
+
+        stopAllBleats() {
+          for (let i = 0; i < this.bleatPool.length; i++) {
+            try {
+              this.bleatPool[i].pause();
+              this.bleatPool[i].currentTime = 0;
+            } catch (_) {}
+          }
+        },
+
+        triggerBleatAnim() {
+          const targets = [
+            document.getElementById('intro-sheep'),
+            document.getElementById('companion-sheep')
+          ];
+          targets.forEach((el) => {
+            if (!el) return;
+            el.classList.remove('is-bleating');
+            void el.offsetWidth;
+            el.classList.add('is-bleating');
+          });
+          clearTimeout(this.bleatAnimTimer);
+          this.bleatAnimTimer = setTimeout(() => {
+            targets.forEach((el) => {
+              if (el) el.classList.remove('is-bleating');
+            });
+          }, 680);
+        },
 
         ensureContext() {
           if (this.ctx) return this.ctx;
@@ -3757,6 +4361,15 @@
             this.ctx = null;
           }
           return this.ctx;
+        },
+
+        resumeContextQuietly() {
+          const ctx = this.ensureContext();
+          if (ctx && ctx.state !== 'running') {
+            try {
+              ctx.resume().catch(() => {});
+            } catch (_) {}
+          }
         },
 
         isReady() {
@@ -3773,208 +4386,119 @@
         },
 
         tryAutoStart() {
-          const ctx = this.ensureContext();
-          if (!ctx) return;
-          if (ctx.state === 'running') {
-            this.unlocked = true;
-            this.hideUnlockPrompt();
-          } else {
-            this.showUnlockPrompt();
-            ctx.resume().then(() => {
-              if (this.ctx && this.ctx.state === 'running') {
-                this.unlocked = true;
-                this.hideUnlockPrompt();
-              }
-            }).catch(() => {
-              this.showUnlockPrompt();
-            });
-          }
+          this.initBleatPool();
+          this.resumeContextQuietly();
         },
 
-        /**
-         * WebAudio 合成小羊“咩~”叫声
-         * - 锯齿波+三角波混合模拟声带谐波
-         * - LFO 15-18Hz 频率抖动 (vibrato) + 振幅颤音 (tremolo) 还原羊咩咩颤音
-         * - 双共振峰带通滤波模拟 "m-eh" 鼻腔音色
-         */
-        bleat(kind, delaySec) {
+        playBleatNow(kind) {
           if (this.muted) return false;
-          const ctx = this.ensureContext();
-          if (!ctx) return false;
+          const audio = this.acquireBleatAudio();
+          if (!audio) return false;
 
-          if (ctx.state !== 'running') {
+          try {
+            audio.pause();
+            audio.currentTime = 0;
+          } catch (_) {}
+
+          let rate = 1.0;
+          let vol = 0.96;
+          if (kind === 'run1') {
+            rate = 1.03; vol = 0.95;
+          } else if (kind === 'run2') {
+            rate = 1.06; vol = 0.94;
+          } else if (kind === 'offer') {
+            rate = 1.0; vol = 1.0;
+          } else if (kind === 'makeup') {
+            rate = 1.0; vol = 0.98;
+          } else if (kind === 'redpacket') {
+            rate = rand(0.98, 1.07); vol = 0.92;
+          } else if (kind === 'happy') {
+            rate = rand(0.96, 1.06); vol = 0.96;
+          }
+
+          try {
+            audio.playbackRate = rate;
+            audio.volume = vol;
+          } catch (_) {}
+
+          this.lastBleatAt = performance.now();
+
+          let playPromise;
+          try {
+            playPromise = audio.play();
+          } catch (_) {
+            this.unlocked = false;
             this.missedBleats = Math.min(3, this.missedBleats + 1);
             this.showUnlockPrompt();
             return false;
           }
 
-          this.unlocked = true;
-          this.hideUnlockPrompt();
-
-          const now = ctx.currentTime + (delaySec || 0);
-          let baseF = 365;
-          let peakF = 435;
-          let endF = 335;
-          let dur = 0.42;
-          let vibRate = 16.5;
-          let vibDepth = 26;
-
-          if (kind === 'run1') {
-            baseF = 385; peakF = 450; endF = 355; dur = 0.34; vibRate = 17.5; vibDepth = 25;
-          } else if (kind === 'run2') {
-            baseF = 405; peakF = 472; endF = 370; dur = 0.36; vibRate = 18.2; vibDepth = 28;
-          } else if (kind === 'offer') {
-            baseF = 350; peakF = 430; endF = 325; dur = 0.52; vibRate = 15.5; vibDepth = 24;
-          } else if (kind === 'happy') {
-            baseF = 375 + rand(-18, 24);
-            peakF = baseF + rand(52, 76);
-            endF = baseF - rand(22, 36);
-            dur = rand(0.38, 0.48);
-            vibRate = rand(15.5, 18.5);
-            vibDepth = rand(23, 30);
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              this.unlocked = true;
+              this.missedBleats = 0;
+              this.hideUnlockPrompt();
+              this.triggerBleatAnim();
+            }).catch(() => {
+              this.unlocked = false;
+              this.missedBleats = Math.min(3, this.missedBleats + 1);
+              this.showUnlockPrompt();
+            });
+          } else {
+            this.unlocked = true;
+            this.missedBleats = 0;
+            this.hideUnlockPrompt();
+            this.triggerBleatAnim();
           }
-
-          // 主声带振荡器（锯齿波）与辅助温暖层（三角波）
-          const oscSaw = ctx.createOscillator();
-          const oscTri = ctx.createOscillator();
-          oscSaw.type = 'sawtooth';
-          oscTri.type = 'triangle';
-
-          oscSaw.frequency.setValueAtTime(baseF * 0.92, now);
-          oscSaw.frequency.exponentialRampToValueAtTime(peakF, now + dur * 0.28);
-          oscSaw.frequency.exponentialRampToValueAtTime(endF, now + dur);
-
-          oscTri.frequency.setValueAtTime(baseF * 0.92 * 1.004, now);
-          oscTri.frequency.exponentialRampToValueAtTime(peakF * 1.004, now + dur * 0.28);
-          oscTri.frequency.exponentialRampToValueAtTime(endF * 1.004, now + dur);
-
-          // 频率抖动 LFO（模拟小羊咩咩声颤抖）
-          const lfo = ctx.createOscillator();
-          const lfoFreqGain = ctx.createGain();
-          lfo.type = 'sine';
-          lfo.frequency.setValueAtTime(vibRate, now);
-          lfoFreqGain.gain.setValueAtTime(vibDepth, now);
-          lfo.connect(lfoFreqGain);
-          lfoFreqGain.connect(oscSaw.frequency);
-          lfoFreqGain.connect(oscTri.frequency);
-
-          // 振荡器混合
-          const oscMix = ctx.createGain();
-          const sawGain = ctx.createGain();
-          const triGain = ctx.createGain();
-          sawGain.gain.value = 0.68;
-          triGain.gain.value = 0.42;
-          oscSaw.connect(sawGain);
-          oscTri.connect(triGain);
-          sawGain.connect(oscMix);
-          triGain.connect(oscMix);
-
-          // 双共振峰滤波（还原 "咩~" 咬字）
-          const formant1 = ctx.createBiquadFilter();
-          formant1.type = 'bandpass';
-          formant1.frequency.setValueAtTime(760, now);
-          formant1.frequency.linearRampToValueAtTime(920, now + dur * 0.35);
-          formant1.frequency.linearRampToValueAtTime(720, now + dur);
-          formant1.Q.value = 3.2;
-
-          const formant2 = ctx.createBiquadFilter();
-          formant2.type = 'bandpass';
-          formant2.frequency.setValueAtTime(1880, now);
-          formant2.frequency.linearRampToValueAtTime(2150, now + dur * 0.35);
-          formant2.frequency.linearRampToValueAtTime(1700, now + dur);
-          formant2.Q.value = 4.4;
-
-          const f1Gain = ctx.createGain();
-          const f2Gain = ctx.createGain();
-          f1Gain.gain.value = 1.25;
-          f2Gain.gain.value = 0.72;
-
-          oscMix.connect(formant1);
-          oscMix.connect(formant2);
-          formant1.connect(f1Gain);
-          formant2.connect(f2Gain);
-
-          // 柔和低通 + 颤音振幅包络
-          const lp = ctx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(2800, now);
-
-          const tremGain = ctx.createGain();
-          tremGain.gain.setValueAtTime(0.82, now);
-          const lfoAmpGain = ctx.createGain();
-          lfoAmpGain.gain.setValueAtTime(0.24, now);
-          lfo.connect(lfoAmpGain);
-          lfoAmpGain.connect(tremGain.gain);
-
-          const env = ctx.createGain();
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(0.32, now + 0.032);
-          env.gain.setValueAtTime(0.29, now + dur * 0.62);
-          env.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-
-          f1Gain.connect(lp);
-          f2Gain.connect(lp);
-          lp.connect(tremGain);
-          tremGain.connect(env);
-          env.connect(ctx.destination);
-
-          oscSaw.start(now);
-          oscTri.start(now);
-          lfo.start(now);
-
-          const stopAt = now + dur + 0.04;
-          oscSaw.stop(stopAt);
-          oscTri.stop(stopAt);
-          lfo.stop(stopAt);
-
-          // 附带清脆金铃铛轻响
-          this.playBell(now + 0.02);
           return true;
         },
 
-        playBell(startTime) {
-          if (this.muted || !this.isReady()) return;
-          const ctx = this.ctx;
-          const t = startTime || ctx.currentTime;
-          [2480, 3720].forEach((freq, i) => {
-            const o = ctx.createOscillator();
-            const g = ctx.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(freq, t);
-            g.gain.setValueAtTime(i === 0 ? 0.045 : 0.024, t);
-            g.gain.exponentialRampToValueAtTime(0.0005, t + 0.24);
-            o.connect(g);
-            g.connect(ctx.destination);
-            o.start(t);
-            o.stop(t + 0.26);
-          });
+        /**
+         * 播放真实小羊叫声录音（Audio base64）
+         */
+        bleat(kind, delaySec) {
+          if (this.muted) return false;
+          this.resumeContextQuietly();
+          if (delaySec && delaySec > 0) {
+            setTimeout(() => {
+              if (!this.muted) this.playBleatNow(kind);
+            }, Math.round(delaySec * 1000));
+            return true;
+          }
+          return this.playBleatNow(kind);
         },
 
         playCrackleBurst() {
-          if (this.muted || !this.isReady()) return;
-          const ctx = this.ctx;
-          const base = ctx.currentTime;
-          for (let i = 0; i < 6; i++) {
-            const t = base + i * 0.055 + rand(0, 0.02);
-            const bufLen = Math.floor(ctx.sampleRate * 0.04);
-            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-            const data = buf.getChannelData(0);
-            for (let k = 0; k < bufLen; k++) {
-              data[k] = (Math.random() * 2 - 1) * Math.exp(-k / (bufLen * 0.28));
+          if (this.muted) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const fire = () => {
+            if (!this.ctx || this.ctx.state !== 'running' || this.muted) return;
+            const base = this.ctx.currentTime;
+            for (let i = 0; i < 6; i++) {
+              const t = base + i * 0.055 + rand(0, 0.02);
+              const bufLen = Math.floor(this.ctx.sampleRate * 0.04);
+              const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+              const data = buf.getChannelData(0);
+              for (let k = 0; k < bufLen; k++) {
+                data[k] = (Math.random() * 2 - 1) * Math.exp(-k / (bufLen * 0.28));
+              }
+              const src = this.ctx.createBufferSource();
+              src.buffer = buf;
+              const bp = this.ctx.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.value = rand(1200, 2600);
+              const g = this.ctx.createGain();
+              g.gain.setValueAtTime(0.18, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+              src.connect(bp);
+              bp.connect(g);
+              g.connect(this.ctx.destination);
+              src.start(t);
             }
-            const src = ctx.createBufferSource();
-            src.buffer = buf;
-            const bp = ctx.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.frequency.value = rand(1200, 2600);
-            const g = ctx.createGain();
-            g.gain.setValueAtTime(0.18, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
-            src.connect(bp);
-            bp.connect(g);
-            g.connect(ctx.destination);
-            src.start(t);
-          }
+          };
+          if (ctx.state === 'running') fire();
+          else ctx.resume().then(fire).catch(() => {});
         },
 
         playCoinChime() {
@@ -4000,60 +4524,53 @@
 
         playRedPacketSound() {
           if (this.muted) return;
+          // 同步在用户点击栈中播放真实小羊叫声，确保移动端首次点击拆红包立即出声
+          this.playBleatNow('redpacket');
           const ctx = this.ensureContext();
           if (!ctx) return;
-          const fire = () => {
+          const chime = () => {
             if (!this.ctx || this.ctx.state !== 'running' || this.muted) return;
-            this.unlocked = true;
-            this.missedBleats = 0;
-            this.hideUnlockPrompt();
-            this.bleat('happy', 0);
             this.playCoinChime();
           };
           if (ctx.state === 'running') {
-            fire();
+            chime();
           } else {
-            ctx.resume().then(fire).catch(() => {});
+            ctx.resume().then(chime).catch(() => {});
           }
         },
 
         unlockAndMakeup() {
-          const ctx = this.ensureContext();
-          if (!ctx || this.unlocking) return;
+          if (this.muted) return;
           if (this.unlocked && this.missedBleats === 0) return;
-          this.unlocking = true;
+          if (performance.now() - this.lastBleatAt < 220) return;
 
-          const doMakeup = () => {
-            this.unlocking = false;
-            if (!this.ctx || this.ctx.state !== 'running') return;
-            const shouldBleat = !this.unlocked || this.missedBleats > 0;
-            const missed = this.missedBleats;
-            this.unlocked = true;
-            this.missedBleats = 0;
-            this.hideUnlockPrompt();
-            if (shouldBleat && !this.muted) {
-              this.bleat('run1', 0);
-              if (missed >= 2) {
-                this.bleat('offer', 0.38);
-              }
-              flashActiveSheepBubble('咩~ 咩~ 拜年啦！');
-            }
-          };
+          this.resumeContextQuietly();
+          // 乐观标记已触发补叫，避免同一点击的 pointerdown/click 重复触发
+          this.unlocked = true;
+          this.missedBleats = 0;
+          this.hideUnlockPrompt();
 
-          if (ctx.state === 'running') {
-            doMakeup();
-          } else {
-            ctx.resume().then(doMakeup).catch(() => {
-              this.unlocking = false;
-            });
-          }
+          this.playBleatNow('makeup');
+          flashActiveSheepBubble('咩~ 咩~ 拜年啦！');
         }
       };
 
+      // 预热真实录音 Audio 池
+      sheepAudio.initBleatPool();
+
       // 首次任意点击/触摸/按键立即解锁音频并补叫
       function handleFirstUserGesture(e) {
-        if (e && e.target && e.target.closest && e.target.closest('.hb-packet')) return;
+        if (sheepAudio.muted) return;
         if (sheepAudio.unlocked && sheepAudio.missedBleats === 0) return;
+        if (
+          e &&
+          e.type !== 'keydown' &&
+          e.target &&
+          e.target.closest &&
+          e.target.closest('.hb-packet, #intro-sheep, #companion-sheep, #composer-sheep, #btn-sound-toggle, #audio-unlock-banner, #btn-intro-enter, #btn-go-send')
+        ) {
+          return;
+        }
         sheepAudio.unlockAndMakeup();
       }
 
@@ -4065,8 +4582,10 @@
         e.stopPropagation();
         sheepAudio.muted = false;
         updateSoundButton();
+        sheepAudio.unlocked = false;
+        sheepAudio.missedBleats = Math.max(1, sheepAudio.missedBleats);
         sheepAudio.unlockAndMakeup();
-        showToast('小福羊配音已开启 · 咩咩拜年！');
+        showToast('小福羊原声配音已开启 · 咩咩拜年！');
       });
 
       function updateSoundButton() {
@@ -4079,20 +4598,10 @@
         sheepAudio.muted = !sheepAudio.muted;
         updateSoundButton();
         if (!sheepAudio.muted) {
-          sheepAudio.ensureContext();
-          if (sheepAudio.ctx && sheepAudio.ctx.state !== 'running') {
-            sheepAudio.ctx.resume().then(() => {
-              sheepAudio.unlocked = true;
-              sheepAudio.hideUnlockPrompt();
-              sheepAudio.bleat('happy', 0);
-            }).catch(() => {});
-          } else {
-            sheepAudio.unlocked = true;
-            sheepAudio.hideUnlockPrompt();
-            sheepAudio.bleat('happy', 0);
-          }
-          showToast('已开启小羊咩咩声');
+          sheepAudio.bleat('happy', 0);
+          showToast('已开启小羊真实咩咩声');
         } else {
+          sheepAudio.stopAllBleats();
           sheepAudio.hideUnlockPrompt();
           showToast('已静音小羊配音');
         }
@@ -4616,20 +5125,38 @@
         }
       }
 
-      function spawnCloudDustAt(screenX, screenY) {
+      function spawnCloudDustAt(screenX, screenY, burstCount) {
         const el = document.createElement('div');
         el.className = 'cloud-dust-puff';
         el.style.left = screenX + 'px';
         el.style.top = screenY + 'px';
         el.innerHTML = `
-          <svg viewBox="0 0 60 34" width="100%" height="100%" fill="none">
-            <path d="M6 26 C8 16, 18 14, 24 19 C28 10, 42 10, 47 18 C52 16, 57 20, 56 26 C44 30, 18 30, 6 26 Z" fill="rgba(255, 244, 206, 0.85)" stroke="#FFE07D" stroke-width="2" />
+          <svg viewBox="0 0 64 36" width="100%" height="100%" fill="none">
+            <path d="M7 27 C9 17, 19 15, 25 20 C29 10, 44 10, 49 18 C54 16, 60 20, 58 27 C46 31, 19 31, 7 27 Z" fill="rgba(255, 242, 206, 0.82)" stroke="#FFE07D" stroke-width="1.8" />
+            <path d="M16 25 C22 22, 34 22, 43 25" stroke="rgba(220, 174, 118, 0.55)" stroke-width="2" stroke-linecap="round" />
           </svg>
         `;
         introDustLayer.appendChild(el);
         setTimeout(() => {
           if (el.parentNode) el.parentNode.removeChild(el);
-        }, 840);
+        }, 900);
+
+        const motes = burstCount || 3;
+        for (let i = 0; i < motes; i++) {
+          const mote = document.createElement('div');
+          mote.className = 'hoof-dust-mote';
+          const sz = rand(4.5, 9.5);
+          mote.style.width = sz.toFixed(1) + 'px';
+          mote.style.height = sz.toFixed(1) + 'px';
+          mote.style.left = (screenX + rand(-10, 10)).toFixed(1) + 'px';
+          mote.style.top = (screenY + rand(-5, 5)).toFixed(1) + 'px';
+          mote.style.setProperty('--dx', rand(-62, -18).toFixed(1) + 'px');
+          mote.style.setProperty('--dy', rand(-34, -8).toFixed(1) + 'px');
+          introDustLayer.appendChild(mote);
+          setTimeout(() => {
+            if (mote.parentNode) mote.parentNode.removeChild(mote);
+          }, 700);
+        }
       }
 
       function getCelebrateSheepOffset() {
@@ -4696,33 +5223,32 @@
         }
         introState.runRaf = requestAnimationFrame(stepRun);
 
-        // 奔跑扬起祥云尘
+        // 奔跑扬起蹄下扬尘与祥云尘
         if (!reduceMotion) {
           introState.dustInterval = setInterval(() => {
             if (!introState.active) return;
             const rect = introSheep.getBoundingClientRect();
-            const hoofX = rect.left + rect.width * 0.24;
-            const hoofY = rect.bottom - 14 + rand(-6, 6);
-            if (hoofX > -20 && hoofX < window.innerWidth + 20) {
-              spawnCloudDustAt(hoofX, hoofY);
+            const rearHoofX = rect.left + rect.width * 0.28;
+            const hoofY = rect.bottom - 14 + rand(-5, 5);
+            if (rearHoofX > -24 && rearHoofX < window.innerWidth + 24) {
+              spawnCloudDustAt(rearHoofX, hoofY, 3);
             }
-          }, 115);
+          }, 105);
         }
 
-        // 小羊跑进来时叫两声
+        // 小羊跑进来时叫一声（真实录音 ~1.16s，避免与递卡叫重叠）
         introState.timers.push(setTimeout(() => {
           if (!introState.active) return;
           sheepAudio.bleat('run1', 0);
           setIntroBubble('咩~ 新年快乐！');
-        }, 320));
+        }, 220));
 
         introState.timers.push(setTimeout(() => {
           if (!introState.active) return;
-          sheepAudio.bleat('run2', 0);
           setIntroBubble('咩~ 贺卡送到！');
-        }, 1020));
+        }, 1040));
 
-        // 阶段 2：跑到屏幕中央停下，前蹄把红贺卡递向观众，同时叫一声
+        // 阶段 2：跑到屏幕中央停下（刹车扬尘 + 喘气起伏 + 前蹄抬起递红贺卡 + 递卡叫）
         introState.timers.push(setTimeout(() => {
           if (!introState.active) return;
           if (introState.dustInterval) {
@@ -4730,8 +5256,8 @@
             introState.dustInterval = null;
           }
           const rect = introSheep.getBoundingClientRect();
-          spawnCloudDustAt(rect.left + rect.width * 0.35, rect.bottom - 12);
-          spawnCloudDustAt(rect.left + rect.width * 0.65, rect.bottom - 10);
+          spawnCloudDustAt(rect.left + rect.width * 0.30, rect.bottom - 14, 5);
+          spawnCloudDustAt(rect.left + rect.width * 0.62, rect.bottom - 12, 5);
 
           introSheep.classList.remove('state-running');
           introSheep.classList.add('state-offering');
@@ -4778,6 +5304,13 @@
         setIntroBubble('咩~ 祝你 2027 发大财！', 1800);
         const r = introSheep.getBoundingClientRect();
         detonate(r.left + r.width * 0.5, Math.max(80, r.top - 40), PALETTES[0], 'chrysanthemum', 0.95);
+      });
+
+      introSheep.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          introSheep.click();
+        }
       });
 
       btnIntroSkip.addEventListener('click', (e) => {
