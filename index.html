@@ -2,31 +2,56 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#03050b" />
-  <title>新年快乐 2027 · 跨年盛典祝福</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF5EA" />
+  <title>2027 羊年新春 · 跨年贺笺</title>
   <style>
     :root {
-      --bg-void: #03050b;
-      --bg-deep: #070b15;
-      --surface: rgba(10, 14, 24, 0.58);
-      --surface-strong: rgba(11, 15, 27, 0.76);
-      --gold: #dfb976;
-      --gold-bright: #f7e3b5;
-      --gold-deep: #9c7a43;
-      --gold-line: rgba(223, 185, 118, 0.24);
-      --gold-line-strong: rgba(247, 227, 181, 0.48);
-      --ivory: #f6f0e4;
-      --text-secondary: rgba(242, 235, 222, 0.74);
-      --text-muted: rgba(242, 235, 222, 0.46);
-      --cinnabar: #9e292b;
-      --cinnabar-ink: #fae9dc;
-      --aurora-teal: #2bd4c5;
-      --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-      --radius-lg: 20px;
+      /* 米白宣纸中性底色阶梯（L0 / L1 / L2） */
+      --bg-paper: #FBF5EA;
+      --bg-surface: #FFFDF8;
+      --bg-elevated: #F5ECDC;
+      --bg-input: #FAF3E6;
+
+      /* 单主色（朱红）+ 克制鎏金点缀 */
+      --cinnabar: #B82924;
+      --cinnabar-hover: #9C1F1B;
+      --cinnabar-soft: rgba(184, 41, 36, 0.08);
+      --cinnabar-wash: rgba(184, 41, 36, 0.04);
+      --gold: #C48F35;
+      --gold-light: #DFB460;
+      --gold-deep: #8C621E;
+      --gold-soft: rgba(196, 143, 53, 0.14);
+
+      /* 墨色文字层级 */
+      --ink-primary: #261815;
+      --ink-secondary: #624D46;
+      --ink-muted: #8F7A72;
+
+      /* 极弱边界与宣纸投影 */
+      --hairline: rgba(118, 48, 36, 0.09);
+      --hairline-gold: rgba(196, 143, 53, 0.28);
+      --shadow-card: 0 8px 24px rgba(102, 38, 28, 0.06), 0 1px 2px rgba(102, 38, 28, 0.04);
+      --shadow-highlight: 0 12px 32px rgba(184, 41, 36, 0.14), 0 2px 6px rgba(196, 143, 53, 0.16);
+
+      /* 8px 基准栅格 */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      /* 同心圆角阶梯 */
+      --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
+      --radius-xs: 6px;
+
+      /* 字体栈 */
+      --font-sans: "MiSans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC",
+        "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", Georgia, serif;
     }
 
     *, *::before, *::after {
@@ -36,9 +61,9 @@
     }
 
     html {
-      background-color: var(--bg-void);
-      color: var(--ivory);
-      font-family: var(--sans);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       scroll-behavior: smooth;
@@ -47,339 +72,658 @@
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      background-color: var(--bg-void);
-      color: var(--ivory);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(196, 143, 53, 0.10) 0%, transparent 65%),
+        radial-gradient(circle at 12% 18%, rgba(184, 41, 36, 0.045) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(184, 41, 36, 0.045) 0%, transparent 38%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(138, 96, 48, 0.015) 0px,
+          rgba(138, 96, 48, 0.015) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      color: var(--ink-primary);
       overflow-x: hidden;
       position: relative;
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Layered Fullscreen Canvases */
-    #aurora-canvas,
-    #fx-canvas {
+    /* 等宽数字铁律 */
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+    }
+
+    /* 双层画布：环境梅花/元宝 + 前景红金烟花 */
+    #ambient-canvas,
+    #firework-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-    }
-
-    #aurora-canvas {
-      z-index: 0;
       pointer-events: none;
     }
 
-    #fx-canvas {
+    #ambient-canvas {
       z-index: 1;
-      pointer-events: none;
     }
 
-    .vignette {
+    #firework-canvas {
+      z-index: 20;
+    }
+
+    body.is-midnight #firework-canvas {
+      z-index: 33;
+    }
+
+    /* 顶部朱红流苏宫灯（左右对称摇曳） */
+    .lantern-rack {
       position: fixed;
-      inset: 0;
-      z-index: 2;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 0;
+      z-index: 6;
       pointer-events: none;
-      background:
-        radial-gradient(ellipse 85% 60% at 50% 24%, rgba(255, 224, 155, 0.03) 0%, transparent 58%),
-        radial-gradient(ellipse 95% 85% at 50% 50%, transparent 48%, rgba(2, 4, 9, 0.72) 100%);
     }
 
-    /* Main Content Flow */
+    .lantern-wrap {
+      position: absolute;
+      top: -4px;
+      width: 72px;
+      transform-origin: top center;
+      pointer-events: auto;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: filter 0.2s ease;
+    }
+
+    .lantern-wrap:hover {
+      filter: drop-shadow(0 6px 14px rgba(184, 41, 36, 0.26));
+    }
+
+    .lantern-left {
+      left: clamp(8px, 3vw, 36px);
+      animation: lantern-sway 4.4s ease-in-out infinite;
+    }
+
+    .lantern-right {
+      right: clamp(8px, 3vw, 36px);
+      animation: lantern-sway 4.8s ease-in-out -1.9s infinite;
+    }
+
+    .lantern-tassel {
+      transform-origin: 40px 104px;
+      animation: tassel-sway 3.2s ease-in-out infinite;
+    }
+
+    @keyframes lantern-sway {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+
+    @keyframes tassel-sway {
+      0%, 100% { transform: rotate(3.8deg); }
+      50% { transform: rotate(-3.8deg); }
+    }
+
+    /* 页面主体容器：严格 8px 栅格 */
     .page {
       position: relative;
-      z-index: 3;
-      max-width: 800px;
+      z-index: 5;
+      max-width: 760px;
       margin: 0 auto;
       padding:
-        calc(26px + env(safe-area-inset-top, 0px))
-        20px
-        calc(64px + env(safe-area-inset-bottom, 0px));
+        calc(var(--space-6) + env(safe-area-inset-top, 0px))
+        var(--space-6)
+        calc(48px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 28px;
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      gap: var(--space-6);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     body.is-midnight .page {
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.98);
+      transform: scale(0.985);
     }
 
-    .page > * {
-      width: 100%;
-    }
-
-    /* Top Control Bar */
+    /* 顶栏 */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: var(--space-3);
       flex-wrap: wrap;
+      padding: 0 var(--space-2);
     }
 
-    .eyebrow-badge {
+    .year-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      color: var(--gold-bright);
-      padding: 6px 14px;
+      gap: var(--space-2);
+      height: 32px;
+      padding: 0 var(--space-3);
       border-radius: 999px;
-      background: rgba(12, 17, 30, 0.55);
-      border: 1px solid var(--gold-line);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      box-shadow: 0 2px 8px rgba(102, 38, 28, 0.04);
       user-select: none;
     }
 
-    .eyebrow-dot {
+    .badge-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 10px var(--gold);
-      animation: pulse-dot 2s ease-in-out infinite;
+      background: var(--cinnabar);
+      flex-shrink: 0;
     }
 
-    .fx-toolbar {
+    .top-actions {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: var(--space-2);
     }
 
-    .chip-btn {
+    .tool-btn {
       appearance: none;
-      border: 1px solid var(--gold-line);
-      background: rgba(10, 15, 28, 0.58);
-      color: var(--text-secondary);
-      font-family: var(--sans);
+      height: 32px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
       font-size: 12px;
-      letter-spacing: 0.08em;
-      padding: 6px 12px;
-      border-radius: 999px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: all 0.22s ease;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: var(--space-1);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
     }
 
-    .chip-btn:hover {
-      border-color: var(--gold-line-strong);
-      color: var(--gold-bright);
-      background: rgba(223, 185, 118, 0.14);
-      transform: translateY(-1px);
+    .tool-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--cinnabar);
+      border-color: rgba(184, 41, 36, 0.22);
     }
 
-    .chip-btn:active {
-      transform: translateY(0);
+    .tool-btn:active {
+      transform: translateY(1px);
     }
 
-    .chip-btn-gold {
-      border-color: rgba(247, 227, 181, 0.42);
-      color: var(--gold-bright);
-      background: linear-gradient(135deg, rgba(223, 185, 118, 0.2), rgba(156, 122, 67, 0.12));
+    .tool-btn-accent {
+      background: var(--cinnabar-soft);
+      border-color: rgba(184, 41, 36, 0.18);
+      color: var(--cinnabar);
     }
 
-    /* Hero + Dedicated 2027 Particle Morph Stage */
+    .tool-btn-accent:hover {
+      background: var(--cinnabar);
+      color: #FFFDF8;
+      border-color: var(--cinnabar);
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* 首屏主视觉：福字斗方 + 新年标题 + 祥云纹分隔 */
     .hero {
-      text-align: center;
-      user-select: none;
-      padding: 4px 0 6px;
-    }
-
-    .stage-2027 {
-      position: relative;
-      width: 100%;
-      height: clamp(130px, 24vw, 200px);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 6px;
-      pointer-events: none;
+      text-align: center;
+      padding: var(--space-2) var(--space-4) 0;
+      gap: var(--space-4);
     }
 
-    .stage-2027-halo {
-      position: absolute;
-      width: min(460px, 86vw);
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(247, 227, 181, 0.14) 0%, rgba(43, 212, 197, 0.05) 45%, transparent 74%);
-      filter: blur(18px);
-      animation: halo-breathe 4.6s ease-in-out infinite;
+    .fu-emblem-btn {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes halo-breathe {
-      0%, 100% { opacity: 0.55; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.06); }
+    .fu-emblem-btn:hover {
+      transform: scale(1.06);
     }
 
-    .stage-2027-hint {
-      position: absolute;
-      bottom: 0;
-      font-size: 11px;
-      letter-spacing: 0.34em;
-      color: rgba(247, 227, 181, 0.48);
-      text-transform: uppercase;
+    .fu-emblem-btn.is-flipped .fu-diamond {
+      transform: rotate(225deg);
+    }
+
+    .fu-diamond {
+      width: 52px;
+      height: 52px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #C93029 0%, #9E1E19 100%);
+      border: 1.5px solid var(--gold-light);
+      box-shadow:
+        0 8px 20px rgba(184, 41, 36, 0.22),
+        inset 0 0 0 3px rgba(223, 180, 96, 0.32);
+      transform: rotate(45deg);
+      display: grid;
+      place-items: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fu-char {
+      transform: rotate(-45deg);
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: #FCE9B8;
+      user-select: none;
+      text-shadow: 0 1px 2px rgba(92, 16, 12, 0.35);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
     }
 
     .hero-title {
-      font-family: var(--serif);
-      font-weight: 600;
-      line-height: 1.18;
-      letter-spacing: 0.2em;
-      padding-left: 0.2em;
-      font-size: clamp(2rem, 6.8vw, 3.4rem);
-      background: linear-gradient(180deg, #fff9ec 0%, #f5dca8 52%, #c99d56 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.65));
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      line-height: 1.2;
+      color: var(--ink-primary);
     }
 
-    .hero-sub {
-      margin-top: 10px;
-      font-size: clamp(13px, 3vw, 15px);
-      letter-spacing: 0.22em;
-      color: var(--text-secondary);
-      font-family: var(--serif);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
-    }
-
-    /* Countdown Panel */
-    .countdown-panel {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--gold-line);
-      border-radius: var(--radius-lg);
-      padding: 22px 22px 20px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.56),
-        inset 0 1px 0 rgba(255, 245, 220, 0.1);
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .countdown-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, rgba(247, 227, 181, 0.06) 0%, transparent 40%, rgba(43, 212, 197, 0.04) 100%);
-      pointer-events: none;
-    }
-
-    .countdown-head {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(223, 185, 118, 0.14);
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      color: var(--text-secondary);
-      flex-wrap: wrap;
-    }
-
-    .countdown-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--gold-bright);
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 12px var(--gold);
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 0.45; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-
-    .bj-clock {
-      font-variant-numeric: tabular-nums;
-      color: var(--text-muted);
+    .hero-title .accent-year {
+      color: var(--cinnabar);
       letter-spacing: 0.06em;
     }
 
-    .countdown-grid {
+    .hero-sub {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      letter-spacing: 0.12em;
+    }
+
+    .cloud-divider {
+      width: 100%;
+      max-width: 320px;
+      height: 16px;
+      color: var(--gold);
+      opacity: 0.72;
+      display: block;
+    }
+
+    /* 2027 羊年生肖小羊巡游舞台 */
+    .sheep-stage {
       position: relative;
+      width: 100%;
+      height: 120px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, #FFFDF8 0%, #F9F0E1 74%, #F2E4CE 100%);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .sheep-backdrop-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .sheep-stage-hint {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    .sheep-stage-tag {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold-deep);
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    .sheep-actor {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      width: 84px;
+      height: 82px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      will-change: transform;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sheep-actor:focus-visible {
+      outline: 2px solid var(--cinnabar);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sheep-bubble {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px) scale(0.92);
+      white-space: nowrap;
+      padding: 4px 12px;
+      border-radius: var(--radius-xs);
+      background: var(--cinnabar);
+      color: #FFFDF8;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      box-shadow: 0 6px 16px rgba(184, 41, 36, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .sheep-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -4px;
+      border-width: 4px 4px 0 4px;
+      border-style: solid;
+      border-color: var(--cinnabar) transparent transparent transparent;
+    }
+
+    .sheep-bubble.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .sheep-sprite-wrap {
+      width: 84px;
+      height: 82px;
+      transform-origin: 50% 88%;
+      will-change: transform;
+    }
+
+    .sheep-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 4px 6px rgba(112, 64, 38, 0.14));
+    }
+
+    /* 小羊各部位 CSS 动画：蹦跳、摇尾巴、眨眼、摇铃、迈蹄 */
+    .sheep-body-group {
+      transform-origin: 52px 54px;
+    }
+
+    .sheep-actor.is-running .sheep-body-group {
+      animation: sheep-hop 0.44s ease-in-out infinite;
+    }
+
+    .sheep-actor.is-idle .sheep-body-group {
+      animation: sheep-breathe 2.2s ease-in-out infinite;
+    }
+
+    .sheep-actor.is-excited .sheep-sprite-wrap {
+      animation: sheep-joy-leap 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheep-tail {
+      transform-origin: 21px 46px;
+      animation: sheep-tail-wag 0.52s ease-in-out infinite alternate;
+    }
+
+    .sheep-actor.is-excited .sheep-tail {
+      animation-duration: 0.16s;
+    }
+
+    .sheep-bell {
+      transform-origin: 64px 51px;
+      animation: bell-jingle 1.6s ease-in-out infinite;
+    }
+
+    .sheep-actor.is-excited .sheep-bell {
+      animation: bell-jingle 0.22s ease-in-out infinite;
+    }
+
+    .sheep-eyes-open {
+      transform-origin: 67px 36px;
+      animation: sheep-blink 3.8s infinite;
+    }
+
+    .sheep-eyes-happy {
+      opacity: 0;
+    }
+
+    .sheep-actor.is-excited .sheep-eyes-open {
+      opacity: 0;
+      animation: none;
+    }
+
+    .sheep-actor.is-excited .sheep-eyes-happy {
+      opacity: 1;
+    }
+
+    .sheep-ear-l {
+      transform-origin: 54px 29px;
+      animation: ear-wiggle 2.8s ease-in-out infinite;
+    }
+
+    .sheep-ear-r {
+      transform-origin: 76px 29px;
+      animation: ear-wiggle 2.8s ease-in-out -1.4s infinite;
+    }
+
+    .sheep-leg-fl, .sheep-leg-br {
+      transform-origin: center top;
+    }
+
+    .sheep-leg-fr, .sheep-leg-bl {
+      transform-origin: center top;
+    }
+
+    .sheep-actor.is-running .sheep-leg-fl {
+      transform-origin: 56px 62px;
+      animation: leg-swing-a 0.44s ease-in-out infinite;
+    }
+
+    .sheep-actor.is-running .sheep-leg-fr {
+      transform-origin: 64px 62px;
+      animation: leg-swing-b 0.44s ease-in-out infinite;
+    }
+
+    .sheep-actor.is-running .sheep-leg-bl {
+      transform-origin: 31px 62px;
+      animation: leg-swing-b 0.44s ease-in-out infinite;
+    }
+
+    .sheep-actor.is-running .sheep-leg-br {
+      transform-origin: 40px 62px;
+      animation: leg-swing-a 0.44s ease-in-out infinite;
+    }
+
+    @keyframes sheep-hop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      45% { transform: translateY(-7px) rotate(-2.4deg); }
+    }
+
+    @keyframes sheep-breathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-1.5px) scaleY(1.02); }
+    }
+
+    @keyframes sheep-joy-leap {
+      0% { transform: translateY(0) scale(1, 1); }
+      18% { transform: translateY(2px) scale(1.08, 0.9); }
+      48% { transform: translateY(-28px) scale(0.95, 1.07) rotate(-6deg); }
+      72% { transform: translateY(-4px) scale(1.05, 0.94) rotate(3deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+
+    @keyframes sheep-tail-wag {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    @keyframes bell-jingle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(14deg); }
+      75% { transform: rotate(-14deg); }
+    }
+
+    @keyframes sheep-blink {
+      0%, 44%, 48%, 94%, 100% { transform: scaleY(1); }
+      46%, 96% { transform: scaleY(0.08); }
+    }
+
+    @keyframes ear-wiggle {
+      0%, 86%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(-8deg); }
+      94% { transform: rotate(5deg); }
+    }
+
+    @keyframes leg-swing-a {
+      0%, 100% { transform: rotate(-20deg); }
+      50% { transform: rotate(22deg); }
+    }
+
+    @keyframes leg-swing-b {
+      0%, 100% { transform: rotate(20deg); }
+      50% { transform: rotate(-22deg); }
+    }
+
+    /* 通用卡片容器（宣纸白底 + 克制细线与投影） */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 倒计时模块 */
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .panel-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cinnabar);
+      box-shadow: 0 0 0 3px var(--cinnabar-soft);
+      flex-shrink: 0;
+    }
+
+    .bj-clock {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: var(--space-3);
     }
 
     .time-cell {
-      background: linear-gradient(180deg, rgba(255, 248, 232, 0.045) 0%, rgba(7, 11, 21, 0.48) 100%);
-      border: 1px solid rgba(223, 185, 118, 0.18);
+      background: var(--bg-elevated);
       border-radius: var(--radius-md);
-      padding: 16px 8px 13px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .time-cell::after {
-      content: "";
-      position: absolute;
-      left: 12%;
-      right: 12%;
-      top: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(247, 227, 181, 0.5), transparent);
+      padding: var(--space-4) var(--space-2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
     }
 
     .time-num {
-      display: block;
-      font-family: var(--serif);
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(1.8rem, 6.2vw, 2.9rem);
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 5.5vw, 2.5rem);
       font-weight: 600;
-      line-height: 1.08;
-      background: linear-gradient(180deg, #fffdf7 15%, #ebd09b 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: 0.04em;
+      line-height: 1.1;
+      color: var(--cinnabar);
+      letter-spacing: -0.02em;
     }
 
     .time-unit {
-      display: block;
-      margin-top: 6px;
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      padding-left: 0.28em;
-      color: var(--gold);
-      opacity: 0.85;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
     }
 
     .arrived-banner {
       display: none;
-      padding: 14px 10px 8px;
-      font-family: var(--serif);
-      font-size: clamp(1.25rem, 4.2vw, 1.65rem);
-      letter-spacing: 0.22em;
-      background: linear-gradient(90deg, #f3d79e, #fff8e7, #f3d79e);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      padding: var(--space-4) var(--space-2);
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: var(--cinnabar-wash);
+      font-family: var(--font-serif);
+      font-size: clamp(1.125rem, 3.8vw, 1.375rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--cinnabar);
     }
 
     .countdown-panel.is-arrived .countdown-grid {
@@ -390,417 +734,319 @@
       display: block;
     }
 
-    /* 3D Tilt Greeting Card */
-    .card-perspective {
-      perspective: 1200px;
-      -webkit-perspective: 1200px;
-    }
-
-    .card-shell {
-      --gx: 50%;
-      --gy: 30%;
-      --glare: 0;
+    /* 剪纸边框祝福贺笺 */
+    .card-panel {
       position: relative;
-      border-radius: var(--radius-lg);
-      padding: 1.5px;
+      overflow: hidden;
       background:
-        radial-gradient(420px circle at var(--gx) var(--gy), rgba(255, 240, 200, 0.72), rgba(223, 185, 118, 0.24) 45%, rgba(223, 185, 118, 0.14) 100%);
-      transform-style: preserve-3d;
-      will-change: transform;
-      box-shadow:
-        0 32px 80px rgba(0, 0, 0, 0.72),
-        0 0 40px rgba(223, 185, 118, 0.08);
+        radial-gradient(circle at 92% 10%, rgba(184, 41, 36, 0.045) 0%, transparent 42%),
+        radial-gradient(circle at 8% 92%, rgba(196, 143, 53, 0.07) 0%, transparent 44%),
+        var(--bg-surface);
+      padding: var(--space-6);
       transition: box-shadow 0.35s ease;
     }
 
-    .card-shell.is-highlight {
-      box-shadow:
-        0 36px 90px rgba(0, 0, 0, 0.78),
-        0 0 56px rgba(247, 227, 181, 0.28);
+    .card-panel.is-highlight {
+      box-shadow: var(--shadow-highlight);
     }
 
-    .card-body-frame {
-      position: relative;
-      border-radius: calc(var(--radius-lg) - 1.5px);
-      padding: 10px;
-      background: linear-gradient(155deg, rgba(16, 21, 37, 0.86) 0%, rgba(7, 10, 19, 0.9) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      transform-style: preserve-3d;
-      overflow: hidden;
-    }
-
-    /* Dynamic 3D Specular Sheen */
-    .card-glare {
+    /* 精致剪纸角花与回纹边饰（克制低噪，不框套框） */
+    .papercut-corner {
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
+      width: 36px;
+      height: 36px;
+      color: var(--cinnabar);
+      opacity: 0.34;
       pointer-events: none;
-      opacity: var(--glare);
-      transition: opacity 0.35s ease;
-      background:
-        radial-gradient(460px circle at var(--gx) var(--gy), rgba(255, 243, 214, 0.18) 0%, rgba(43, 212, 197, 0.05) 36%, transparent 66%);
-      mix-blend-mode: screen;
-      z-index: 4;
     }
 
-    .card-inner {
-      position: relative;
-      border: 1px solid rgba(223, 185, 118, 0.26);
-      border-radius: 12px;
-      padding: 34px 32px 26px;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(223, 185, 118, 0.07), transparent 45%),
-        radial-gradient(circle at 12% 88%, rgba(43, 212, 197, 0.05), transparent 48%),
-        rgba(5, 8, 15, 0.56);
-      transform-style: preserve-3d;
-    }
+    .papercut-tl { top: 8px; left: 8px; }
+    .papercut-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .papercut-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .papercut-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
-    .corner {
+    /* 右上角清雅梅枝水印 */
+    .plum-branch-art {
       position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--gold-bright);
-      border-style: solid;
-      opacity: 0.72;
+      top: 0;
+      right: 16px;
+      width: 148px;
+      height: 92px;
+      opacity: 0.22;
       pointer-events: none;
-      transform: translateZ(16px);
     }
-    .corner-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
-    .corner-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
-    .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
-    .corner-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      padding: var(--space-2) var(--space-2) 0;
+    }
 
     .card-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-      transform: translateZ(24px);
-    }
-
-    .card-meta-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
     }
 
     .card-tag {
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      color: var(--gold-bright);
-      padding: 5px 12px;
-      border: 1px solid var(--gold-line-strong);
-      border-radius: 999px;
-      background: rgba(223, 185, 118, 0.09);
-    }
-
-    .gyro-btn {
-      display: none;
-      appearance: none;
-      border: 1px solid rgba(43, 212, 197, 0.35);
-      background: rgba(43, 212, 197, 0.1);
-      color: #a9f4ec;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .gyro-btn.is-visible {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      background: var(--cinnabar-soft);
+      color: var(--cinnabar);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
     }
 
+    /* 朱文闲章 */
     .seal {
-      width: 38px;
-      height: 38px;
-      border-radius: 5px;
-      background: linear-gradient(145deg, #b63234, #7e1c1e);
-      border: 1px solid rgba(250, 233, 220, 0.3);
-      color: var(--cinnabar-ink);
-      font-family: var(--serif);
-      font-size: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      background: var(--cinnabar);
+      color: #FFF7EC;
+      font-family: var(--font-serif);
+      font-size: 11px;
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.05;
       display: grid;
       grid-template-columns: 1fr 1fr;
       place-items: center;
       padding: 3px;
       user-select: none;
       flex-shrink: 0;
-      box-shadow:
-        0 6px 18px rgba(158, 41, 43, 0.45),
-        inset 0 0 0 1px rgba(0, 0, 0, 0.24);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 245, 230, 0.34);
     }
 
     .card-recipient {
-      font-family: var(--serif);
-      font-size: clamp(1.38rem, 4.5vw, 1.85rem);
+      font-family: var(--font-serif);
+      font-size: clamp(1.375rem, 4.4vw, 1.75rem);
       font-weight: 600;
-      color: var(--gold-bright);
-      letter-spacing: 0.1em;
-      margin-bottom: 18px;
+      color: var(--ink-primary);
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-4);
       word-break: break-word;
-      transform: translateZ(34px);
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
     }
 
     .card-recipient .salutation {
       font-size: 0.78em;
       font-weight: 400;
-      color: var(--gold);
-      margin-right: 10px;
-      opacity: 0.85;
+      color: var(--gold-deep);
+      margin-right: var(--space-2);
     }
 
     .card-message {
-      font-family: var(--serif);
-      font-size: clamp(1.06rem, 3.1vw, 1.24rem);
-      line-height: 2.05;
-      color: var(--ivory);
-      letter-spacing: 0.06em;
+      font-family: var(--font-serif);
+      font-size: clamp(1.02rem, 3vw, 1.16rem);
+      line-height: 2;
+      color: var(--ink-primary);
+      letter-spacing: 0.05em;
       white-space: pre-wrap;
       word-break: break-word;
       min-height: 3.6em;
-      transform: translateZ(22px);
     }
 
     .card-footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(223, 185, 118, 0.16);
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--space-3);
       font-size: 12px;
-      letter-spacing: 0.18em;
-      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
       flex-wrap: wrap;
-      transform: translateZ(18px);
     }
 
     .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-      transform: translateZ(28px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-top: var(--space-6);
     }
 
-    /* Buttons */
+    /* 统一按钮规范 */
     .btn {
       appearance: none;
-      border: 1px solid var(--gold-line);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--ivory);
-      font-family: var(--sans);
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
       font-size: 14px;
-      letter-spacing: 0.08em;
-      padding: 11px 18px;
-      border-radius: var(--radius-md);
+      font-weight: 500;
+      letter-spacing: 0.04em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s ease, box-shadow 0.22s ease;
-      flex: 1 1 auto;
+      gap: var(--space-2);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
 
     .btn:hover {
-      background: rgba(223, 185, 118, 0.13);
-      border-color: var(--gold-line-strong);
-      color: var(--gold-bright);
+      background: #EFE2CC;
+      border-color: rgba(184, 41, 36, 0.22);
+      color: var(--cinnabar);
     }
 
     .btn:active {
-      transform: translateY(1px) scale(0.99);
+      transform: translateY(1px);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #f3d79e 0%, #d5a95d 100%);
-      border-color: #f3d79e;
-      color: #0b0d14;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(213, 169, 93, 0.26);
+      background: var(--cinnabar);
+      border-color: var(--cinnabar);
+      color: #FFFDF8;
+      box-shadow: 0 4px 12px rgba(184, 41, 36, 0.20);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #fae7be 0%, #e4be77 100%);
-      border-color: #fae7be;
-      color: #07090f;
-      box-shadow: 0 10px 30px rgba(243, 215, 158, 0.36);
+      background: var(--cinnabar-hover);
+      border-color: var(--cinnabar-hover);
+      color: #FFFDF8;
     }
 
-    .btn-subtle {
+    .btn-ghost {
       background: transparent;
-      border-color: rgba(255, 255, 255, 0.14);
-      color: var(--text-secondary);
-      flex: 0 1 auto;
+      border-color: var(--hairline);
+      color: var(--ink-secondary);
     }
 
-    .btn-subtle:hover {
-      border-color: var(--gold-line);
-      color: var(--ivory);
+    .btn-ghost:hover {
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
     }
 
-    .btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    /* Composer Form */
-    .composer {
-      background: var(--surface);
-      border: 1px solid var(--gold-line);
-      border-radius: var(--radius-lg);
-      padding: 26px 24px 24px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.54),
-        inset 0 1px 0 rgba(255, 245, 220, 0.08);
-    }
-
-    .composer-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
+    /* 定制表单模块 */
     .composer-title {
-      font-family: var(--serif);
-      font-size: 19px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--gold-bright);
+      color: var(--ink-primary);
+      letter-spacing: 0.04em;
     }
 
     .composer-hint {
       font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
+      color: var(--ink-muted);
     }
 
     .field {
-      margin-bottom: 16px;
+      margin-bottom: var(--space-4);
     }
 
     .field-label {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       font-size: 13px;
-      letter-spacing: 0.1em;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: var(--space-2);
     }
 
     .char-count {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
     }
 
     .input,
     .textarea {
       width: 100%;
-      background: rgba(4, 7, 14, 0.72);
-      border: 1px solid rgba(223, 185, 118, 0.22);
-      border-radius: var(--radius-md);
-      color: var(--ivory);
-      font-family: var(--sans);
+      background: var(--bg-input);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
       font-size: 16px;
       line-height: 1.6;
-      padding: 12px 14px;
+      padding: 10px 14px;
       outline: none;
       transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .input::placeholder,
     .textarea::placeholder {
-      color: rgba(242, 235, 222, 0.3);
+      color: #AE9B92;
     }
 
     .input:focus,
     .textarea:focus {
-      border-color: var(--gold-bright);
-      background: rgba(6, 10, 19, 0.9);
-      box-shadow: 0 0 0 3px rgba(223, 185, 118, 0.12);
+      background: var(--bg-surface);
+      border-color: var(--cinnabar);
+      box-shadow: 0 0 0 3px var(--cinnabar-soft);
     }
 
     .textarea {
       resize: vertical;
-      min-height: 100px;
+      min-height: 96px;
     }
 
     .presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
     }
 
     .preset-chip {
       appearance: none;
-      border: 1px solid rgba(223, 185, 118, 0.2);
-      background: rgba(223, 185, 118, 0.05);
-      color: var(--text-secondary);
-      font-family: var(--sans);
+      height: 32px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--hairline);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
       font-size: 12px;
-      letter-spacing: 0.06em;
-      padding: 6px 13px;
-      border-radius: 999px;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .preset-chip:hover {
-      border-color: var(--gold-line-strong);
-      color: var(--gold-bright);
-      background: rgba(223, 185, 118, 0.14);
+      background: var(--cinnabar-soft);
+      border-color: rgba(184, 41, 36, 0.22);
+      color: var(--cinnabar);
     }
 
     .composer-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-3);
     }
 
-    .sky-tip {
+    .page-footer {
       text-align: center;
       font-size: 12px;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-      padding-top: 2px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
       user-select: none;
     }
 
-    /* Final 10-Second Dramatic Countdown Overlay */
+    /* 最后十秒倒计时（朱砂锦红幕，绝非黑底） */
     .final-countdown {
       position: fixed;
       inset: 0;
-      z-index: 25;
+      z-index: 30;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, rgba(16, 12, 6, 0.45), rgba(2, 4, 9, 0.72));
-      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(164, 28, 24, 0.90) 0%, rgba(122, 18, 16, 0.94) 100%);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     .final-countdown.is-active {
@@ -809,52 +1055,47 @@
     }
 
     .final-countdown-label {
-      font-family: var(--serif);
-      font-size: clamp(14px, 3.6vw, 18px);
-      letter-spacing: 0.36em;
-      color: var(--gold-bright);
-      margin-bottom: 12px;
-      opacity: 0.9;
+      font-size: 14px;
+      letter-spacing: 0.28em;
+      color: #F6DFB0;
+      margin-bottom: var(--space-4);
     }
 
     .final-countdown-num {
-      font-family: var(--serif);
-      font-size: clamp(6rem, 26vw, 14rem);
+      font-family: var(--font-serif);
+      font-size: clamp(6rem, 24vw, 12rem);
       font-weight: 700;
       line-height: 1;
-      background: linear-gradient(180deg, #fffdf5 0%, #f5d896 55%, #b88438 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 42px rgba(247, 227, 181, 0.55));
+      color: #FFF4D6;
+      text-shadow: 0 8px 32px rgba(96, 12, 10, 0.45);
     }
 
     .final-countdown-num.pop {
-      animation: final-pop 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: final-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes final-pop {
-      0% { transform: scale(1.45); opacity: 0.2; }
+      0% { transform: scale(1.36); opacity: 0.3; }
       35% { transform: scale(1); opacity: 1; }
-      100% { transform: scale(0.92); opacity: 0.88; }
+      100% { transform: scale(0.95); opacity: 0.92; }
     }
 
-    /* Midnight Grand Celebration Overlay */
+    /* 零点烟花秀（朱红鎏金喜庆幕，禁止黑底） */
     .midnight-overlay {
       position: fixed;
       inset: 0;
-      z-index: 30;
+      z-index: 32;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: var(--space-6);
       text-align: center;
-      background: radial-gradient(ellipse 72% 52% at 50% 50%, rgba(10, 8, 4, 0.24) 0%, rgba(3, 5, 11, 0.08) 65%, transparent 100%);
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 36%, rgba(196, 46, 36, 0.92) 0%, rgba(146, 22, 20, 0.95) 62%, rgba(114, 16, 16, 0.97) 100%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
     .midnight-overlay.is-active {
@@ -865,124 +1106,110 @@
 
     .midnight-content {
       position: relative;
-      max-width: 760px;
-      padding: 28px 20px;
-      transform: translateY(20px) scale(0.94);
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 34;
+      max-width: 640px;
+      width: 100%;
+      padding: var(--space-8) var(--space-6);
+      border-radius: var(--radius-lg);
+      background: rgba(138, 22, 20, 0.42);
+      border: 1px solid rgba(242, 204, 128, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .midnight-overlay.is-active .midnight-content {
       transform: translateY(0) scale(1);
     }
 
-    .midnight-aura {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: min(680px, 95vw);
-      height: min(360px, 60vw);
-      transform: translate(-50%, -50%);
-      background: radial-gradient(ellipse at center, rgba(255, 226, 154, 0.28) 0%, rgba(214, 155, 62, 0.08) 48%, transparent 74%);
-      filter: blur(26px);
-      pointer-events: none;
-      animation: halo-breathe 3.4s ease-in-out infinite;
-    }
-
     .midnight-kicker {
-      position: relative;
-      font-size: clamp(12px, 3vw, 15px);
-      letter-spacing: 0.45em;
-      padding-left: 0.45em;
-      color: var(--gold-bright);
-      margin-bottom: 14px;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      color: #F4D89C;
+      margin-bottom: var(--space-3);
     }
 
     .midnight-title {
-      position: relative;
-      font-family: var(--serif);
+      font-family: var(--font-serif);
+      font-size: clamp(2.75rem, 11vw, 5.25rem);
       font-weight: 700;
-      font-size: clamp(3.4rem, 15vw, 7.6rem);
       line-height: 1.12;
       letter-spacing: 0.16em;
       padding-left: 0.16em;
-      background: linear-gradient(
-        115deg,
-        #fff7e2 0%,
-        #f7da95 24%,
-        #ffffff 48%,
-        #e8be6c 72%,
-        #fff6df 100%
-      );
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 36px rgba(247, 214, 138, 0.55)) drop-shadow(0 12px 32px rgba(0, 0, 0, 0.78));
-      animation: gold-shimmer 3.6s linear infinite;
-    }
-
-    @keyframes gold-shimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
+      color: #FFF4D6;
+      text-shadow: 0 6px 24px rgba(88, 12, 10, 0.42);
     }
 
     .midnight-year {
-      position: relative;
-      margin-top: 8px;
-      font-family: var(--serif);
-      font-size: clamp(2.1rem, 8vw, 4rem);
+      margin-top: var(--space-2);
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 5.5vw, 2.5rem);
       font-weight: 600;
-      letter-spacing: 0.36em;
-      padding-left: 0.36em;
-      color: var(--gold-bright);
-      text-shadow: 0 0 32px rgba(247, 227, 181, 0.52), 0 8px 24px rgba(0, 0, 0, 0.8);
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
+      color: #F5CE7B;
     }
 
     .midnight-blessing {
-      position: relative;
-      margin-top: 18px;
-      font-family: var(--serif);
-      font-size: clamp(1rem, 3.4vw, 1.32rem);
-      letter-spacing: 0.14em;
-      color: var(--ivory);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+      margin-top: var(--space-4);
+      font-family: var(--font-serif);
+      font-size: clamp(0.98rem, 3.2vw, 1.18rem);
+      line-height: 1.8;
+      letter-spacing: 0.1em;
+      color: #FFF8EC;
     }
 
     .midnight-actions {
-      position: relative;
-      margin-top: 30px;
+      margin-top: var(--space-6);
       display: inline-flex;
-      gap: 12px;
+      gap: var(--space-3);
       flex-wrap: wrap;
       justify-content: center;
     }
 
-    .midnight-actions .btn {
-      flex: 0 0 auto;
-      padding: 11px 22px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .midnight-btn-gold {
+      background: #F4D388;
+      border-color: #F4D388;
+      color: #6B1310;
+      font-weight: 600;
     }
 
-    /* Toast */
+    .midnight-btn-gold:hover {
+      background: #FBE3A8;
+      border-color: #FBE3A8;
+      color: #540E0C;
+    }
+
+    .midnight-btn-outline {
+      background: rgba(255, 248, 236, 0.10);
+      border-color: rgba(244, 211, 136, 0.45);
+      color: #FFF6E4;
+    }
+
+    .midnight-btn-outline:hover {
+      background: rgba(255, 248, 236, 0.20);
+      border-color: #F4D388;
+      color: #FFFDF8;
+    }
+
+    /* 轻量提示条 */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-      transform: translate(-50%, 16px);
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 12px);
       z-index: 40;
-      background: rgba(12, 17, 29, 0.94);
-      border: 1px solid var(--gold-line-strong);
-      color: var(--gold-bright);
-      padding: 10px 22px;
-      border-radius: 999px;
+      background: var(--ink-primary);
+      color: #FFF9EF;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
       font-size: 13px;
-      letter-spacing: 0.08em;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      letter-spacing: 0.04em;
+      box-shadow: 0 12px 28px rgba(38, 24, 21, 0.22);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease, transform 0.24s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
       white-space: nowrap;
       max-width: calc(100vw - 32px);
       overflow: hidden;
@@ -995,173 +1222,450 @@
     }
 
     @media (max-width: 600px) {
+      .lantern-wrap {
+        width: 52px;
+      }
+
+      .lantern-left {
+        left: 4px;
+      }
+
+      .lantern-right {
+        right: 4px;
+      }
+
       .page {
         padding:
-          calc(18px + env(safe-area-inset-top, 0px))
-          14px
-          calc(48px + env(safe-area-inset-bottom, 0px));
-        gap: 20px;
+          calc(var(--space-4) + env(safe-area-inset-top, 0px))
+          var(--space-4)
+          calc(40px + env(safe-area-inset-bottom, 0px));
+        gap: var(--space-4);
       }
 
       .top-bar {
+        padding: 0 36px;
         justify-content: center;
       }
 
-      .countdown-panel {
-        padding: 18px 14px 16px;
+      .panel,
+      .card-panel {
+        padding: var(--space-4);
       }
 
       .countdown-grid {
-        gap: 8px;
+        gap: var(--space-2);
       }
 
       .time-cell {
-        padding: 12px 4px 10px;
+        padding: var(--space-3) var(--space-1);
       }
 
-      .card-inner {
-        padding: 26px 20px 22px;
+      .card-actions {
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
       }
 
-      .composer {
-        padding: 20px 16px 18px;
+      .composer-actions {
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
       }
 
-      .card-actions .btn,
-      .composer-actions .btn {
-        width: 100%;
-        flex: 1 1 100%;
+      .sheep-stage {
+        height: 112px;
+      }
+
+      .sheep-stage-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lantern-left,
+      .lantern-right,
+      .lantern-tassel,
+      .sheep-tail,
+      .sheep-bell,
+      .sheep-eyes-open,
+      .sheep-ear-l,
+      .sheep-ear-r {
+        animation: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <canvas id="aurora-canvas" aria-hidden="true"></canvas>
-  <canvas id="fx-canvas" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="firework-canvas" aria-hidden="true"></canvas>
+
+  <!-- 左右摇曳红灯笼 -->
+  <div class="lantern-rack" aria-hidden="false">
+    <button type="button" class="lantern-wrap lantern-left" id="lantern-left" aria-label="点击左侧红灯笼燃放烟花">
+      <svg viewBox="0 0 80 144" width="100%" height="auto" aria-hidden="true">
+        <line x1="40" y1="0" x2="40" y2="24" stroke="#B68028" stroke-width="2.2" />
+        <rect x="27" y="22" width="26" height="7" rx="3" fill="#C99335" />
+        <rect x="30" y="27" width="20" height="4" rx="1.5" fill="#9E6D1F" />
+        <defs>
+          <radialGradient id="lanternGlowL" cx="50%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="#F1583E" />
+            <stop offset="60%" stop-color="#C22620" />
+            <stop offset="100%" stop-color="#8F1714" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="40" cy="61" rx="28" ry="31" fill="url(#lanternGlowL)" />
+        <ellipse cx="40" cy="61" rx="19" ry="30" fill="none" stroke="#E5B962" stroke-width="1" stroke-opacity="0.55" />
+        <ellipse cx="40" cy="61" rx="9" ry="30.5" fill="none" stroke="#E5B962" stroke-width="1" stroke-opacity="0.45" />
+        <circle cx="40" cy="61" r="11" fill="#A61D19" stroke="#E6BA65" stroke-width="1.2" />
+        <text x="40" y="65.5" text-anchor="middle" fill="#FCE9B8" font-size="12" font-weight="700" font-family="Songti SC, Noto Serif CJK SC, serif">春</text>
+        <rect x="28" y="90" width="24" height="7" rx="3" fill="#C99335" />
+        <g class="lantern-tassel">
+          <circle cx="40" cy="102" r="3.2" fill="#DFB054" />
+          <path d="M40 105 L35 135 M40 105 L38 138 M40 105 L40 140 M40 105 L42 138 M40 105 L45 135" stroke="#B82924" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+      </svg>
+    </button>
+
+    <button type="button" class="lantern-wrap lantern-right" id="lantern-right" aria-label="点击右侧红灯笼燃放烟花">
+      <svg viewBox="0 0 80 144" width="100%" height="auto" aria-hidden="true">
+        <line x1="40" y1="0" x2="40" y2="24" stroke="#B68028" stroke-width="2.2" />
+        <rect x="27" y="22" width="26" height="7" rx="3" fill="#C99335" />
+        <rect x="30" y="27" width="20" height="4" rx="1.5" fill="#9E6D1F" />
+        <defs>
+          <radialGradient id="lanternGlowR" cx="50%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="#F1583E" />
+            <stop offset="60%" stop-color="#C22620" />
+            <stop offset="100%" stop-color="#8F1714" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="40" cy="61" rx="28" ry="31" fill="url(#lanternGlowR)" />
+        <ellipse cx="40" cy="61" rx="19" ry="30" fill="none" stroke="#E5B962" stroke-width="1" stroke-opacity="0.55" />
+        <ellipse cx="40" cy="61" rx="9" ry="30.5" fill="none" stroke="#E5B962" stroke-width="1" stroke-opacity="0.45" />
+        <circle cx="40" cy="61" r="11" fill="#A61D19" stroke="#E6BA65" stroke-width="1.2" />
+        <text x="40" y="65.5" text-anchor="middle" fill="#FCE9B8" font-size="12" font-weight="700" font-family="Songti SC, Noto Serif CJK SC, serif">禧</text>
+        <rect x="28" y="90" width="24" height="7" rx="3" fill="#C99335" />
+        <g class="lantern-tassel">
+          <circle cx="40" cy="102" r="3.2" fill="#DFB054" />
+          <path d="M40 105 L35 135 M40 105 L38 138 M40 105 L40 140 M40 105 L42 138 M40 105 L45 135" stroke="#B82924" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+      </svg>
+    </button>
+  </div>
 
   <main class="page">
-    <nav class="top-bar" aria-label="特效快捷控制">
-      <div class="eyebrow-badge">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>2026 · 岁序更替 · 2027</span>
+    <!-- 顶部栏 -->
+    <nav class="top-bar" aria-label="快捷功能">
+      <div class="year-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>丁未羊年 · 2027</span>
       </div>
-      <div class="fx-toolbar">
-        <button type="button" class="chip-btn" id="btn-salvo">烟花齐射</button>
-        <button type="button" class="chip-btn" id="btn-morph">汇聚 2027</button>
-        <button type="button" class="chip-btn chip-btn-gold" id="btn-preview-midnight">零点盛典</button>
+      <div class="top-actions">
+        <button type="button" class="tool-btn" id="btn-salvo">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+          </svg>
+          <span>燃放烟花</span>
+        </button>
+        <button type="button" class="tool-btn tool-btn-accent" id="btn-preview-midnight">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 8v4l2.5 2" />
+          </svg>
+          <span>零点烟花秀</span>
+        </button>
       </div>
     </nav>
 
+    <!-- 首屏主标题与福字斗方 -->
     <header class="hero">
-      <div class="stage-2027" id="stage-2027" aria-hidden="true">
-        <div class="stage-2027-halo"></div>
-        <span class="stage-2027-hint">点击夜空任意处 · 触发连环烟花</span>
+      <button type="button" class="fu-emblem-btn" id="btn-fu" aria-label="点击福字纳福并放烟花" title="轻点纳福">
+        <span class="fu-diamond">
+          <span class="fu-char">福</span>
+        </span>
+      </button>
+
+      <div class="hero-copy">
+        <h1 class="hero-title">恭迎 <span class="accent-year tabular">2027</span> 新年快乐</h1>
+        <p class="hero-sub">岁序更替，吉羊启运，愿新岁平安喜乐</p>
       </div>
-      <h1 class="hero-title">新年快乐</h1>
-      <p class="hero-sub">旧岁千般皆如愿，新年万事定称心</p>
+
+      <!-- 传统祥云纹分隔 -->
+      <svg class="cloud-divider" viewBox="0 0 320 18" fill="none" aria-hidden="true">
+        <path d="M12 10H108" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.45" />
+        <path d="M212 10H308" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.45" />
+        <path d="M118 12c3-5 10-7 15-3 2-5 9-7 14-3 3-4 10-4 13 0 3-4 10-4 13 0 5-4 12-2 14 3 5-4 12-2 15 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="160" cy="12" r="2" fill="currentColor" />
+      </svg>
     </header>
 
-    <section class="countdown-panel" id="countdown-panel" aria-label="2027年北京时间跨年倒计时">
-      <div class="countdown-head">
-        <span class="countdown-label">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="countdown-status">距离 2027 年北京时间零点</span>
+    <!-- 2027 羊年可爱小羊蹦跳巡游舞台 -->
+    <section class="sheep-stage" id="sheep-stage" aria-label="2027 羊年小福羊互动动画">
+      <svg class="sheep-backdrop-svg" viewBox="0 0 720 120" preserveAspectRatio="none" aria-hidden="true">
+        <!-- 远景柔和祥云山峦 -->
+        <path d="M0 102 C70 86, 130 92, 195 98 C270 104, 340 84, 425 94 C510 104, 600 84, 720 96 L720 120 L0 120 Z" fill="#EFE1C9" fill-opacity="0.7" />
+        <!-- 祥云暗纹 -->
+        <g stroke="#C48F35" stroke-width="1.2" stroke-opacity="0.28" fill="none" stroke-linecap="round">
+          <path d="M56 38c6-8 18-8 24-1 5-4 13-2 15 4" />
+          <path d="M582 34c7-8 19-8 26-1 5-4 14-2 16 4" />
+          <path d="M312 28c6-6 15-6 21 0 4-3 11-1 13 3" />
+        </g>
+        <!-- 小径基线 -->
+        <line x1="16" y1="106" x2="704" y2="106" stroke="#C48F35" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.32" />
+      </svg>
+
+      <span class="sheep-stage-tag">丁未小福羊</span>
+      <span class="sheep-stage-hint">点击小羊咩咩跳并放烟花</span>
+
+      <button type="button" class="sheep-actor is-running" id="zodiac-sheep" aria-label="点击2027羊年小福羊咩咩跳并放烟花">
+        <span class="sheep-bubble" id="sheep-bubble" aria-live="polite">咩咩 · 喜气洋洋</span>
+        <div class="sheep-sprite-wrap" id="sheep-sprite-wrap">
+          <svg class="sheep-svg" viewBox="0 0 96 92" aria-hidden="true">
+            <!-- 地面柔影 -->
+            <ellipse cx="48" cy="83" rx="23" ry="4.5" fill="#C9B397" fill-opacity="0.42" />
+
+            <!-- 四条小蹄子 -->
+            <g class="sheep-leg-bl">
+              <rect x="28" y="62" width="7" height="17" rx="3.5" fill="#E8C9A8" />
+              <rect x="28" y="74" width="7" height="5" rx="2" fill="#5A3D34" />
+            </g>
+            <g class="sheep-leg-br">
+              <rect x="37" y="62" width="7" height="17" rx="3.5" fill="#F2D7B8" />
+              <rect x="37" y="74" width="7" height="5" rx="2" fill="#5A3D34" />
+            </g>
+            <g class="sheep-leg-fl">
+              <rect x="53" y="62" width="7" height="17" rx="3.5" fill="#E8C9A8" />
+              <rect x="53" y="74" width="7" height="5" rx="2" fill="#5A3D34" />
+            </g>
+            <g class="sheep-leg-fr">
+              <rect x="61" y="62" width="7" height="17" rx="3.5" fill="#F2D7B8" />
+              <rect x="61" y="74" width="7" height="5" rx="2" fill="#5A3D34" />
+            </g>
+
+            <!-- 身体与头部整体蹦跳组 -->
+            <g class="sheep-body-group">
+              <!-- 摇摆小尾巴 -->
+              <g class="sheep-tail">
+                <circle cx="17" cy="46" r="7" fill="#FFFDF8" stroke="#E5D5BF" stroke-width="1.4" />
+                <circle cx="14" cy="43" r="4" fill="#FFFDF8" />
+              </g>
+
+              <!-- 蓬松云朵羊毛身体 -->
+              <g fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.4" stroke-linejoin="round">
+                <circle cx="30" cy="49" r="13.5" />
+                <circle cx="44" cy="45" r="15.5" />
+                <circle cx="57" cy="50" r="13.5" />
+                <circle cx="36" cy="56" r="12" />
+                <circle cx="49" cy="57" r="12.5" />
+              </g>
+              <!-- 身体内部无描边柔化填充 -->
+              <ellipse cx="44" cy="51" rx="20" ry="13.5" fill="#FFFDF8" />
+              <!-- 羊毛软阴影 -->
+              <path d="M27 57 C34 64, 54 64, 62 56" fill="none" stroke="#EFE2CE" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- 朱红围巾（环绕颈部与飘带） -->
+              <path d="M52 46 C58 51, 68 51, 74 45 C75 49, 73 53, 66 55 C59 56, 53 53, 51 49 Z" fill="#C22823" />
+              <path d="M54 51 L47 64 L54 65 L59 53 Z" fill="#A81F1B" />
+              <path d="M47 64 L46 68 M50 64.5 L49.5 68.5 M53.5 65 L53.5 68.5" stroke="#E4B85E" stroke-width="1.2" stroke-linecap="round" />
+
+              <!-- 鎏金小铃铛 -->
+              <g class="sheep-bell">
+                <circle cx="64" cy="55.5" r="4.8" fill="#E3B34C" stroke="#9E6E1E" stroke-width="1" />
+                <path d="M60.5 55.5 H67.5" stroke="#9E6E1E" stroke-width="0.9" />
+                <circle cx="64" cy="57.2" r="1.1" fill="#7D5211" />
+                <circle cx="62.5" cy="53.6" r="1.1" fill="#FFF5D4" />
+              </g>
+
+              <!-- 垂耳 -->
+              <g class="sheep-ear-l">
+                <ellipse cx="52" cy="31" rx="6.5" ry="3.8" transform="rotate(-24 52 31)" fill="#F3D6B8" stroke="#DEC0A1" stroke-width="1.1" />
+                <ellipse cx="52" cy="31.3" rx="3.8" ry="1.9" transform="rotate(-24 52 31.3)" fill="#E7A79B" fill-opacity="0.55" />
+              </g>
+              <g class="sheep-ear-r">
+                <ellipse cx="79" cy="31" rx="6.5" ry="3.8" transform="rotate(24 79 31)" fill="#F3D6B8" stroke="#DEC0A1" stroke-width="1.1" />
+                <ellipse cx="79" cy="31.3" rx="3.8" ry="1.9" transform="rotate(24 79 31.3)" fill="#E7A79B" fill-opacity="0.55" />
+              </g>
+
+              <!-- 金色弯弯小羊角 -->
+              <path d="M58 21 C54 14, 59 10, 63 14" fill="none" stroke="#D9A343" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M73 21 C77 14, 72 10, 68 14" fill="none" stroke="#D9A343" stroke-width="3.4" stroke-linecap="round" />
+
+              <!-- 脸庞 -->
+              <ellipse cx="66" cy="35.5" rx="13" ry="11.5" fill="#F8E2CA" stroke="#E0C3A4" stroke-width="1.2" />
+
+              <!-- 头顶蓬松羊毛刘海 -->
+              <g fill="#FFFDF8" stroke="#E4D3BC" stroke-width="1.1">
+                <circle cx="59.5" cy="23.5" r="5" />
+                <circle cx="66" cy="21.5" r="5.8" />
+                <circle cx="72.5" cy="23.5" r="5" />
+              </g>
+              <ellipse cx="66" cy="24" rx="8.5" ry="4" fill="#FFFDF8" />
+
+              <!-- 腮红 -->
+              <ellipse cx="58.5" cy="38.5" rx="2.7" ry="1.6" fill="#E36E68" fill-opacity="0.48" />
+              <ellipse cx="74" cy="38.5" rx="2.7" ry="1.6" fill="#E36E68" fill-opacity="0.48" />
+
+              <!-- 正常眨眼眼睛 -->
+              <g class="sheep-eyes-open">
+                <circle cx="61.5" cy="34.5" r="2.2" fill="#32201C" />
+                <circle cx="71" cy="34.5" r="2.2" fill="#32201C" />
+                <circle cx="62.2" cy="33.8" r="0.75" fill="#FFFFFF" />
+                <circle cx="71.7" cy="33.8" r="0.75" fill="#FFFFFF" />
+              </g>
+
+              <!-- 开心弯眼（点击蹦跳时显现） -->
+              <g class="sheep-eyes-happy" stroke="#32201C" stroke-width="1.8" fill="none" stroke-linecap="round">
+                <path d="M59 35.2 Q61.5 32.2 64 35.2" />
+                <path d="M68.5 35.2 Q71 32.2 73.5 35.2" />
+              </g>
+
+              <!-- 软萌小鼻嘴 -->
+              <path d="M65.2 38.2 L67.2 38.2 L66.2 39.4 Z" fill="#C97C72" />
+              <path d="M63.6 40.6 Q66.2 42.8 68.8 40.6" fill="none" stroke="#6B443B" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+      </button>
+    </section>
+
+    <!-- 2027 北京时间倒计时 -->
+    <section class="panel countdown-panel" id="countdown-panel" aria-label="2027 年北京时间跨年倒计时">
+      <div class="panel-head">
+        <span class="panel-title-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="countdown-status">距离 2027 北京时间零点</span>
         </span>
-        <span class="bj-clock" id="bj-clock">北京时间 --:--:--</span>
+        <span class="bj-clock tabular" id="bj-clock">北京时间 --:--:--</span>
       </div>
 
       <div class="countdown-grid" id="countdown-grid">
         <div class="time-cell">
-          <span class="time-num" id="cd-days">00</span>
+          <span class="time-num tabular" id="cd-days">00</span>
           <span class="time-unit">天</span>
         </div>
         <div class="time-cell">
-          <span class="time-num" id="cd-hours">00</span>
+          <span class="time-num tabular" id="cd-hours">00</span>
           <span class="time-unit">时</span>
         </div>
         <div class="time-cell">
-          <span class="time-num" id="cd-minutes">00</span>
+          <span class="time-num tabular" id="cd-minutes">00</span>
           <span class="time-unit">分</span>
         </div>
         <div class="time-cell">
-          <span class="time-num" id="cd-seconds">00</span>
+          <span class="time-num tabular" id="cd-seconds">00</span>
           <span class="time-unit">秒</span>
         </div>
       </div>
 
       <div class="arrived-banner" id="arrived-banner">
-        2027 零点已至 · 烟火璀璨，岁岁安澜
+        2027 零点已至 · 岁岁平安，万事顺遂
       </div>
     </section>
 
-    <section class="card-perspective" aria-label="2027专属3D新年祝福卡">
-      <div class="card-shell" id="card-shell">
-        <div class="card-body-frame">
-          <div class="card-glare" aria-hidden="true"></div>
-          <div class="card-inner">
-            <span class="corner corner-tl" aria-hidden="true"></span>
-            <span class="corner corner-tr" aria-hidden="true"></span>
-            <span class="corner corner-bl" aria-hidden="true"></span>
-            <span class="corner corner-br" aria-hidden="true"></span>
+    <!-- 剪纸边框祝福贺笺 -->
+    <section class="panel card-panel" id="card-shell" aria-label="2027 羊年专属祝福贺笺">
+      <!-- 四角剪纸回纹花窗 -->
+      <svg class="papercut-corner papercut-tl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38V6a4 4 0 0 1 4-4h32" stroke="currentColor" stroke-width="1.6" />
+        <path d="M8 28V10a2 2 0 0 1 2-2h18" stroke="currentColor" stroke-width="1.2" />
+        <path d="M14 20v-6h6" stroke="#C48F35" stroke-width="1.2" />
+        <circle cx="8" cy="34" r="1.6" fill="#C48F35" />
+        <circle cx="34" cy="8" r="1.6" fill="#C48F35" />
+      </svg>
+      <svg class="papercut-corner papercut-tr" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38V6a4 4 0 0 1 4-4h32" stroke="currentColor" stroke-width="1.6" />
+        <path d="M8 28V10a2 2 0 0 1 2-2h18" stroke="currentColor" stroke-width="1.2" />
+        <path d="M14 20v-6h6" stroke="#C48F35" stroke-width="1.2" />
+        <circle cx="8" cy="34" r="1.6" fill="#C48F35" />
+        <circle cx="34" cy="8" r="1.6" fill="#C48F35" />
+      </svg>
+      <svg class="papercut-corner papercut-bl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38V6a4 4 0 0 1 4-4h32" stroke="currentColor" stroke-width="1.6" />
+        <path d="M8 28V10a2 2 0 0 1 2-2h18" stroke="currentColor" stroke-width="1.2" />
+        <path d="M14 20v-6h6" stroke="#C48F35" stroke-width="1.2" />
+        <circle cx="8" cy="34" r="1.6" fill="#C48F35" />
+        <circle cx="34" cy="8" r="1.6" fill="#C48F35" />
+      </svg>
+      <svg class="papercut-corner papercut-br" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38V6a4 4 0 0 1 4-4h32" stroke="currentColor" stroke-width="1.6" />
+        <path d="M8 28V10a2 2 0 0 1 2-2h18" stroke="currentColor" stroke-width="1.2" />
+        <path d="M14 20v-6h6" stroke="#C48F35" stroke-width="1.2" />
+        <circle cx="8" cy="34" r="1.6" fill="#C48F35" />
+        <circle cx="34" cy="8" r="1.6" fill="#C48F35" />
+      </svg>
 
-            <div class="card-meta">
-              <div class="card-meta-left">
-                <span class="card-tag" id="card-tag">2027 专属贺笺</span>
-                <button type="button" class="gyro-btn" id="btn-gyro">开启陀螺仪 3D</button>
-              </div>
-              <div class="seal" aria-hidden="true">
-                <span>贰</span><span>柒</span>
-                <span>岁</span><span>安</span>
-              </div>
-            </div>
+      <!-- 右上角寒梅枝水印 -->
+      <svg class="plum-branch-art" viewBox="0 0 160 100" fill="none" aria-hidden="true">
+        <path d="M156 12 C128 24, 106 38, 72 48 C50 54, 34 62, 16 74" stroke="#6E3A2C" stroke-width="2" stroke-linecap="round" />
+        <path d="M116 30 C104 18, 92 14, 78 12" stroke="#6E3A2C" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M84 44 C78 58, 70 68, 56 78" stroke="#6E3A2C" stroke-width="1.3" stroke-linecap="round" />
+        <g fill="#C6332D">
+          <circle cx="82" cy="14" r="4.5" /><circle cx="112" cy="34" r="5" />
+          <circle cx="58" cy="52" r="4.2" /><circle cx="62" cy="72" r="3.6" />
+          <circle cx="32" cy="64" r="3.4" /><circle cx="132" cy="22" r="3.8" />
+        </g>
+        <g fill="#E5B95C">
+          <circle cx="82" cy="14" r="1.4" /><circle cx="112" cy="34" r="1.5" />
+          <circle cx="58" cy="52" r="1.3" /><circle cx="132" cy="22" r="1.2" />
+        </g>
+      </svg>
 
-            <h2 class="card-recipient" id="card-recipient">
-              <span class="salutation">致</span><span id="card-name">亲爱的朋友</span>
-            </h2>
-
-            <p class="card-message" id="card-message">愿你在崭新的 2027 年，眼底有星辰，心中有山海；所行皆坦途，所遇皆温暖，岁岁常欢愉，万事皆胜意。</p>
-
-            <div class="card-footer">
-              <span>2027 · 元旦启新</span>
-              <span id="card-date-label">跨年之际 · 敬祝</span>
-            </div>
-
-            <div class="card-actions">
-              <button type="button" class="btn btn-primary" id="btn-copy-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                </svg>
-                复制分享链接
-              </button>
-              <button type="button" class="btn" id="btn-copy-text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                </svg>
-                复制祝福文案
-              </button>
-              <button type="button" class="btn btn-subtle" id="btn-launch-firework">
-                齐射烟花
-              </button>
-            </div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-tag" id="card-tag">2027 羊年贺笺</span>
+          <div class="seal" aria-hidden="true">
+            <span>丁</span><span>未</span>
+            <span>纳</span><span>福</span>
           </div>
+        </div>
+
+        <h2 class="card-recipient" id="card-recipient">
+          <span class="salutation">致</span><span id="card-name">亲爱的朋友</span>
+        </h2>
+
+        <p class="card-message" id="card-message">愿你在 2027 丁未羊年里，喜气洋洋，岁岁平安；所行皆坦途，所遇皆温暖，三餐四季常有欢喜相伴。</p>
+
+        <div class="card-footer">
+          <span>丁未羊年 · 元旦启新</span>
+          <span>岁序更替 · 敬祝</span>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-link">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>复制分享链接</span>
+          </button>
+
+          <button type="button" class="btn" id="btn-copy-text">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>复制祝福文案</span>
+          </button>
+
+          <button type="button" class="btn btn-ghost" id="btn-launch-firework">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" />
+            </svg>
+            <span>放一束烟花</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="composer" id="composer" aria-label="定制专属新年祝福卡">
-      <div class="composer-head">
-        <h3 class="composer-title">定制专属祝福卡</h3>
-        <span class="composer-hint">生成后自动编码至链接 Hash，分享打开即见</span>
+    <!-- 定制专属贺笺 -->
+    <section class="panel" id="composer" aria-label="定制专属新年贺笺">
+      <div class="panel-head">
+        <h3 class="composer-title">定制专属贺笺</h3>
+        <span class="composer-hint">生成后自动写入链接 Hash，分享打开即见</span>
       </div>
 
       <form id="blessing-form" novalidate>
         <div class="field">
           <label class="field-label" for="input-name">
             <span>收信人名字</span>
-            <span class="char-count" id="name-count">0 / 32</span>
+            <span class="char-count tabular" id="name-count">0 / 32</span>
           </label>
           <input
             type="text"
@@ -1176,50 +1680,49 @@
         <div class="field">
           <label class="field-label" for="input-message">
             <span>新年祝福语</span>
-            <span class="char-count" id="msg-count">0 / 240</span>
+            <span class="char-count tabular" id="msg-count">0 / 240</span>
           </label>
           <textarea
             id="input-message"
             class="textarea"
             maxlength="240"
-            placeholder="写下想送给 Ta 的 2027 新年祝福…"
+            placeholder="写下送给对方的 2027 羊年新春祝福"
           ></textarea>
         </div>
 
-        <div class="presets" aria-label="精选祝福灵感">
-          <button type="button" class="preset-chip" data-preset="愿你在崭新的 2027 年，眼底有星辰，心中有山海；所行皆坦途，所遇皆温暖，岁岁常欢愉，万事皆胜意。">星辰山海</button>
-          <button type="button" class="preset-chip" data-preset="辞别 2026 的风雨兼程，奔赴 2027 的万丈光芒。愿新岁三餐四季温柔有趣，平安喜乐长伴左右。">平安喜乐</button>
-          <button type="button" class="preset-chip" data-preset="2027 新年快乐！愿你保持热爱，步履从容，既有乘风破浪的底气，也有静赏花开的闲心。">从容热爱</button>
-          <button type="button" class="preset-chip" data-preset="新岁启封，万象更新。愿 2027 年所有的努力都有回响，所有的奔赴皆有归期，好运与健康常随。">新岁启封</button>
+        <div class="presets" aria-label="精选祝福短笺">
+          <button type="button" class="preset-chip" data-preset="愿你在 2027 丁未羊年里，喜气洋洋，岁岁平安；所行皆坦途，所遇皆温暖，三餐四季常有欢喜相伴。">喜气洋洋</button>
+          <button type="button" class="preset-chip" data-preset="辞别旧岁，迎纳新福。愿 2027 年家宅安康，衣食丰足，日子如春梅向暖，事事顺遂称心。">平安顺遂</button>
+          <button type="button" class="preset-chip" data-preset="吉羊报喜，万象更新。愿你在新的一年里保持从容与热爱，所有努力皆有回响，好运与健康常随。">吉羊纳福</button>
+          <button type="button" class="preset-chip" data-preset="新岁启封，瑞雪兆丰。祝 2027 年前程锦绣，财源广进，与重要的人共度每一个温暖晨昏。">锦绣前程</button>
         </div>
 
         <div class="composer-actions">
-          <button type="submit" class="btn btn-primary">生成专属祝福卡</button>
-          <button type="button" class="btn btn-subtle" id="btn-reset">恢复默认</button>
+          <button type="submit" class="btn btn-primary">生成专属贺笺</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset">恢复默认</button>
         </div>
       </form>
     </section>
 
-    <footer class="sky-tip">点击屏幕任意空白处触发连环烟花 · 移动鼠标或倾斜手机感受 3D 立体贺笺</footer>
+    <footer class="page-footer">点击页面空白处燃放红金烟花 · 轻点小福羊或灯笼可触发庆贺</footer>
   </main>
 
-  <!-- Final 10s Countdown Overlay -->
+  <!-- 最后 10 秒倒计时 -->
   <div class="final-countdown" id="final-countdown" aria-live="assertive">
     <div class="final-countdown-label">2027 北京时间零点倒计时</div>
-    <div class="final-countdown-num" id="final-countdown-num">10</div>
+    <div class="final-countdown-num tabular" id="final-countdown-num">10</div>
   </div>
 
-  <!-- Midnight Celebration Overlay -->
-  <div class="midnight-overlay" id="midnight-overlay" role="dialog" aria-modal="true" aria-label="2027新年快乐零点盛典">
+  <!-- 零点烟花秀（朱红鎏金喜庆幕） -->
+  <div class="midnight-overlay" id="midnight-overlay" role="dialog" aria-modal="true" aria-label="2027 零点烟花秀">
     <div class="midnight-content">
-      <div class="midnight-aura" aria-hidden="true"></div>
-      <div class="midnight-kicker">BEIJING TIME · 00:00:00</div>
+      <div class="midnight-kicker tabular">北京时间 2027-01-01 00:00:00</div>
       <div class="midnight-title">新年快乐</div>
-      <div class="midnight-year">2027</div>
-      <p class="midnight-blessing" id="midnight-blessing">致 亲爱的朋友 · 岁岁常欢愉，万事皆胜意</p>
+      <div class="midnight-year">丁未羊年 · 2027</div>
+      <p class="midnight-blessing" id="midnight-blessing">致 亲爱的朋友 · 喜气洋洋，岁岁平安</p>
       <div class="midnight-actions">
-        <button type="button" class="btn btn-primary" id="btn-midnight-salvo">再放一轮齐射</button>
-        <button type="button" class="btn" id="btn-midnight-close">返回祝福卡片</button>
+        <button type="button" class="btn midnight-btn-gold" id="btn-midnight-salvo">再放一轮烟花</button>
+        <button type="button" class="btn midnight-btn-outline" id="btn-midnight-close">返回祝福贺笺</button>
       </div>
     </div>
   </div>
@@ -1231,26 +1734,19 @@
       'use strict';
 
       /* =========================================================
-         0. Adaptive Performance & Utilities
+         0. 基础工具与性能自适应
       ========================================================= */
       const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-      const cores = navigator.hardwareConcurrency || 4;
-
       const perf = {
         isMobile: window.innerWidth < 768,
         scale: 1,
-        fpsEma: 60,
-        computeBaseScale() {
+        compute() {
           this.isMobile = window.innerWidth < 768;
-          if (reduceMotion) return 0.4;
-          let s = this.isMobile ? 0.56 : 1.0;
-          if (cores <= 4 && this.isMobile) s *= 0.85;
-          if (window.innerWidth > 1600) s = Math.min(1.12, s * 1.06);
-          return s;
+          if (reduceMotion) return 0.45;
+          return this.isMobile ? 0.65 : 1;
         }
       };
-      perf.scale = perf.computeBaseScale();
+      perf.scale = perf.compute();
 
       function rand(min, max) {
         return Math.random() * (max - min) + min;
@@ -1261,11 +1757,11 @@
       }
 
       /* =========================================================
-         1. Card State, Form & URL Hash Codec (Full Back-Compat)
+         1. 贺笺状态、表单与 URL Hash 分享（兼容 n/m 参数）
       ========================================================= */
       const DEFAULT_NAME = '亲爱的朋友';
       const DEFAULT_MESSAGE =
-        '愿你在崭新的 2027 年，眼底有星辰，心中有山海；所行皆坦途，所遇皆温暖，岁岁常欢愉，万事皆胜意。';
+        '愿你在 2027 丁未羊年里，喜气洋洋，岁岁平安；所行皆坦途，所遇皆温暖，三餐四季常有欢喜相伴。';
 
       const cardShell = document.getElementById('card-shell');
       const cardTag = document.getElementById('card-tag');
@@ -1282,10 +1778,12 @@
       const btnLaunchFirework = document.getElementById('btn-launch-firework');
       const btnReset = document.getElementById('btn-reset');
       const btnSalvo = document.getElementById('btn-salvo');
-      const btnMorph = document.getElementById('btn-morph');
       const btnPreviewMidnight = document.getElementById('btn-preview-midnight');
       const btnMidnightSalvo = document.getElementById('btn-midnight-salvo');
       const btnMidnightClose = document.getElementById('btn-midnight-close');
+      const btnFu = document.getElementById('btn-fu');
+      const lanternLeft = document.getElementById('lantern-left');
+      const lanternRight = document.getElementById('lantern-right');
       const toastEl = document.getElementById('toast');
 
       const state = {
@@ -1299,7 +1797,7 @@
         toastEl.textContent = text;
         toastEl.classList.add('is-visible');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2500);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
       }
 
       function updateCharCounts() {
@@ -1335,16 +1833,16 @@
       function renderCard(highlight) {
         cardNameEl.textContent = state.name;
         cardMessageEl.textContent = state.message;
-        cardTag.textContent = state.fromHash ? '收到一份 2027 专属祝福' : '2027 专属贺笺';
-        midnightBlessingEl.textContent = `致 ${state.name} · 岁岁常欢愉，万事皆胜意`;
+        cardTag.textContent = state.fromHash ? '收到一份 2027 专属贺笺' : '2027 羊年贺笺';
+        midnightBlessingEl.textContent = `致 ${state.name} · 喜气洋洋，岁岁平安`;
         document.title =
           state.fromHash && state.name !== DEFAULT_NAME
-            ? `致 ${state.name} · 2027 新年快乐`
-            : '新年快乐 2027 · 跨年盛典祝福';
+            ? `致 ${state.name} · 2027 羊年新春贺笺`
+            : '2027 羊年新春 · 跨年贺笺';
 
         if (highlight) {
           cardShell.classList.add('is-highlight');
-          setTimeout(() => cardShell.classList.remove('is-highlight'), 1500);
+          setTimeout(() => cardShell.classList.remove('is-highlight'), 1400);
         }
       }
 
@@ -1355,7 +1853,7 @@
       }
 
       function buildCopyableText() {
-        return `【2027 新年快乐】\n致 ${state.name}：\n${state.message}\n—— 祝 2027 万象更新，岁岁安澜`;
+        return `【2027 丁未羊年 · 新年快乐】\n致 ${state.name}：\n${state.message}\n—— 恭贺新禧，万事顺遂`;
       }
 
       async function copyTextToClipboard(text) {
@@ -1364,7 +1862,7 @@
             await navigator.clipboard.writeText(text);
             return true;
           } catch (_) {
-            // Fallback below
+            // 回退至 textarea 复制
           }
         }
         try {
@@ -1398,7 +1896,7 @@
           updateCharCounts();
           renderCard(true);
           if (isInitial) {
-            setTimeout(() => launchFanSalvo(5), 350);
+            setTimeout(() => launchFestiveSalvo(4), 380);
           }
         } else {
           state.name = DEFAULT_NAME;
@@ -1424,10 +1922,10 @@
         }
 
         renderCard(true);
-        launchFanSalvo(5);
-        spawnMeteorWave(3);
+        launchFestiveSalvo(5);
+        exciteSheep('咩咩 · 贺笺已成');
         cardShell.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('专属祝福卡已生成，可复制链接分享');
+        showToast('专属贺笺已生成，可复制链接分享');
       });
 
       btnReset.addEventListener('click', function () {
@@ -1458,12 +1956,12 @@
           renderCard(false);
         }
         const ok = await copyTextToClipboard(buildShareUrl());
-        showToast(ok ? '已复制专属分享链接' : '复制失败，请手动复制地址栏');
+        showToast(ok ? '已复制分享链接' : '复制失败，请手动复制地址栏');
       });
 
       btnCopyText.addEventListener('click', async function () {
         const ok = await copyTextToClipboard(buildCopyableText());
-        showToast(ok ? '已复制新年祝福文案' : '复制失败，请手动选中复制');
+        showToast(ok ? '已复制祝福文案' : '复制失败，请手动选中复制');
       });
 
       inputName.addEventListener('input', updateCharCounts);
@@ -1480,692 +1978,392 @@
       window.addEventListener('hashchange', () => applyFromHash(false));
 
       /* =========================================================
-         2. 3D Tilt Greeting Card (Mouse + Gyroscope)
+         2. 2027 羊年生肖小福羊巡游与点击互动
       ========================================================= */
-      const btnGyro = document.getElementById('btn-gyro');
-      const tilt = {
-        targetX: 0,
-        targetY: 0,
-        curX: 0,
-        curY: 0,
-        gx: 50,
-        gy: 30,
-        glare: 0,
-        gyroActive: false
+      const sheepStage = document.getElementById('sheep-stage');
+      const sheepActor = document.getElementById('zodiac-sheep');
+      const sheepSpriteWrap = document.getElementById('sheep-sprite-wrap');
+      const sheepBubble = document.getElementById('sheep-bubble');
+
+      const SHEEP_LINES = [
+        '咩咩 · 喜气洋洋',
+        '咩咩 · 岁岁平安',
+        '咩咩 · 吉羊纳福',
+        '咩咩 · 万事顺遂',
+        '咩咩 · 财源广进'
+      ];
+
+      const sheep = {
+        x: 36,
+        dir: 1, // 1 向右，-1 向左
+        speed: 62,
+        idleTimer: 0,
+        nextPause: 4.5,
+        excitedTimer: 0,
+        bubbleTimer: null,
+        lineIdx: 0
       };
 
-      function handlePointerMoveCard(e) {
-        if (tilt.gyroActive) return;
-        const rect = cardShell.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-        const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
-        const inside =
-          e.clientX >= rect.left - 80 &&
-          e.clientX <= rect.right + 80 &&
-          e.clientY >= rect.top - 80 &&
-          e.clientY <= rect.bottom + 80;
-        if (inside) {
-          tilt.targetY = (nx - 0.5) * 18;
-          tilt.targetX = (0.5 - ny) * 14;
-          tilt.gx = nx * 100;
-          tilt.gy = ny * 100;
-          tilt.glare = 1;
-        } else {
-          tilt.targetX = 0;
-          tilt.targetY = 0;
-          tilt.glare = 0;
-        }
-      }
+      function exciteSheep(customLine) {
+        const line = customLine || SHEEP_LINES[sheep.lineIdx % SHEEP_LINES.length];
+        sheep.lineIdx++;
 
-      if (!reduceMotion) {
-        window.addEventListener('pointermove', handlePointerMoveCard, { passive: true });
-        window.addEventListener('pointerleave', () => {
-          if (!tilt.gyroActive) {
-            tilt.targetX = 0;
-            tilt.targetY = 0;
-            tilt.glare = 0;
-          }
+        sheepBubble.textContent = line;
+        sheepBubble.classList.add('is-visible');
+        clearTimeout(sheep.bubbleTimer);
+        sheep.bubbleTimer = setTimeout(() => {
+          sheepBubble.classList.remove('is-visible');
+        }, 2100);
+
+        sheep.excitedTimer = 0.72;
+        sheepActor.classList.remove('is-excited');
+        void sheepActor.offsetWidth;
+        sheepActor.classList.add('is-excited');
+
+        // 从小羊位置向上发射红金烟花与元宝铜钱礼花
+        const rect = sheepActor.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.25;
+        const burstY = clamp(cy - rand(90, 150), 70, window.innerHeight * 0.52);
+
+        launchRocket(cx, burstY, {
+          startX: cx,
+          startY: cy,
+          palette: PALETTES[0],
+          style: 'chrysanthemum',
+          scaleMul: 1.08
         });
+        setTimeout(() => {
+          detonate(clamp(cx - rand(55, 110), 48, width - 48), clamp(burstY + rand(-24, 24), 64, height * 0.55), PALETTES[1], 'willow', 0.88);
+        }, 180);
+        setTimeout(() => {
+          detonate(clamp(cx + rand(55, 110), 48, width - 48), clamp(burstY + rand(-24, 24), 64, height * 0.55), PALETTES[2], 'doubleRing', 0.88);
+        }, 320);
+
+        spawnTreasureBurst(cx, cy, perf.isMobile ? 9 : 15);
       }
 
-      function onDeviceOrientation(e) {
-        if (e.beta == null || e.gamma == null) return;
-        tilt.gyroActive = true;
-        // Neutral phone holding angle ~42deg beta, 0deg gamma
-        const ry = clamp(e.gamma / 2.2, -14, 14);
-        const rx = clamp((42 - e.beta) / 2.8, -12, 12);
-        tilt.targetY = ry;
-        tilt.targetX = rx;
-        tilt.gx = clamp(50 + ry * 3, 8, 92);
-        tilt.gy = clamp(50 - rx * 3, 8, 92);
-        tilt.glare = 0.85;
-      }
+      sheepActor.addEventListener('click', function (e) {
+        e.stopPropagation();
+        exciteSheep();
+      });
 
-      if (!reduceMotion && typeof window.DeviceOrientationEvent !== 'undefined') {
-        if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
-          btnGyro.classList.add('is-visible');
-          btnGyro.addEventListener('click', async function (e) {
-            e.stopPropagation();
-            try {
-              const res = await window.DeviceOrientationEvent.requestPermission();
-              if (res === 'granted') {
-                window.addEventListener('deviceorientation', onDeviceOrientation, true);
-                btnGyro.classList.remove('is-visible');
-                showToast('陀螺仪 3D 视效已开启');
-              } else {
-                showToast('未授予陀螺仪权限');
-              }
-            } catch (_) {
-              showToast('当前环境不支持陀螺仪');
-            }
-          });
-        } else if (isTouchDevice) {
-          window.addEventListener('deviceorientation', onDeviceOrientation, true);
-        }
-      }
+      function updateSheep(dt) {
+        const stageW = sheepStage.clientWidth || 320;
+        const sheepW = 84;
+        const pad = 16;
+        const maxX = Math.max(pad, stageW - sheepW - pad);
 
-      function updateCardTilt() {
-        if (reduceMotion) return;
-        tilt.curX += (tilt.targetX - tilt.curX) * 0.1;
-        tilt.curY += (tilt.targetY - tilt.curY) * 0.1;
-        if (Math.abs(tilt.curX) > 0.01 || Math.abs(tilt.curY) > 0.01 || tilt.glare > 0.01) {
-          cardShell.style.transform = `rotateX(${tilt.curX.toFixed(2)}deg) rotateY(${tilt.curY.toFixed(2)}deg)`;
-          cardShell.style.setProperty('--gx', `${tilt.gx.toFixed(1)}%`);
-          cardShell.style.setProperty('--gy', `${tilt.gy.toFixed(1)}%`);
-          cardShell.style.setProperty('--glare', String(tilt.glare));
-        } else {
-          cardShell.style.transform = '';
-          cardShell.style.setProperty('--glare', '0');
-        }
-      }
-
-      /* =========================================================
-         3. WebGL Aurora Borealis Shader (with Canvas2D Fallback)
-      ========================================================= */
-      const auroraCanvas = document.getElementById('aurora-canvas');
-      let auroraGl = null;
-      let auroraCtx2d = null;
-      let auroraProgram = null;
-      let auroraUniforms = {};
-      let auroraBoost = 0;
-      let pointerNormX = 0.5;
-      let pointerNormY = 0.5;
-
-      window.addEventListener('pointermove', (e) => {
-        if (window.innerWidth > 0 && window.innerHeight > 0) {
-          pointerNormX = e.clientX / window.innerWidth;
-          pointerNormY = e.clientY / window.innerHeight;
-        }
-      }, { passive: true });
-
-      function initWebGLAurora() {
-        try {
-          const gl = auroraCanvas.getContext('webgl', {
-            alpha: false,
-            antialias: false,
-            depth: false,
-            stencil: false,
-            powerPreference: 'low-power'
-          });
-          if (!gl) return false;
-
-          const vsSrc = `
-            attribute vec2 a_pos;
-            varying vec2 v_uv;
-            void main() {
-              v_uv = a_pos * 0.5 + 0.5;
-              gl_Position = vec4(a_pos, 0.0, 1.0);
-            }
-          `;
-
-          const fsSrc = `
-            precision mediump float;
-            varying vec2 v_uv;
-            uniform float u_time;
-            uniform vec2 u_res;
-            uniform vec2 u_mouse;
-            uniform float u_boost;
-
-            float hash(vec2 p) {
-              return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-            }
-
-            float noise(vec2 p) {
-              vec2 i = floor(p);
-              vec2 f = fract(p);
-              vec2 u = f * f * (3.0 - 2.0 * f);
-              return mix(
-                mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
-                mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-                u.y
-              );
-            }
-
-            float fbm(vec2 p) {
-              float v = 0.0;
-              float a = 0.5;
-              mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-              for (int i = 0; i < 4; i++) {
-                v += a * noise(p);
-                p = rot * p * 2.03 + vec2(1.7, 9.2);
-                a *= 0.5;
-              }
-              return v;
-            }
-
-            void main() {
-              vec2 uv = v_uv;
-              float aspect = u_res.x / max(u_res.y, 1.0);
-              vec2 p = vec2((uv.x - 0.5) * aspect, uv.y);
-
-              // Deep luxury obsidian-sapphire night sky gradient
-              vec3 skyBottom = vec3(0.014, 0.022, 0.052);
-              vec3 skyMid    = vec3(0.020, 0.033, 0.078);
-              vec3 skyTop    = vec3(0.008, 0.012, 0.030);
-              vec3 col = mix(skyBottom, skyMid, smoothstep(0.0, 0.55, uv.y));
-              col = mix(col, skyTop, smoothstep(0.55, 1.0, uv.y));
-
-              float t = u_time * 0.18;
-              vec2 mp = (u_mouse - 0.5) * 0.14;
-
-              // Ribbon 1: Emerald-Teal Aurora Curtain
-              float wave1 = sin(p.x * 1.9 + t * 1.3 + mp.x * 2.0) * 0.14
-                          + cos(p.x * 3.1 - t * 0.8) * 0.06;
-              float n1 = fbm(vec2(p.x * 1.8 + t * 0.45, uv.y * 2.4 - t * 0.25));
-              float band1 = exp(-pow((uv.y - (0.72 + wave1 + (n1 - 0.5) * 0.18)) * 5.2, 2.0));
-              float rays1 = 0.55 + 0.45 * noise(vec2(p.x * 7.5 + t * 0.7, uv.y * 1.8));
-              vec3 auroraTeal = vec3(0.06, 0.54, 0.52) * band1 * rays1 * (0.42 + u_boost * 0.28);
-
-              // Ribbon 2: Royal Amethyst-Indigo Veil
-              float wave2 = cos(p.x * 1.5 - t * 1.0 - mp.x * 1.6) * 0.16
-                          + sin(p.x * 2.6 + t * 0.6) * 0.07;
-              float n2 = fbm(vec2(p.x * 1.5 - t * 0.35 + 4.2, uv.y * 2.0 + t * 0.2));
-              float band2 = exp(-pow((uv.y - (0.64 + wave2 + (n2 - 0.5) * 0.22)) * 4.4, 2.0));
-              vec3 auroraViolet = vec3(0.32, 0.16, 0.58) * band2 * (0.36 + u_boost * 0.22);
-
-              // Ribbon 3: Champagne-Gold Celebratory Rim & Horizon Glow
-              float n3 = fbm(vec2(p.x * 2.2 + t * 0.55 + 8.1, uv.y * 2.6));
-              float goldArc = exp(-pow((uv.y - (0.78 + sin(p.x * 1.3 + t) * 0.09 + (n3 - 0.5) * 0.14)) * 5.8, 2.0));
-              float horizonGlow = exp(-pow((uv.y - 0.05) * 3.8, 2.0)) * (0.14 + u_boost * 0.16);
-              vec3 auroraGold = vec3(0.84, 0.63, 0.30) * (goldArc * (0.20 + u_boost * 0.34) + horizonGlow);
-
-              // Soft central nebula bloom
-              float centerGlow = exp(-dot(p - vec2(mp.x * 0.6, 0.72), p - vec2(mp.x * 0.6, 0.72)) * 2.2);
-              vec3 nebula = vec3(0.10, 0.16, 0.30) * centerGlow * (0.32 + u_boost * 0.24);
-
-              col += auroraTeal + auroraViolet + auroraGold + nebula;
-
-              // Subtle filmic tone compression
-              col = col / (1.0 + col * 0.35);
-              gl_FragColor = vec4(col, 1.0);
-            }
-          `;
-
-          function compile(type, src) {
-            const s = gl.createShader(type);
-            gl.shaderSource(s, src);
-            gl.compileShader(s);
-            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-              gl.deleteShader(s);
-              return null;
-            }
-            return s;
+        if (sheep.excitedTimer > 0) {
+          sheep.excitedTimer = Math.max(0, sheep.excitedTimer - dt);
+          if (sheep.excitedTimer === 0) {
+            sheepActor.classList.remove('is-excited');
           }
-
-          const vs = compile(gl.VERTEX_SHADER, vsSrc);
-          const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
-          if (!vs || !fs) return false;
-
-          const prog = gl.createProgram();
-          gl.attachShader(prog, vs);
-          gl.attachShader(prog, fs);
-          gl.linkProgram(prog);
-          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
-
-          const buf = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(
-            gl.ARRAY_BUFFER,
-            new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-            gl.STATIC_DRAW
-          );
-
-          const posLoc = gl.getAttribLocation(prog, 'a_pos');
-          gl.useProgram(prog);
-          gl.enableVertexAttribArray(posLoc);
-          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-
-          auroraGl = gl;
-          auroraProgram = prog;
-          auroraUniforms = {
-            time: gl.getUniformLocation(prog, 'u_time'),
-            res: gl.getUniformLocation(prog, 'u_res'),
-            mouse: gl.getUniformLocation(prog, 'u_mouse'),
-            boost: gl.getUniformLocation(prog, 'u_boost')
-          };
-          return true;
-        } catch (_) {
-          return false;
         }
-      }
 
-      if (!initWebGLAurora()) {
-        auroraCtx2d = auroraCanvas.getContext('2d');
-      }
+        if (!reduceMotion) {
+          if (sheep.idleTimer > 0) {
+            sheep.idleTimer -= dt;
+            sheepActor.classList.remove('is-running');
+            sheepActor.classList.add('is-idle');
+          } else {
+            sheepActor.classList.add('is-running');
+            sheepActor.classList.remove('is-idle');
+            const speedMul = sheep.excitedTimer > 0 ? 1.45 : 1;
+            sheep.x += sheep.dir * sheep.speed * speedMul * dt;
 
-      function resizeAurora(w, h) {
-        // Aurora is smooth atmospheric light: 0.5x resolution gives ultra-smooth 60fps on mobile
-        const scale = perf.isMobile ? 0.42 : 0.6;
-        const aw = Math.max(160, Math.floor(w * scale));
-        const ah = Math.max(160, Math.floor(h * scale));
-        auroraCanvas.width = aw;
-        auroraCanvas.height = ah;
-        if (auroraGl) {
-          auroraGl.viewport(0, 0, aw, ah);
+            if (sheep.x >= maxX) {
+              sheep.x = maxX;
+              sheep.dir = -1;
+            } else if (sheep.x <= pad) {
+              sheep.x = pad;
+              sheep.dir = 1;
+            }
+
+            sheep.nextPause -= dt;
+            if (sheep.nextPause <= 0 && sheep.excitedTimer <= 0) {
+              sheep.idleTimer = rand(1.1, 2.2);
+              sheep.nextPause = rand(4.2, 7.6);
+            }
+          }
+        } else {
+          sheep.x = clamp(stageW * 0.5 - sheepW * 0.5, pad, maxX);
+          sheepActor.classList.remove('is-running');
+          sheepActor.classList.add('is-idle');
         }
-      }
 
-      function renderAurora(timeSec) {
-        auroraBoost *= 0.965;
-        if (auroraGl) {
-          auroraGl.uniform1f(auroraUniforms.time, reduceMotion ? timeSec * 0.2 : timeSec);
-          auroraGl.uniform2f(auroraUniforms.res, auroraCanvas.width, auroraCanvas.height);
-          auroraGl.uniform2f(auroraUniforms.mouse, pointerNormX, 1 - pointerNormY);
-          auroraGl.uniform1f(auroraUniforms.boost, auroraBoost);
-          auroraGl.drawArrays(auroraGl.TRIANGLES, 0, 6);
-        } else if (auroraCtx2d) {
-          const w = auroraCanvas.width;
-          const h = auroraCanvas.height;
-          const g = auroraCtx2d.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, '#03050c');
-          g.addColorStop(0.5, '#070f21');
-          g.addColorStop(1, '#040710');
-          auroraCtx2d.fillStyle = g;
-          auroraCtx2d.fillRect(0, 0, w, h);
-
-          const shift = Math.sin(timeSec * 0.35) * w * 0.14;
-          const r1 = auroraCtx2d.createRadialGradient(w * 0.35 + shift, h * 0.24, 10, w * 0.35 + shift, h * 0.24, w * 0.55);
-          r1.addColorStop(0, `rgba(26, 155, 148, ${0.22 + auroraBoost * 0.14})`);
-          r1.addColorStop(1, 'rgba(26, 155, 148, 0)');
-          auroraCtx2d.fillStyle = r1;
-          auroraCtx2d.fillRect(0, 0, w, h);
-
-          const r2 = auroraCtx2d.createRadialGradient(w * 0.7 - shift, h * 0.32, 10, w * 0.7 - shift, h * 0.32, w * 0.5);
-          r2.addColorStop(0, `rgba(116, 60, 185, ${0.2 + auroraBoost * 0.12})`);
-          r2.addColorStop(1, 'rgba(116, 60, 185, 0)');
-          auroraCtx2d.fillStyle = r2;
-          auroraCtx2d.fillRect(0, 0, w, h);
-
-          const r3 = auroraCtx2d.createRadialGradient(w * 0.5, h * 0.22, 5, w * 0.5, h * 0.22, w * 0.45);
-          r3.addColorStop(0, `rgba(232, 184, 98, ${0.14 + auroraBoost * 0.2})`);
-          r3.addColorStop(1, 'rgba(232, 184, 98, 0)');
-          auroraCtx2d.fillStyle = r3;
-          auroraCtx2d.fillRect(0, 0, w, h);
-        }
+        sheepActor.style.transform = `translate3d(${sheep.x.toFixed(1)}px, 0, 0)`;
+        sheepSpriteWrap.style.transform = sheep.dir < 0 ? 'scaleX(-1)' : 'scaleX(1)';
       }
 
       /* =========================================================
-         4. High-FPS Canvas2D FX Engine:
-            - Cached Glow Sprites (massive perf boost)
-            - Twinkling Starfield
-            - Golden Particle Rain (金色粒子雨)
-            - Meteor Shower (流星雨)
-            - Particle Morph "2027" Gather -> Hold -> Scatter
-            - Multi-layer Fireworks Salvo + Crossettes + Shockwaves
-            - Click-anywhere Chain Explosions
+         3. 双画布特效引擎：
+            - ambientCanvas：飘落红梅花瓣 + 金元宝 / 方孔铜钱粒子
+            - fireworkCanvas：宣纸与朱红幕皆清晰璀璨的红金色系烟花
       ========================================================= */
-      const fxCanvas = document.getElementById('fx-canvas');
-      const ctx = fxCanvas.getContext('2d', { alpha: true });
-      const stage2027El = document.getElementById('stage-2027');
+      const ambientCanvas = document.getElementById('ambient-canvas');
+      const actx = ambientCanvas.getContext('2d', { alpha: true });
+      const fwCanvas = document.getElementById('firework-canvas');
+      const fctx = fwCanvas.getContext('2d', { alpha: true });
 
       let width = window.innerWidth;
       let height = window.innerHeight;
       let dpr = 1;
+      let midnightShowActive = false;
 
-      // Curated luxury firework palettes
+      // 精选红金色系烟花色板（浅宣纸底与深朱红幕皆层次分明）
       const PALETTES = [
-        ['#fff6dc', '#f7d892', '#df9f44', '#b86c22'], // Imperial Champagne Gold
-        ['#fff4ec', '#f8b9a0', '#e8685c', '#a82832'], // Rose Gold & Cinnabar
-        ['#effeff', '#8ff0eb', '#35c7d4', '#f7da95'], // Aurora Cyan & Gold
-        ['#fff2ff', '#d9a4ff', '#9c62f5', '#f5d48a'], // Royal Amethyst & Gold
-        ['#ffffff', '#ffe9a8', '#ff9f5a', '#ff5978'], // Dawn Sunset
-        ['#f8fff4', '#b7f5cf', '#49d6a5', '#f3d286']  // Jade Emerald & Gold
+        ['#C82620', '#E4522E', '#D89B2E', '#F4CE6A'], // 朱红鎏金
+        ['#B61E34', '#E04B48', '#DDA23B', '#FAE29C'], // 绯红暖金
+        ['#B87A19', '#D6992B', '#F0C55E', '#C93028'], // 锦冠鎏金
+        ['#D13124', '#EB6B34', '#E5AC3E', '#F7D87E']  // 丹砂金辉
       ];
 
-      // Pre-rendered glow sprite cache (avoids thousands of createRadialGradient calls per frame)
-      const spriteCache = new Map();
-      function getGlowSprite(color) {
-        let sp = spriteCache.get(color);
-        if (sp) return sp;
-        const size = 44;
-        const off = document.createElement('canvas');
-        off.width = size;
-        off.height = size;
-        const octx = off.getContext('2d');
-        const c = size / 2;
-        const grad = octx.createRadialGradient(c, c, 0, c, c, c);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.22, color);
-        grad.addColorStop(0.55, color + '66');
-        grad.addColorStop(1, color + '00');
-        octx.fillStyle = grad;
-        octx.fillRect(0, 0, size, size);
-        spriteCache.set(color, off);
-        return off;
-      }
-
-      // Warm up sprite cache
-      PALETTES.forEach((pal) => pal.forEach((c) => getGlowSprite(c)));
-      ['#f7e3b5', '#dfb976', '#ffffff', '#7cf2e8'].forEach(getGlowSprite);
-
-      // Entity pools
-      const stars = [];
-      const goldRain = [];
-      const meteors = [];
+      const petals = [];
+      const treasures = []; // 漂浮 + 爆发的金元宝与方孔铜钱
       const rockets = [];
       const fwParticles = [];
       const shockwaves = [];
-      const morphParticles = [];
 
-      let midnightShowActive = false;
-
-      function initStars() {
-        stars.length = 0;
-        const count = Math.floor(clamp((width * height) / 8800, 65, 200) * perf.scale);
-        for (let i = 0; i < count; i++) {
-          const bright = Math.random() > 0.85;
-          stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: bright ? rand(1.1, 1.9) : rand(0.45, 1.05),
-            baseAlpha: rand(0.22, 0.82),
-            phase: rand(0, Math.PI * 2),
-            speed: rand(0.7, 2.4),
-            color: Math.random() > 0.55 ? '#f5e1bc' : '#dbe8ff'
-          });
-        }
-      }
-
-      function createGoldDrop(randomY) {
-        const depth = Math.random();
+      function createPetal(randomY) {
+        const isWholeFlower = Math.random() > 0.72;
         return {
           x: Math.random() * width,
-          y: randomY ? Math.random() * height : rand(-40, -6),
-          vy: rand(0.35, 1.15) * (0.6 + depth * 0.8),
-          vx: rand(-0.22, 0.22),
-          swayAmp: rand(0.25, 0.9),
-          swayFreq: rand(0.6, 1.8),
+          y: randomY ? Math.random() * height : rand(-30, -8),
+          vx: rand(-0.35, 0.35),
+          vy: rand(0.45, 1.05),
+          rot: rand(0, Math.PI * 2),
+          vrot: rand(-0.025, 0.025),
+          swayAmp: rand(0.3, 0.9),
+          swayFreq: rand(0.7, 1.6),
           phase: rand(0, Math.PI * 2),
-          r: depth > 0.82 ? rand(2.2, 3.8) : rand(0.9, 2.1),
-          alpha: rand(0.24, 0.82),
-          color: depth > 0.7 ? '#f7e3b5' : '#dfb976',
-          isBokeh: depth > 0.86
+          size: isWholeFlower ? rand(6, 9) : rand(4.5, 7.5),
+          isWholeFlower,
+          color: Math.random() > 0.4 ? '#D64541' : '#E77B7D',
+          alpha: rand(0.36, 0.72)
         };
       }
 
-      function initGoldRain() {
-        goldRain.length = 0;
-        const count = Math.floor((perf.isMobile ? 48 : 96) * perf.scale);
-        for (let i = 0; i < count; i++) {
-          goldRain.push(createGoldDrop(true));
-        }
+      function createFloatingTreasure(randomY) {
+        const kind = Math.random() > 0.48 ? 'coin' : 'ingot';
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : rand(-32, -8),
+          vx: rand(-0.18, 0.18),
+          vy: rand(0.32, 0.72),
+          rot: rand(-0.35, 0.35),
+          vrot: rand(-0.015, 0.015),
+          phase: rand(0, Math.PI * 2),
+          size: kind === 'ingot' ? rand(8.5, 12) : rand(6.5, 9.5),
+          kind,
+          alpha: rand(0.36, 0.68),
+          burst: false
+        };
       }
 
-      /* --- Meteor Shower --- */
-      function spawnMeteor(originX, originY) {
-        if (reduceMotion || meteors.length > 10) return;
-        const x = typeof originX === 'number' ? originX : rand(width * 0.12, width * 1.05);
-        const y = typeof originY === 'number' ? originY : rand(-20, height * 0.32);
-        const angle = rand(Math.PI * 0.68, Math.PI * 0.79);
-        const speed = rand(12, 20) * (perf.isMobile ? 0.85 : 1);
-        const colors = ['#fff5db', '#9df7f0', '#f7d78e'];
-        meteors.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          len: rand(105, 210) * (perf.isMobile ? 0.75 : 1),
-          life: 1,
-          decay: rand(0.014, 0.024),
-          width: rand(1.3, 2.3),
-          color: colors[Math.floor(Math.random() * colors.length)]
-        });
-      }
-
-      function spawnMeteorWave(count) {
-        const n = reduceMotion ? 1 : Math.min(count || 4, perf.isMobile ? 4 : 6);
-        const baseX = rand(width * 0.35, width * 0.98);
+      function spawnTreasureBurst(x, y, count) {
+        const n = reduceMotion ? Math.min(4, count) : count;
         for (let i = 0; i < n; i++) {
-          setTimeout(() => {
-            if (!document.hidden) {
-              spawnMeteor(baseX + rand(-width * 0.32, width * 0.22), rand(-10, height * 0.26));
-            }
-          }, i * rand(140, 260));
-        }
-      }
-
-      /* --- Particle Morph "2027" System --- */
-      const morph = {
-        phase: 'gathering', // 'gathering' | 'holding' | 'scattering' | 'resting'
-        timer: 0,
-        targets: [],
-        centerX: 0,
-        centerY: 0,
-        buildTargets() {
-          const rect = stage2027El.getBoundingClientRect();
-          const useCenter = midnightShowActive || rect.height < 20;
-          const boxW = useCenter ? Math.min(width * 0.86, 620) : Math.min(rect.width * 0.94, 580);
-          const boxH = useCenter ? clamp(height * 0.24, 120, 210) : Math.max(rect.height, 130);
-          this.centerX = width * 0.5;
-          this.centerY = useCenter
-            ? height * 0.24
-            : rect.top + rect.height * 0.48;
-
-          const off = document.createElement('canvas');
-          const cw = Math.max(240, Math.floor(boxW));
-          const ch = Math.max(100, Math.floor(boxH));
-          off.width = cw;
-          off.height = ch;
-          const octx = off.getContext('2d');
-
-          const fontSize = Math.floor(Math.min(cw * 0.33, ch * 0.84));
-          octx.clearRect(0, 0, cw, ch);
-          octx.fillStyle = '#ffffff';
-          octx.textAlign = 'center';
-          octx.textBaseline = 'middle';
-          octx.font = `700 ${fontSize}px "Songti SC", "Noto Serif CJK SC", Georgia, serif`;
-          octx.fillText('2027', cw / 2, ch / 2 + fontSize * 0.04);
-
-          const img = octx.getImageData(0, 0, cw, ch).data;
-          const desired = Math.floor((perf.isMobile ? 360 : 760) * clamp(perf.scale, 0.55, 1.05));
-          const rawPts = [];
-          const step = perf.isMobile ? 4 : 3;
-
-          for (let y = 0; y < ch; y += step) {
-            for (let x = 0; x < cw; x += step) {
-              if (img[(y * cw + x) * 4 + 3] > 140) {
-                rawPts.push({
-                  ox: x - cw / 2,
-                  oy: y - ch / 2
-                });
-              }
-            }
-          }
-
-          // Shuffle & pick desired count for organic sparkle distribution
-          for (let i = rawPts.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const tmp = rawPts[i];
-            rawPts[i] = rawPts[j];
-            rawPts[j] = tmp;
-          }
-
-          this.targets = rawPts.slice(0, desired);
-        },
-
-        triggerGather() {
-          this.buildTargets();
-          this.phase = 'gathering';
-          this.timer = 0;
-          morphParticles.length = 0;
-
-          const morphColors = ['#fff9e8', '#f7df9d', '#e5b865', '#9af4ec'];
-          for (let i = 0; i < this.targets.length; i++) {
-            const t = this.targets[i];
-            const angle = rand(0, Math.PI * 2);
-            const dist = rand(Math.min(width, height) * 0.24, Math.max(width, height) * 0.62);
-            morphParticles.push({
-              x: this.centerX + Math.cos(angle) * dist,
-              y: this.centerY + Math.sin(angle) * dist * 0.65,
-              vx: rand(-2, 2),
-              vy: rand(-2, 2),
-              ox: t.ox,
-              oy: t.oy,
-              size: rand(1.3, 2.7),
-              color: morphColors[i % morphColors.length === 3 && Math.random() > 0.14 ? 1 : i % morphColors.length],
-              alpha: 0,
-              phase: rand(0, Math.PI * 2),
-              stiffness: rand(0.045, 0.085),
-              trail: []
-            });
-          }
-          auroraBoost = Math.min(1.2, auroraBoost + 0.45);
-        },
-
-        triggerScatter() {
-          this.phase = 'scattering';
-          this.timer = 0;
-          shockwaves.push({
-            x: this.centerX,
-            y: this.centerY,
-            r: 12,
-            maxR: Math.min(width * 0.42, 300),
-            alpha: 0.72,
-            color: '#f7df9d'
+          const angle = rand(-Math.PI * 0.88, -Math.PI * 0.12);
+          const speed = rand(3.2, 7.6);
+          const kind = i % 2 === 0 ? 'ingot' : 'coin';
+          treasures.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - rand(0.8, 2.2),
+            rot: rand(-0.5, 0.5),
+            vrot: rand(-0.08, 0.08),
+            phase: rand(0, Math.PI * 2),
+            size: kind === 'ingot' ? rand(10, 14) : rand(7.5, 10.5),
+            kind,
+            alpha: 0.96,
+            decay: rand(0.012, 0.018),
+            gravity: 0.16,
+            burst: true
           });
-          auroraBoost = Math.min(1.3, auroraBoost + 0.55);
-
-          for (let i = 0; i < morphParticles.length; i++) {
-            const p = morphParticles[i];
-            const dx = p.x - this.centerX;
-            const dy = p.y - this.centerY;
-            const angle = Math.atan2(dy, dx) + rand(-0.35, 0.35);
-            const speed = rand(2.6, 8.8) * (perf.isMobile ? 0.78 : 1);
-            p.vx = Math.cos(angle) * speed;
-            p.vy = Math.sin(angle) * speed - rand(0.6, 2.4);
-            p.alpha = 1;
-          }
         }
-      };
-
-      /* --- Multi-Layer Fireworks Engine --- */
-      function spawnShockwave(x, y, maxR, color) {
-        shockwaves.push({
-          x,
-          y,
-          r: 6,
-          maxR: maxR || rand(70, 130),
-          alpha: 0.65,
-          color: color || '#f7e3b5'
-        });
       }
 
-      function addParticle(p) {
-        const cap = Math.floor((perf.isMobile ? 760 : 1800) * clamp(perf.scale, 0.5, 1.15));
+      function initAmbient() {
+        petals.length = 0;
+        const pCount = Math.floor((perf.isMobile ? 18 : 34) * perf.scale);
+        for (let i = 0; i < pCount; i++) petals.push(createPetal(true));
+
+        // 保留爆发中的元宝，重置常驻飘落粒子
+        for (let i = treasures.length - 1; i >= 0; i--) {
+          if (!treasures[i].burst) treasures.splice(i, 1);
+        }
+        const tCount = Math.floor((perf.isMobile ? 10 : 18) * perf.scale);
+        for (let i = 0; i < tCount; i++) treasures.push(createFloatingTreasure(true));
+      }
+
+      function drawPlum(c, p) {
+        c.save();
+        c.translate(p.x, p.y);
+        c.rotate(p.rot);
+        c.globalAlpha = p.alpha;
+        c.fillStyle = p.color;
+
+        if (p.isWholeFlower) {
+          const r = p.size * 0.42;
+          const d = p.size * 0.44;
+          for (let k = 0; k < 5; k++) {
+            const a = (Math.PI * 2 * k) / 5;
+            c.beginPath();
+            c.arc(Math.cos(a) * d, Math.sin(a) * d, r, 0, Math.PI * 2);
+            c.fill();
+          }
+          c.fillStyle = '#F3CC69';
+          c.beginPath();
+          c.arc(0, 0, p.size * 0.2, 0, Math.PI * 2);
+          c.fill();
+        } else {
+          c.beginPath();
+          c.ellipse(0, 0, p.size * 0.56, p.size * 0.36, 0, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function drawCoin(c, x, y, r, rot, alpha) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.globalAlpha = alpha;
+
+        c.fillStyle = '#DFAD45';
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#9E6E1E';
+        c.lineWidth = 1.1;
+        c.stroke();
+
+        c.strokeStyle = '#FFF0BA';
+        c.lineWidth = 0.8;
+        c.beginPath();
+        c.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+        c.stroke();
+
+        // 中央方孔
+        const hole = r * 0.48;
+        c.fillStyle = midnightShowActive ? '#941816' : '#FBF5EA';
+        c.fillRect(-hole / 2, -hole / 2, hole, hole);
+        c.strokeStyle = '#9E6E1E';
+        c.lineWidth = 0.9;
+        c.strokeRect(-hole / 2, -hole / 2, hole, hole);
+        c.restore();
+      }
+
+      function drawIngot(c, x, y, s, rot, alpha) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.globalAlpha = alpha;
+
+        // 金元宝拱心
+        c.fillStyle = '#F2CA66';
+        c.beginPath();
+        c.ellipse(0, -s * 0.14, s * 0.42, s * 0.32, 0, Math.PI, Math.PI * 2);
+        c.fill();
+
+        // 船形元宝主体
+        c.fillStyle = '#D99E30';
+        c.beginPath();
+        c.moveTo(-s * 0.85, -s * 0.12);
+        c.quadraticCurveTo(0, s * 0.16, s * 0.85, -s * 0.12);
+        c.quadraticCurveTo(s * 0.65, s * 0.48, 0, s * 0.5);
+        c.quadraticCurveTo(-s * 0.65, s * 0.48, -s * 0.85, -s * 0.12);
+        c.closePath();
+        c.fill();
+
+        c.strokeStyle = '#99681A';
+        c.lineWidth = 1;
+        c.stroke();
+
+        // 高光
+        c.strokeStyle = '#FFF4CE';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(-s * 0.42, s * 0.14);
+        c.quadraticCurveTo(0, s * 0.24, s * 0.42, s * 0.14);
+        c.stroke();
+
+        c.restore();
+      }
+
+      /* --- 红金色系烟花 --- */
+      function addFwParticle(p) {
+        const cap = Math.floor((perf.isMobile ? 540 : 1150) * clamp(perf.scale, 0.5, 1.1));
         if (fwParticles.length >= cap) return;
         fwParticles.push(p);
       }
 
       function detonate(x, y, palette, style, scaleMul) {
         const pal = palette || PALETTES[Math.floor(Math.random() * PALETTES.length)];
-        const st = style || ['chrysanthemum', 'willow', 'doubleRing', 'crossette', 'star'][Math.floor(Math.random() * 5)];
-        const s = (scaleMul || 1) * (perf.isMobile ? 0.76 : 1) * clamp(perf.scale, 0.58, 1.1);
+        const st = style || ['chrysanthemum', 'willow', 'doubleRing', 'crossette'][Math.floor(Math.random() * 4)];
+        const s = (scaleMul || 1) * (perf.isMobile ? 0.78 : 1) * clamp(perf.scale, 0.55, 1.05);
         const trailMax = perf.isMobile ? 4 : 7;
 
-        auroraBoost = Math.min(1.4, auroraBoost + 0.16 * (scaleMul || 1));
-
-        // Luminous flash core
-        addParticle({
-          x, y,
-          vx: 0, vy: 0,
-          drag: 1, gravity: 0,
-          alpha: 0.85,
-          decay: 0.06,
-          color: pal[0],
-          size: 26 * s,
-          isFlash: true,
-          trail: []
+        shockwaves.push({
+          x,
+          y,
+          r: 8,
+          maxR: (st === 'willow' ? 120 : 92) * s,
+          alpha: 0.58,
+          color: pal[2]
         });
 
-        spawnShockwave(x, y, (st === 'willow' ? 145 : 105) * s, pal[1]);
+        // 零星抛洒 2-3 枚喜庆铜钱/金元宝
+        if (Math.random() > 0.35) {
+          spawnTreasureBurst(x, y, perf.isMobile ? 2 : 3);
+        }
 
         if (st === 'willow') {
-          // Multi-layer golden drooping willow (锦冠垂柳)
-          const outer = Math.floor(82 * s);
+          const outer = Math.floor(64 * s);
           for (let i = 0; i < outer; i++) {
-            const angle = (Math.PI * 2 * i) / outer + rand(-0.07, 0.07);
-            const speed = rand(2.2, 6.2) * s;
-            addParticle({
+            const a = (Math.PI * 2 * i) / outer + rand(-0.08, 0.08);
+            const spd = rand(2.1, 5.4) * s;
+            addFwParticle({
               x, y,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 0.6,
-              drag: 0.968,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd - 0.5,
+              drag: 0.966,
               gravity: 0.072,
               alpha: 1,
-              decay: rand(0.0085, 0.0135),
-              color: pal[i % 2 === 0 ? 1 : 2],
-              size: rand(1.6, 2.7),
+              decay: rand(0.011, 0.016),
+              color: i % 3 === 0 ? pal[0] : pal[2],
+              size: rand(1.9, 2.9),
               twinkle: Math.random() > 0.35,
-              trailMax: trailMax + 2,
-              trail: []
-            });
-          }
-          // Bright inner core
-          const inner = Math.floor(28 * s);
-          for (let i = 0; i < inner; i++) {
-            const angle = rand(0, Math.PI * 2);
-            const speed = rand(0.8, 2.4) * s;
-            addParticle({
-              x, y,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              drag: 0.955,
-              gravity: 0.04,
-              alpha: 1,
-              decay: rand(0.016, 0.024),
-              color: pal[0],
-              size: rand(1.3, 2.0),
-              twinkle: true,
-              trailMax: 3,
+              trailMax: trailMax + 1,
               trail: []
             });
           }
         } else if (st === 'doubleRing') {
-          // 3D-tilted double concentric ring + glittering center
-          const tiltA = rand(-0.55, 0.55);
-          const squash = rand(0.45, 0.82);
+          const tiltA = rand(-0.45, 0.45);
+          const squash = rand(0.55, 0.84);
           const cosA = Math.cos(tiltA);
           const sinA = Math.sin(tiltA);
-          const rings = [
-            { count: Math.floor(54 * s), speed: 5.2 * s, col: pal[1] },
-            { count: Math.floor(34 * s), speed: 2.9 * s, col: pal[3] || pal[2] }
-          ];
-          rings.forEach((ring) => {
+          [
+            { count: Math.floor(44 * s), spd: 4.8 * s, col: pal[0] },
+            { count: Math.floor(28 * s), spd: 2.7 * s, col: pal[2] }
+          ].forEach((ring) => {
             for (let i = 0; i < ring.count; i++) {
               const theta = (Math.PI * 2 * i) / ring.count;
-              const rx = Math.cos(theta) * ring.speed;
-              const ry = Math.sin(theta) * ring.speed * squash;
-              addParticle({
+              const rx = Math.cos(theta) * ring.spd;
+              const ry = Math.sin(theta) * ring.spd * squash;
+              addFwParticle({
                 x, y,
                 vx: rx * cosA - ry * sinA,
                 vy: rx * sinA + ry * cosA,
-                drag: 0.956,
-                gravity: 0.036,
+                drag: 0.955,
+                gravity: 0.038,
                 alpha: 1,
-                decay: rand(0.012, 0.018),
+                decay: rand(0.014, 0.02),
                 color: ring.col,
-                size: rand(1.6, 2.5),
+                size: rand(1.9, 2.8),
                 twinkle: true,
                 trailMax,
                 trail: []
@@ -2173,88 +2371,63 @@
             }
           });
         } else if (st === 'crossette') {
-          // Splitting secondary bursts (子母裂变烟花)
-          const count = Math.floor(24 * s);
+          const count = Math.floor(20 * s);
           for (let i = 0; i < count; i++) {
-            const angle = (Math.PI * 2 * i) / count + rand(-0.1, 0.1);
-            const speed = rand(3.6, 5.8) * s;
-            addParticle({
+            const a = (Math.PI * 2 * i) / count + rand(-0.1, 0.1);
+            const spd = rand(3.3, 5.2) * s;
+            addFwParticle({
               x, y,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              drag: 0.96,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              drag: 0.958,
               gravity: 0.048,
               alpha: 1,
-              decay: rand(0.022, 0.03),
-              color: pal[1],
-              size: rand(2.2, 3.0),
-              twinkle: false,
-              splitPalette: pal,
+              decay: rand(0.024, 0.032),
+              color: i % 2 === 0 ? pal[0] : pal[2],
+              size: rand(2.4, 3.2),
               canSplit: i % 2 === 0,
-              trailMax,
-              trail: []
-            });
-          }
-        } else if (st === 'star') {
-          // 5-Pointed Celestial Star + Halo
-          const count = Math.floor(75 * s);
-          const rot = rand(0, Math.PI * 2);
-          for (let i = 0; i < count; i++) {
-            const theta = (Math.PI * 2 * i) / count;
-            const starWave = 0.56 + 0.44 * Math.cos(5 * theta);
-            const speed = (2.1 + 3.8 * starWave) * s;
-            addParticle({
-              x, y,
-              vx: Math.cos(theta + rot) * speed,
-              vy: Math.sin(theta + rot) * speed,
-              drag: 0.958,
-              gravity: 0.042,
-              alpha: 1,
-              decay: rand(0.012, 0.018),
-              color: starWave > 0.72 ? pal[0] : pal[2],
-              size: rand(1.6, 2.6),
-              twinkle: true,
+              splitPalette: pal,
               trailMax,
               trail: []
             });
           }
         } else {
-          // Rich Multi-Layer Chrysanthemum (双层菊花)
-          const outer = Math.floor(72 * s);
-          const inner = Math.floor(34 * s);
+          // 双层红金菊花
+          const outer = Math.floor(58 * s);
+          const inner = Math.floor(26 * s);
           for (let i = 0; i < outer; i++) {
-            const angle = rand(0, Math.PI * 2);
-            const speed = rand(3.0, 6.4) * s;
-            addParticle({
+            const a = rand(0, Math.PI * 2);
+            const spd = rand(2.8, 5.8) * s;
+            addFwParticle({
               x, y,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              drag: 0.96,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              drag: 0.958,
               gravity: 0.048,
               alpha: 1,
-              decay: rand(0.011, 0.018),
-              color: pal[Math.floor(Math.random() * 3)],
-              size: rand(1.6, 2.8),
-              twinkle: Math.random() > 0.45,
+              decay: rand(0.013, 0.02),
+              color: pal[i % 3],
+              size: rand(1.9, 3.0),
+              twinkle: Math.random() > 0.4,
               trailMax,
               trail: []
             });
           }
           for (let i = 0; i < inner; i++) {
-            const angle = rand(0, Math.PI * 2);
-            const speed = rand(1.1, 2.8) * s;
-            addParticle({
+            const a = rand(0, Math.PI * 2);
+            const spd = rand(1.0, 2.5) * s;
+            addFwParticle({
               x, y,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              drag: 0.95,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              drag: 0.948,
               gravity: 0.036,
               alpha: 1,
-              decay: rand(0.015, 0.022),
-              color: pal[3] || pal[0],
-              size: rand(1.2, 2.1),
+              decay: rand(0.018, 0.024),
+              color: pal[3],
+              size: rand(1.6, 2.4),
               twinkle: true,
-              trailMax: 4,
+              trailMax: 3,
               trail: []
             });
           }
@@ -2262,23 +2435,23 @@
       }
 
       function launchRocket(targetX, targetY, opts) {
-        const maxRockets = perf.isMobile ? 10 : 18;
+        const maxRockets = perf.isMobile ? 8 : 14;
         if (rockets.length >= maxRockets) return;
-        const tx = typeof targetX === 'number' ? targetX : rand(width * 0.12, width * 0.88);
-        const ty = typeof targetY === 'number' ? targetY : rand(height * 0.1, height * 0.46);
-        const sx = (opts && typeof opts.startX === 'number') ? opts.startX : tx + rand(-width * 0.09, width * 0.09);
-        const sy = height + 12;
+        const tx = typeof targetX === 'number' ? targetX : rand(width * 0.14, width * 0.86);
+        const ty = typeof targetY === 'number' ? targetY : rand(height * 0.12, height * 0.44);
+        const sx = (opts && typeof opts.startX === 'number') ? opts.startX : tx + rand(-width * 0.08, width * 0.08);
+        const sy = (opts && typeof opts.startY === 'number') ? opts.startY : height + 10;
 
         const dx = tx - sx;
         const dy = ty - sy;
         const dist = Math.hypot(dx, dy);
-        const frames = Math.max(22, Math.min(44, dist / 17));
+        const frames = Math.max(20, Math.min(40, dist / 16));
         const gravity = 0.11;
         const vx = dx / frames;
         const vy = (dy - 0.5 * gravity * frames * frames) / frames;
 
         const palette = (opts && opts.palette) || PALETTES[Math.floor(Math.random() * PALETTES.length)];
-        const style = (opts && opts.style) || ['chrysanthemum', 'willow', 'doubleRing', 'crossette', 'star'][Math.floor(Math.random() * 5)];
+        const style = (opts && opts.style) || ['chrysanthemum', 'willow', 'doubleRing', 'crossette'][Math.floor(Math.random() * 4)];
 
         rockets.push({
           x: sx,
@@ -2295,75 +2468,68 @@
         });
       }
 
-      // Synchronized Fan Salvo (全屏扇形齐射)
-      function launchFanSalvo(count) {
-        const total = reduceMotion ? Math.min(count || 3, 2) : (count || (perf.isMobile ? 5 : 7));
-        const sharedPal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      function launchFestiveSalvo(count) {
+        const total = reduceMotion ? Math.min(count || 3, 2) : (count || (perf.isMobile ? 4 : 6));
         const originX = width * 0.5;
         for (let i = 0; i < total; i++) {
           const frac = total === 1 ? 0.5 : i / (total - 1);
-          const delay = Math.abs(frac - 0.5) * 260 + i * 45;
+          const delay = Math.abs(frac - 0.5) * 220 + i * 50;
           setTimeout(() => {
             if (document.hidden) return;
-            const tx = width * (0.12 + frac * 0.76) + rand(-18, 18);
-            const ty = height * (0.15 + Math.abs(frac - 0.5) * 0.24) + rand(-24, 24);
-            const style = i === Math.floor(total / 2) ? 'willow' : (i % 2 === 0 ? 'chrysanthemum' : 'crossette');
+            const tx = width * (0.14 + frac * 0.72) + rand(-16, 16);
+            const ty = height * (0.14 + Math.abs(frac - 0.5) * 0.22) + rand(-20, 20);
             launchRocket(tx, ty, {
-              startX: originX + (frac - 0.5) * width * 0.55,
-              palette: Math.random() > 0.4 ? sharedPal : PALETTES[Math.floor(Math.random() * PALETTES.length)],
-              style,
-              scaleMul: i === Math.floor(total / 2) ? 1.18 : 0.96
+              startX: originX + (frac - 0.5) * width * 0.48,
+              palette: PALETTES[i % PALETTES.length],
+              style: i === Math.floor(total / 2) ? 'willow' : (i % 2 === 0 ? 'chrysanthemum' : 'doubleRing'),
+              scaleMul: i === Math.floor(total / 2) ? 1.15 : 0.94
             });
           }, delay);
         }
       }
 
-      // Click Anywhere Chain Explosion (点击任意处连环爆炸)
-      function triggerChainExplosion(x, y) {
+      function triggerClickFirework(x, y) {
         const basePal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-        const styles = ['chrysanthemum', 'doubleRing', 'star', 'willow', 'crossette'];
-        detonate(x, y, basePal, styles[Math.floor(Math.random() * styles.length)], 1.05);
-
-        const chainCount = reduceMotion ? 1 : (perf.isMobile ? 3 : 4);
-        for (let i = 0; i < chainCount; i++) {
-          const delay = 110 + i * 125;
-          const angle = (Math.PI * 2 * i) / chainCount + rand(-0.4, 0.4);
-          const dist = rand(58, perf.isMobile ? 118 : 168);
-          const cx = clamp(x + Math.cos(angle) * dist, 40, width - 40);
-          const cy = clamp(y + Math.sin(angle) * dist * 0.78, 40, height - 60);
-          setTimeout(() => {
-            if (!document.hidden) {
-              const pal = i % 2 === 0 ? basePal : PALETTES[Math.floor(Math.random() * PALETTES.length)];
-              detonate(cx, cy, pal, styles[(i + 1) % styles.length], 0.82);
-            }
-          }, delay);
+        detonate(x, y, basePal, ['chrysanthemum', 'doubleRing', 'willow', 'crossette'][Math.floor(Math.random() * 4)], 1.0);
+        if (!reduceMotion) {
+          const subCount = perf.isMobile ? 1 : 2;
+          for (let i = 0; i < subCount; i++) {
+            const delay = 130 + i * 140;
+            const cx = clamp(x + rand(-110, 110), 44, width - 44);
+            const cy = clamp(y + rand(-80, 60), 44, height - 60);
+            setTimeout(() => {
+              if (!document.hidden) {
+                detonate(cx, cy, PALETTES[(i + 1) % PALETTES.length], 'chrysanthemum', 0.76);
+              }
+            }, delay);
+          }
         }
       }
 
       /* =========================================================
-         5. Resize & Main Animation Loop
+         4. 主动画循环
       ========================================================= */
       function resizeAll() {
         width = window.innerWidth;
         height = window.innerHeight;
-        perf.scale = perf.computeBaseScale();
+        perf.scale = perf.compute();
         dpr = Math.min(window.devicePixelRatio || 1, perf.isMobile ? 1.5 : 2);
 
-        fxCanvas.width = Math.floor(width * dpr);
-        fxCanvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ambientCanvas.width = Math.floor(width * dpr);
+        ambientCanvas.height = Math.floor(height * dpr);
+        actx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        resizeAurora(width, height);
-        initStars();
-        initGoldRain();
-        morph.buildTargets();
+        fwCanvas.width = Math.floor(width * dpr);
+        fwCanvas.height = Math.floor(height * dpr);
+        fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        initAmbient();
       }
 
       let lastTime = performance.now();
       let elapsedSec = 0;
-      let nextAutoRocket = 0.8;
-      let nextAutoSalvo = 8.5;
-      let nextMeteor = 3.2;
+      let nextAutoRocket = 1.6;
+      let nextAutoSalvo = 12;
 
       function animate(now) {
         requestAnimationFrame(animate);
@@ -2378,259 +2544,113 @@
         const step60 = dt * 60;
         elapsedSec += dt;
 
-        // Smooth adaptive FPS monitoring for mobile fluidity
-        const instFps = 1000 / dtMs;
-        perf.fpsEma = perf.fpsEma * 0.94 + instFps * 0.06;
-        if (perf.fpsEma < 42 && perf.scale > 0.45) {
-          perf.scale = Math.max(0.45, perf.scale - 0.004);
-        } else if (perf.fpsEma > 56 && perf.scale < perf.computeBaseScale()) {
-          perf.scale = Math.min(perf.computeBaseScale(), perf.scale + 0.002);
-        }
+        // 1. 更新生肖小福羊巡游
+        updateSheep(dt);
 
-        // 1. Update 3D Card Tilt & WebGL Aurora
-        updateCardTilt();
-        renderAurora(elapsedSec);
-
-        // 2. Clear FX Canvas cleanly (allows crystal-clear WebGL Aurora beneath)
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.globalAlpha = 1;
-        ctx.clearRect(0, 0, width, height);
-
-        // 3. Draw Twinkling Starfield
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          const tw = 0.52 + 0.48 * Math.sin(elapsedSec * s.speed + s.phase);
-          ctx.globalAlpha = s.baseAlpha * tw;
-          ctx.fillStyle = s.color;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 4. Golden Particle Rain (金色粒子雨)
-        const targetRain = Math.floor((midnightShowActive ? 145 : (perf.isMobile ? 48 : 96)) * perf.scale);
-        while (goldRain.length < targetRain) goldRain.push(createGoldDrop(false));
-        if (goldRain.length > targetRain + 20) goldRain.length = targetRain;
-
-        ctx.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < goldRain.length; i++) {
-          const g = goldRain[i];
-          const speedBoost = midnightShowActive ? 1.55 : 1;
-          g.y += g.vy * speedBoost * step60;
-          g.x += (g.vx + Math.sin(elapsedSec * g.swayFreq + g.phase) * g.swayAmp * 0.35) * step60;
-          if (g.y > height + 16) {
-            g.y = rand(-24, -4);
-            g.x = Math.random() * width;
+        // 2. 绘制背景梅花飘落与常驻元宝铜钱
+        actx.clearRect(0, 0, width, height);
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          if (!reduceMotion) {
+            p.y += p.vy * step60;
+            p.x += (p.vx + Math.sin(elapsedSec * p.swayFreq + p.phase) * p.swayAmp * 0.45) * step60;
+            p.rot += p.vrot * step60;
+            if (p.y > height + 24) {
+              p.y = rand(-28, -8);
+              p.x = Math.random() * width;
+            }
+            if (p.x < -24) p.x = width + 18;
+            if (p.x > width + 24) p.x = -18;
           }
-          if (g.x < -16) g.x = width + 12;
-          if (g.x > width + 16) g.x = -12;
-
-          const shimmer = 0.58 + 0.42 * Math.sin(elapsedSec * 3.1 + g.phase);
-          ctx.globalAlpha = g.alpha * shimmer * (midnightShowActive ? 1.15 : 0.85);
-          if (g.isBokeh) {
-            const sp = getGlowSprite(g.color);
-            const d = g.r * 5.2;
-            ctx.drawImage(sp, g.x - d / 2, g.y - d / 2, d, d);
-          } else {
-            ctx.fillStyle = g.color;
-            ctx.beginPath();
-            ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          drawPlum(actx, p);
         }
 
-        // 5. Meteor Shower (流星雨)
-        if (elapsedSec >= nextMeteor) {
-          if (Math.random() > 0.42 || midnightShowActive) {
-            spawnMeteorWave(midnightShowActive ? 5 : 3);
-          } else {
-            spawnMeteor();
-          }
-          nextMeteor = elapsedSec + rand(midnightShowActive ? 2.6 : 4.8, midnightShowActive ? 5.2 : 9.5);
-        }
-
-        for (let i = meteors.length - 1; i >= 0; i--) {
-          const m = meteors[i];
-          m.x += m.vx * step60;
-          m.y += m.vy * step60;
-          m.life -= m.decay * step60;
-          if (m.life <= 0 || m.x < -250 || m.y > height + 250) {
-            meteors.splice(i, 1);
-            continue;
-          }
-          const mag = Math.hypot(m.vx, m.vy) || 1;
-          const tailX = m.x - (m.vx / mag) * m.len;
-          const tailY = m.y - (m.vy / mag) * m.len;
-          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-          grad.addColorStop(0, `rgba(255, 250, 236, ${m.life})`);
-          grad.addColorStop(0.28, m.color + 'bb');
-          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-          ctx.globalAlpha = m.life;
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = m.width;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(tailX, tailY);
-          ctx.stroke();
-
-          const sp = getGlowSprite(m.color);
-          const headD = 16 * m.life;
-          ctx.drawImage(sp, m.x - headD / 2, m.y - headD / 2, headD, headD);
-        }
-
-        // 6. Particle Morph "2027" (汇聚 -> 悬停闪烁 -> 爆散)
-        morph.timer += dt;
-        const stageRect = stage2027El.getBoundingClientRect();
-        const anchorX = width * 0.5;
-        const anchorY = midnightShowActive ? height * 0.23 : stageRect.top + stageRect.height * 0.48;
-        const stageVisible = midnightShowActive || (stageRect.bottom > -40 && stageRect.top < height + 40);
-        morph.centerX = anchorX;
-        morph.centerY = anchorY;
-
-        if (morph.phase === 'gathering' && morph.timer > 2.8) {
-          morph.phase = 'holding';
-          morph.timer = 0;
-        } else if (morph.phase === 'holding' && morph.timer > 3.8) {
-          morph.triggerScatter();
-        } else if (morph.phase === 'scattering' && morph.timer > 2.5) {
-          morph.phase = 'resting';
-          morph.timer = 0;
-          morphParticles.length = 0;
-        } else if (morph.phase === 'resting' && morph.timer > (midnightShowActive ? 3.5 : 6.0)) {
-          if (stageVisible) {
-            morph.triggerGather();
-          } else {
-            morph.timer = 4.5;
-          }
-        }
-
-        if (morphParticles.length > 0 && stageVisible) {
-          for (let i = 0; i < morphParticles.length; i++) {
-            const p = morphParticles[i];
-            if (morph.phase === 'gathering' || morph.phase === 'holding') {
-              const wave = morph.phase === 'holding'
-                ? Math.sin(elapsedSec * 3.4 + p.ox * 0.025) * 1.6
-                : 0;
-              const tx = anchorX + p.ox;
-              const ty = anchorY + p.oy + wave;
-
-              if (morph.phase === 'gathering') {
-                p.trail.push({ x: p.x, y: p.y });
-                if (p.trail.length > 3) p.trail.shift();
-              } else {
-                p.trail.length = 0;
+        for (let i = treasures.length - 1; i >= 0; i--) {
+          const t = treasures[i];
+          if (!t.burst) {
+            if (!reduceMotion) {
+              t.y += t.vy * step60;
+              t.x += (t.vx + Math.sin(elapsedSec * 1.1 + t.phase) * 0.25) * step60;
+              t.rot += t.vrot * step60;
+              if (t.y > height + 26) {
+                t.y = rand(-28, -8);
+                t.x = Math.random() * width;
               }
-
-              const dx = tx - p.x;
-              const dy = ty - p.y;
-              p.vx = (p.vx + dx * p.stiffness * step60) * Math.pow(0.84, step60);
-              p.vy = (p.vy + dy * p.stiffness * step60) * Math.pow(0.84, step60);
-              p.x += p.vx * step60;
-              p.y += p.vy * step60;
-              p.alpha = Math.min(1, p.alpha + 0.04 * step60);
-
-              if (p.trail.length > 1) {
-                ctx.globalAlpha = p.alpha * 0.35;
-                ctx.strokeStyle = p.color;
-                ctx.lineWidth = p.size * 0.7;
-                ctx.beginPath();
-                ctx.moveTo(p.trail[0].x, p.trail[0].y);
-                for (let k = 1; k < p.trail.length; k++) ctx.lineTo(p.trail[k].x, p.trail[k].y);
-                ctx.stroke();
-              }
-
-              const glint = 0.68 + 0.32 * Math.sin(elapsedSec * 6.5 + p.phase);
-              ctx.globalAlpha = p.alpha * glint;
-              const sp = getGlowSprite(p.color);
-              const d = p.size * (morph.phase === 'holding' ? 4.4 : 3.8);
-              ctx.drawImage(sp, p.x - d / 2, p.y - d / 2, d, d);
-            } else if (morph.phase === 'scattering') {
-              p.trail.push({ x: p.x, y: p.y });
-              if (p.trail.length > 4) p.trail.shift();
-              p.vx *= Math.pow(0.962, step60);
-              p.vy = p.vy * Math.pow(0.962, step60) + 0.055 * step60;
-              p.x += p.vx * step60;
-              p.y += p.vy * step60;
-              p.alpha = Math.max(0, p.alpha - 0.0115 * step60);
-
-              if (p.alpha > 0.02) {
-                if (p.trail.length > 1) {
-                  ctx.globalAlpha = p.alpha * 0.48;
-                  ctx.strokeStyle = p.color;
-                  ctx.lineWidth = p.size * 0.75;
-                  ctx.beginPath();
-                  ctx.moveTo(p.trail[0].x, p.trail[0].y);
-                  for (let k = 1; k < p.trail.length; k++) ctx.lineTo(p.trail[k].x, p.trail[k].y);
-                  ctx.stroke();
-                }
-                ctx.globalAlpha = p.alpha;
-                const sp = getGlowSprite(p.color);
-                const d = p.size * 4.2;
-                ctx.drawImage(sp, p.x - d / 2, p.y - d / 2, d, d);
-              }
+            }
+            if (t.kind === 'ingot') {
+              drawIngot(actx, t.x, t.y, t.size, t.rot, t.alpha);
+            } else {
+              drawCoin(actx, t.x, t.y, t.size, t.rot, t.alpha);
             }
           }
         }
 
-        // 7. Auto Fireworks & Salvo Scheduling
+        // 3. 自动烟花调度
         if (elapsedSec >= nextAutoRocket) {
           launchRocket();
-          if (midnightShowActive && Math.random() > 0.35) launchRocket();
+          if (midnightShowActive && Math.random() > 0.3) launchRocket();
           nextAutoRocket = elapsedSec + rand(
-            midnightShowActive ? 0.35 : (reduceMotion ? 2.6 : 1.0),
-            midnightShowActive ? 0.85 : (reduceMotion ? 4.2 : 2.1)
+            midnightShowActive ? 0.42 : (reduceMotion ? 4.2 : 2.0),
+            midnightShowActive ? 0.95 : (reduceMotion ? 6.5 : 3.8)
           );
         }
 
         if (elapsedSec >= nextAutoSalvo) {
-          launchFanSalvo(midnightShowActive ? (perf.isMobile ? 5 : 7) : (perf.isMobile ? 3 : 5));
-          nextAutoSalvo = elapsedSec + rand(midnightShowActive ? 3.8 : 9.5, midnightShowActive ? 6.4 : 15.0);
+          launchFestiveSalvo(midnightShowActive ? (perf.isMobile ? 5 : 7) : (perf.isMobile ? 3 : 4));
+          nextAutoSalvo = elapsedSec + rand(midnightShowActive ? 3.8 : 13, midnightShowActive ? 6.2 : 20);
         }
 
-        // 8. Update & Draw Rockets
+        // 4. 绘制前景红金烟花与爆发元宝铜钱
+        fctx.clearRect(0, 0, width, height);
+
+        // 爆发抛洒的金元宝与铜钱
+        for (let i = treasures.length - 1; i >= 0; i--) {
+          const t = treasures[i];
+          if (!t.burst) continue;
+          t.x += t.vx * step60;
+          t.y += t.vy * step60;
+          t.vy += t.gravity * step60;
+          t.vx *= Math.pow(0.985, step60);
+          t.rot += t.vrot * step60;
+          t.alpha -= t.decay * step60;
+          if (t.alpha <= 0.02 || t.y > height + 40) {
+            treasures.splice(i, 1);
+            continue;
+          }
+          if (t.kind === 'ingot') {
+            drawIngot(fctx, t.x, t.y, t.size, t.rot, t.alpha);
+          } else {
+            drawCoin(fctx, t.x, t.y, t.size, t.rot, t.alpha);
+          }
+        }
+
+        // 升空烟花弹
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
           r.trail.push({ x: r.x, y: r.y });
-          if (r.trail.length > (perf.isMobile ? 6 : 10)) r.trail.shift();
+          if (r.trail.length > (perf.isMobile ? 5 : 8)) r.trail.shift();
 
           r.x += r.vx * step60;
           r.y += r.vy * step60;
           r.vy += r.gravity * step60;
           r.age += step60;
 
-          // Shed subtle ascent sparks
-          if (!reduceMotion && Math.random() < 0.45 * perf.scale) {
-            addParticle({
-              x: r.x + rand(-2, 2),
-              y: r.y + rand(-2, 2),
-              vx: -r.vx * 0.14 + rand(-0.6, 0.6),
-              vy: -r.vy * 0.14 + rand(0.1, 0.8),
-              drag: 0.94,
-              gravity: 0.04,
-              alpha: 0.72,
-              decay: 0.042,
-              color: '#f7d892',
-              size: rand(0.9, 1.5),
-              twinkle: false,
-              trailMax: 0,
-              trail: []
-            });
-          }
-
           if (r.trail.length > 1) {
-            ctx.globalAlpha = 0.72;
-            ctx.strokeStyle = r.palette[1];
-            ctx.lineWidth = 2.0;
-            ctx.beginPath();
-            ctx.moveTo(r.trail[0].x, r.trail[0].y);
-            for (let t = 1; t < r.trail.length; t++) ctx.lineTo(r.trail[t].x, r.trail[t].y);
-            ctx.stroke();
+            fctx.globalAlpha = 0.72;
+            fctx.strokeStyle = midnightShowActive ? '#F7DA8C' : r.palette[0];
+            fctx.lineWidth = 2;
+            fctx.lineCap = 'round';
+            fctx.beginPath();
+            fctx.moveTo(r.trail[0].x, r.trail[0].y);
+            for (let k = 1; k < r.trail.length; k++) fctx.lineTo(r.trail[k].x, r.trail[k].y);
+            fctx.stroke();
           }
 
-          ctx.globalAlpha = 1;
-          const sp = getGlowSprite(r.palette[0]);
-          ctx.drawImage(sp, r.x - 10, r.y - 10, 20, 20);
+          fctx.globalAlpha = 1;
+          fctx.fillStyle = midnightShowActive ? '#FFF3C4' : '#D99B2B';
+          fctx.beginPath();
+          fctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+          fctx.fill();
 
           if (r.age >= r.maxAge) {
             detonate(r.x, r.y, r.palette, r.style, r.scaleMul);
@@ -2638,35 +2658,34 @@
           }
         }
 
-        // 9. Update & Draw Shockwave Rings
+        // 烟花金红扩散波纹
         for (let i = shockwaves.length - 1; i >= 0; i--) {
           const sw = shockwaves[i];
-          sw.r += (sw.maxR - sw.r) * 0.14 * step60 + 1.4 * step60;
+          sw.r += (sw.maxR - sw.r) * 0.14 * step60 + 1.2 * step60;
           sw.alpha -= 0.032 * step60;
           if (sw.alpha <= 0.01) {
             shockwaves.splice(i, 1);
             continue;
           }
-          ctx.globalAlpha = sw.alpha;
-          ctx.strokeStyle = sw.color;
-          ctx.lineWidth = Math.max(0.8, 2.6 * sw.alpha);
-          ctx.beginPath();
-          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-          ctx.stroke();
+          fctx.globalAlpha = sw.alpha * (midnightShowActive ? 0.9 : 0.55);
+          fctx.strokeStyle = midnightShowActive ? '#F9DC8C' : sw.color;
+          fctx.lineWidth = Math.max(0.8, 2.2 * sw.alpha);
+          fctx.beginPath();
+          fctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          fctx.stroke();
         }
 
-        // 10. Update & Draw Firework Particles
+        // 烟花粒子（宣纸底与朱红幕自适应明度，确保始终锐利喜庆）
         for (let i = fwParticles.length - 1; i >= 0; i--) {
           const p = fwParticles[i];
           p.alpha -= p.decay * step60;
-          if (p.alpha <= 0.015) {
-            // Crossette secondary split!
+          if (p.alpha <= 0.02) {
             if (p.canSplit && p.splitPalette) {
-              const spCount = perf.isMobile ? 5 : 7;
+              const spCount = perf.isMobile ? 5 : 6;
               for (let k = 0; k < spCount; k++) {
                 const a = (Math.PI * 2 * k) / spCount + rand(-0.2, 0.2);
-                const spd = rand(1.6, 3.2);
-                addParticle({
+                const spd = rand(1.5, 2.9);
+                addFwParticle({
                   x: p.x,
                   y: p.y,
                   vx: Math.cos(a) * spd,
@@ -2674,9 +2693,9 @@
                   drag: 0.95,
                   gravity: 0.045,
                   alpha: 0.95,
-                  decay: rand(0.02, 0.03),
-                  color: p.splitPalette[0],
-                  size: rand(1.2, 2.0),
+                  decay: rand(0.022, 0.032),
+                  color: p.splitPalette[2],
+                  size: rand(1.6, 2.3),
                   twinkle: true,
                   trailMax: 3,
                   trail: []
@@ -2684,14 +2703,6 @@
               }
             }
             fwParticles.splice(i, 1);
-            continue;
-          }
-
-          if (p.isFlash) {
-            ctx.globalAlpha = p.alpha;
-            const sp = getGlowSprite(p.color);
-            const d = p.size * 3.8;
-            ctx.drawImage(sp, p.x - d / 2, p.y - d / 2, d, d);
             continue;
           }
 
@@ -2706,34 +2717,44 @@
           p.x += p.vx * step60;
           p.y += p.vy * step60;
 
-          const flicker = p.twinkle ? (0.56 + 0.44 * Math.sin(elapsedSec * 26 + i * 1.7)) : 1;
+          const flicker = p.twinkle ? (0.62 + 0.38 * Math.sin(elapsedSec * 24 + i * 1.5)) : 1;
           const a = clamp(p.alpha * flicker, 0, 1);
+          const drawCol = midnightShowActive && (p.color === '#C82620' || p.color === '#B61E34')
+            ? '#FF9666'
+            : p.color;
 
           if (p.trail.length > 1) {
-            ctx.globalAlpha = a * 0.52;
-            ctx.strokeStyle = p.color;
-            ctx.lineWidth = Math.max(0.8, p.size * 0.72);
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(p.trail[0].x, p.trail[0].y);
-            for (let t = 1; t < p.trail.length; t++) ctx.lineTo(p.trail[t].x, p.trail[t].y);
-            ctx.stroke();
+            fctx.globalAlpha = a * 0.48;
+            fctx.strokeStyle = drawCol;
+            fctx.lineWidth = Math.max(0.9, p.size * 0.72);
+            fctx.lineCap = 'round';
+            fctx.beginPath();
+            fctx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let k = 1; k < p.trail.length; k++) fctx.lineTo(p.trail[k].x, p.trail[k].y);
+            fctx.stroke();
           }
 
-          ctx.globalAlpha = a;
-          const sp = getGlowSprite(p.color);
-          const d = p.size * 4.4;
-          ctx.drawImage(sp, p.x - d / 2, p.y - d / 2, d, d);
+          // 柔光外晕
+          fctx.globalAlpha = a * (midnightShowActive ? 0.35 : 0.24);
+          fctx.fillStyle = midnightShowActive ? '#FFE7A3' : '#E8B14A';
+          fctx.beginPath();
+          fctx.arc(p.x, p.y, p.size * 2.1, 0, Math.PI * 2);
+          fctx.fill();
+
+          // 粒子实心亮点
+          fctx.globalAlpha = a;
+          fctx.fillStyle = drawCol;
+          fctx.beginPath();
+          fctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fctx.fill();
         }
 
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'source-over';
+        fctx.globalAlpha = 1;
       }
 
       /* =========================================================
-         6. Beijing Time (UTC+8) Countdown & Zero-Hour Show
+         5. 2027-01-01 00:00 北京时间（UTC+8）倒计时与零点烟花秀
       ========================================================= */
-      // 2027-01-01 00:00:00 UTC+8 === 2026-12-31 16:00:00 UTC
       const TARGET_UTC_MS = Date.UTC(2027, 0, 1, 0, 0, 0) - 8 * 3600 * 1000;
       const countdownPanel = document.getElementById('countdown-panel');
       const countdownStatus = document.getElementById('countdown-status');
@@ -2759,32 +2780,29 @@
         document.body.classList.add('is-midnight');
         midnightOverlay.classList.add('is-active');
         finalCountdownEl.classList.remove('is-active');
-        auroraBoost = 1.4;
 
-        // Immediate multi-layer grand opening
-        launchFanSalvo(perf.isMobile ? 6 : 9);
-        spawnMeteorWave(5);
-        morph.triggerGather();
+        launchFestiveSalvo(perf.isMobile ? 5 : 8);
+        spawnTreasureBurst(width * 0.5, height * 0.62, perf.isMobile ? 12 : 20);
         setTimeout(() => {
-          triggerChainExplosion(width * 0.24, height * 0.32);
-          triggerChainExplosion(width * 0.76, height * 0.32);
+          detonate(width * 0.25, height * 0.28, PALETTES[2], 'willow', 1.15);
+          detonate(width * 0.75, height * 0.28, PALETTES[3], 'doubleRing', 1.15);
         }, 420);
-        setTimeout(() => launchFanSalvo(perf.isMobile ? 5 : 8), 1150);
+        setTimeout(() => launchFestiveSalvo(perf.isMobile ? 4 : 7), 1200);
 
         clearInterval(midnightWaveTimer);
         let waves = 0;
         midnightWaveTimer = setInterval(() => {
           if (!midnightShowActive || document.hidden) return;
           waves++;
-          launchFanSalvo(perf.isMobile ? 4 : 7);
-          if (waves % 2 === 0) spawnMeteorWave(4);
-          if (waves >= 8) {
-            clearInterval(midnightWaveTimer);
+          launchFestiveSalvo(perf.isMobile ? 4 : 6);
+          if (waves % 2 === 0) {
+            spawnTreasureBurst(rand(width * 0.25, width * 0.75), height * 0.58, 10);
           }
+          if (waves >= 8) clearInterval(midnightWaveTimer);
         }, 2800);
 
         if (isAuto) {
-          showToast('2027 新年快乐！零点烟花盛典开启');
+          showToast('2027 新年快乐，零点烟花秀已开启');
         }
       }
 
@@ -2793,7 +2811,6 @@
         document.body.classList.remove('is-midnight');
         midnightShowActive = false;
         clearInterval(midnightWaveTimer);
-        morph.buildTargets();
       }
 
       function tickCountdown() {
@@ -2806,7 +2823,7 @@
         const diff = TARGET_UTC_MS - now;
         if (diff <= 0) {
           countdownPanel.classList.add('is-arrived');
-          countdownStatus.textContent = '2027 年北京时间已正式开启';
+          countdownStatus.textContent = '2027 北京时间已正式开启';
           cdDays.textContent = '00';
           cdHours.textContent = '00';
           cdMinutes.textContent = '00';
@@ -2820,10 +2837,8 @@
         }
 
         countdownPanel.classList.remove('is-arrived');
-        countdownStatus.textContent = '距离 2027 年北京时间零点';
+        countdownStatus.textContent = '距离 2027 北京时间零点';
 
-        const totalSec = Math.ceil(diff / 1000);
-        // Dramatic Final 10-Second Countdown
         if (diff <= 10000 && diff > 0) {
           const sec10 = Math.max(1, Math.ceil(diff / 1000));
           finalCountdownEl.classList.add('is-active');
@@ -2833,8 +2848,7 @@
             finalCountdownNum.classList.remove('pop');
             void finalCountdownNum.offsetWidth;
             finalCountdownNum.classList.add('pop');
-            launchRocket(width * rand(0.2, 0.8), height * rand(0.14, 0.36), { scaleMul: 1.1 });
-            auroraBoost = Math.min(1.2, auroraBoost + 0.35);
+            launchRocket(width * rand(0.22, 0.78), height * rand(0.16, 0.36), { scaleMul: 1.08 });
           }
         } else {
           finalCountdownEl.classList.remove('is-active');
@@ -2853,30 +2867,23 @@
       }
 
       /* =========================================================
-         7. Global Interactions & Initialization
+         6. 交互绑定与启动
       ========================================================= */
-      // Click / Tap anywhere (excluding interactive controls) -> Chain Explosion!
       window.addEventListener('pointerdown', function (e) {
         if (e.button && e.button !== 0) return;
         const interactive = e.target && e.target.closest
           ? e.target.closest('button, input, textarea, a, label, select')
           : null;
         if (interactive) return;
-        triggerChainExplosion(e.clientX, e.clientY);
+        triggerClickFirework(e.clientX, e.clientY);
       });
 
       btnSalvo.addEventListener('click', () => {
-        launchFanSalvo(perf.isMobile ? 5 : 7);
-        spawnMeteorWave(3);
+        launchFestiveSalvo(perf.isMobile ? 4 : 6);
       });
 
       btnLaunchFirework.addEventListener('click', () => {
-        launchFanSalvo(perf.isMobile ? 5 : 7);
-      });
-
-      btnMorph.addEventListener('click', () => {
-        morph.triggerGather();
-        showToast('粒子正在汇聚 2027');
+        launchFestiveSalvo(perf.isMobile ? 4 : 6);
       });
 
       btnPreviewMidnight.addEventListener('click', () => {
@@ -2884,11 +2891,30 @@
       });
 
       btnMidnightSalvo.addEventListener('click', () => {
-        launchFanSalvo(perf.isMobile ? 6 : 9);
-        spawnMeteorWave(4);
+        launchFestiveSalvo(perf.isMobile ? 5 : 8);
+        spawnTreasureBurst(width * 0.5, height * 0.62, 14);
       });
 
       btnMidnightClose.addEventListener('click', closeMidnightOverlay);
+
+      btnFu.addEventListener('click', () => {
+        btnFu.classList.toggle('is-flipped');
+        const r = btnFu.getBoundingClientRect();
+        const cx = r.left + r.width * 0.5;
+        const cy = r.top + r.height * 0.5;
+        detonate(cx, cy, PALETTES[0], 'doubleRing', 0.95);
+        spawnTreasureBurst(cx, cy, 10);
+        showToast(btnFu.classList.contains('is-flipped') ? '福到运来，新春纳吉' : '福字正悬，岁岁安康');
+      });
+
+      [lanternLeft, lanternRight].forEach((lantern) => {
+        lantern.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const r = lantern.getBoundingClientRect();
+          detonate(r.left + r.width * 0.5, r.top + r.height * 0.72, PALETTES[2], 'chrysanthemum', 0.92);
+          spawnTreasureBurst(r.left + r.width * 0.5, r.top + r.height * 0.72, 8);
+        });
+      });
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && midnightShowActive) {
@@ -2902,18 +2928,15 @@
         resizeTimer = setTimeout(resizeAll, 120);
       });
 
-      // Boot sequence
+      // 初始化
       resizeAll();
       updateCharCounts();
       applyFromHash(true);
       tickCountdown();
       setInterval(tickCountdown, 200);
 
-      // Opening Spectacle: Particle 2027 Gather + Welcome Salvo + Meteor
-      setTimeout(() => morph.triggerGather(), 180);
-      setTimeout(() => launchFanSalvo(perf.isMobile ? 3 : 5), 550);
-      setTimeout(() => spawnMeteorWave(3), 1200);
-
+      // 开场迎新礼花
+      setTimeout(() => launchFestiveSalvo(perf.isMobile ? 3 : 4), 420);
       requestAnimationFrame(animate);
     })();
   </script>
